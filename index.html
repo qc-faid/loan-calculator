@@ -89,9 +89,6 @@
       <h2 tabindex="-1">Do any of these situations apply to you?</h2>
       <p class="help">Most students borrow for both Fall and Spring. If that's you, choose “None of these apply to me.”</p>
       <div class="choices">
-        <div>
-          <label class="choice"><input type="checkbox" name="none"><span class="dot"></span><span><span class="t">None of these apply to me</span><span class="d">You'll get an estimate for both Fall and Spring.</span></span></label>
-        </div>
         <div data-if="ug">
           <label class="choice"><input type="checkbox" name="subOnly"><span class="dot"></span><span><span class="t">I only want a Subsidized loan</span><span class="d">Choose this if you don't want an Unsubsidized loan. The estimate will show only Subsidized.</span></span></label>
         </div>
@@ -108,6 +105,9 @@
             <span class="lbl">Which semester is your last?</span>
             <div class="pills"><label><input type="radio" name="lterm" value="fall" checked><span>Fall 2026</span></label><label><input type="radio" name="lterm" value="spring"><span>Spring 2027</span></label></div>
           </div>
+        </div>
+        <div>
+          <label class="choice"><input type="checkbox" name="none"><span class="dot"></span><span><span class="t">None of these apply to me</span><span class="d">You'll get an estimate for both Fall and Spring.</span></span></label>
         </div>
       </div>
       <p class="err" role="alert"></p>
