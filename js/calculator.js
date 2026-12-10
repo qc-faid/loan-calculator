@@ -270,7 +270,7 @@
     if(!r.none) [["fall","rFall","rFallD"],["spring","rSpring","rSpringD"]].forEach(function(t){
       var x = r.split[t[0]];
       $(t[1]).textContent = money(x ? x.sub+x.unsub : 0);
-      $(t[2]).textContent = !x ? "No loan this semester" : !r.isUG ? "Unsubsidized" : r.subOnly ? "Subsidized" : "Sub "+money(x.sub)+" · Unsub "+money(x.unsub);
+      $(t[2]).textContent = !x ? "No loan this semester" : !r.isUG ? "Unsubsidized" : r.subOnly ? "Subsidized" : "Subsidized "+money(x.sub)+"\nUnsubsidized "+money(x.unsub);
     });
     $("rowSub").hidden = !showSub;
     $("rowUnsub").hidden = !showUnsub;
