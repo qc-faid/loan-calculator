@@ -145,7 +145,7 @@ button{font:inherit;cursor:pointer}
 .terms-split>div{border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center}
 .terms-split span{display:block;font-size:.85rem;color:var(--muted)}
 .terms-split b{display:block;font-size:1.3rem;font-weight:600;margin:2px 0;font-variant-numeric:tabular-nums}
-.terms-split small{display:block;font-size:.8rem;color:var(--muted)}
+.terms-split small{display:block;font-size:.8rem;line-height:1.5;color:var(--muted);white-space:pre-line}
 .info{margin:72px 0 0;text-align:left}
 .info .fold:first-child{border-top:1px solid var(--line)}
 .info ul{margin:0 0 20px;padding-left:1.2em;font-size:.92rem}
