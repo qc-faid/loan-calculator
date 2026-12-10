@@ -54,13 +54,12 @@
 
     <!-- 2b. grade -->
     <section class="step" data-step="grade">
-      <h2 tabindex="-1">What's your class level this school year?</h2>
-      <div class="choices two single" role="radiogroup">
-        <label class="choice"><input type="radio" name="grade" value="fr"><span class="dot"></span><span class="t">Freshman</span></label>
-        <label class="choice"><input type="radio" name="grade" value="so"><span class="dot"></span><span class="t">Sophomore</span></label>
-        <label class="choice"><input type="radio" name="grade" value="jr"><span class="dot"></span><span class="t">Junior</span></label>
-        <label class="choice"><input type="radio" name="grade" value="sr"><span class="dot"></span><span class="t">Senior</span></label>
+      <h2 tabindex="-1">How many credits have you earned so far?</h2>
+      <p class="help">Count only earned credits that apply to your degree. Transfer students can check how many credits Queens College accepted in <a href="https://degreeworks.cuny.edu/" target="_blank" rel="noopener">DegreeWorks</a>.</p>
+      <div class="fields one">
+        <div class="field"><label for="earned">Credits earned</label><input type="number" id="earned" name="earned" min="0" max="400" step="0.5" inputmode="decimal" placeholder="e.g. 45"></div>
       </div>
+      <p class="gl" id="gradeOut" aria-live="polite"></p>
       <p class="err" role="alert"></p>
       <div class="nav"><button type="button" class="back">Back</button><button type="button" class="btn next">Continue</button></div>
     </section>
@@ -79,30 +78,31 @@
 
     <!-- 3. special situations -->
     <section class="step" data-step="extras">
-      <h2 tabindex="-1">Do any of these apply to you?</h2>
-      <p class="help">Check all that apply. If none do, just continue.</p>
+      <h2 tabindex="-1">Do any of these situations apply to you?</h2>
+      <p class="help">Most students borrow for both Fall and Spring. If that's you, choose “None of these apply to me.”</p>
       <div class="choices">
-        <div data-if="plus">
-          <label class="choice"><input type="checkbox" name="plusDenied"><span class="dot"></span><span><span class="t">My parent was denied a Parent PLUS Loan</span><span class="d">This lets you borrow more in Unsubsidized loans.</span></span></label>
+        <div>
+          <label class="choice"><input type="checkbox" name="none"><span class="dot"></span><span><span class="t">None of these apply to me</span><span class="d">You'll get an estimate for both Fall and Spring.</span></span></label>
         </div>
         <div data-if="ug">
-          <label class="choice"><input type="checkbox" name="subOnly"><span class="dot"></span><span><span class="t">I only want a Subsidized loan</span><span class="d">You'll skip the Unsubsidized loan.</span></span></label>
+          <label class="choice"><input type="checkbox" name="subOnly"><span class="dot"></span><span><span class="t">I only want a Subsidized loan</span><span class="d">Choose this if you don't want an Unsubsidized loan. The estimate will show only Subsidized.</span></span></label>
         </div>
         <div data-if="ug">
-          <label class="choice"><input type="checkbox" name="singleTerm"><span class="dot"></span><span><span class="t">I only need a loan for one semester</span><span class="d">And I'm not graduating that semester.</span></span></label>
+          <label class="choice"><input type="checkbox" name="singleTerm"><span class="dot"></span><span><span class="t">I only need a loan for one semester</span><span class="d">Choose this if you're borrowing for only Fall or only Spring, and you're not graduating that semester.</span></span></label>
           <div class="more" data-if="singleTerm">
             <span class="lbl">Which semester?</span>
             <div class="pills"><label><input type="radio" name="uterm" value="fall" checked><span>Fall 2026</span></label><label><input type="radio" name="uterm" value="spring"><span>Spring 2027</span></label></div>
           </div>
         </div>
         <div data-if="final">
-          <label class="choice"><input type="checkbox" name="finalTerm"><span class="dot"></span><span><span class="t">This is my last semester</span><span class="d">I'm graduating and only need a loan for that semester.</span></span></label>
+          <label class="choice"><input type="checkbox" name="finalTerm"><span class="dot"></span><span><span class="t">I'm graduating this school year</span><span class="d">Choose this if Fall or Spring is your last semester and you only need a loan for that semester.</span></span></label>
           <div class="more" data-if="finalTerm">
             <span class="lbl">Which semester is your last?</span>
             <div class="pills"><label><input type="radio" name="lterm" value="fall" checked><span>Fall 2026</span></label><label><input type="radio" name="lterm" value="spring"><span>Spring 2027</span></label></div>
           </div>
         </div>
       </div>
+      <p class="err" role="alert"></p>
       <div class="nav"><button type="button" class="back">Back</button><button type="button" class="btn next">Continue</button></div>
     </section>
 
@@ -144,20 +144,13 @@
         <div class="loan" id="rowUnsub"><div><span class="name">Unsubsidized loan</span><span class="what">Interest starts adding up once the loan is paid out.</span></div><b id="rUnsub">$0</b></div>
         <div class="loan total" id="rowTot"><div><span class="name">Total for 2026–27</span></div><b id="rSum">$0</b></div>
       </div>
+      <div class="terms-split" id="rTerms">
+        <div><span>Fall 2026</span><b id="rFall">$0</b><small id="rFallD"></small></div>
+        <div><span>Spring 2027</span><b id="rSpring">$0</b><small id="rSpringD"></small></div>
+      </div>
       <ul class="notes" id="rNotes"></ul>
 
       <details class="fold" id="mathBox"><summary>See how we calculated this</summary><div class="sheet" id="sheet"></div></details>
-      <details class="fold things-box"><summary>Important things to know</summary>
-        <ul class="things">
-          <li>This is an estimate for planning. It isn't a financial aid offer, and the Office of Financial Aid Services makes the final decision.</li>
-          <li>Your actual loan may be lower because of your cost of attendance, other aid you receive, financial need (Subsidized loans are need-based), or how much you've already borrowed.</li>
-          <li>Your enrollment is checked before each loan payment. Adding or dropping classes can change your loan, so talk to us before you drop a class.</li>
-          <li>A small origination fee is taken out of each loan payment, so you'll receive slightly less than the amount you borrow.</li>
-          <li>If you had a federal loan for your current program before July 1, 2026, or you're close to your lifetime borrowing limit, different limits may apply. Please contact us.</li>
-          <li>Graduate PLUS Loans aren't available to new borrowers starting July 1, 2026.</li>
-          <li>This tool doesn't estimate Parent PLUS Loans, Pell Grants, TAP, Excelsior or scholarships.</li>
-        </ul>
-      </details>
       <details class="fold ans-box"><summary>Your answers</summary><dl class="answers" id="rAnswers"></dl></details>
       <details class="fold gloss-box"><summary>What do these words mean?</summary>
         <dl class="gloss">
@@ -168,25 +161,64 @@
         </dl>
       </details>
 
-      <div class="contact">
-        <h3>Questions? We're here to help.</h3>
-        <p>Email <a href="mailto:financialaid@qc.cuny.edu">financialaid@qc.cuny.edu</a> (include your CUNYfirst ID)</p>
-        <p>Call <a href="tel:+17189975102">718-997-5102</a></p>
-        <p>Visit Jefferson Hall, Room 206</p>
-      </div>
-
       <div class="nav"><button type="button" class="btn ghost" id="restart">Start over</button><button type="button" class="btn" id="printBtn">Print or save as PDF</button></div>
       <p class="disclaimer">This is an estimate, not a loan offer. Your actual loan also depends on your cost of attendance, other financial aid, enrollment and loan history. Your official amounts appear on your financial aid offer. Questions? <a href="https://www.qc.cuny.edu/faid/contact-us/">Contact Financial Aid</a>.</p>
       <p class="print-foot">Estimate only. Official loan amounts are on your financial aid offer from the Queens College Office of Financial Aid Services.</p>
     </section>
   </form>
+
+  <div class="info">
+    <details class="fold">
+      <summary>How this estimate works</summary>
+      <ul>
+        <li><strong>Full-time enrollment:</strong> At Queens College, full-time enrollment is 12 credits per semester for undergraduate students (24 credits for the academic year) and 9 credits per semester for graduate students (18 credits for the academic year).</li>
+        <li><strong>Enrollment percentage:</strong> Your enrollment percentage is calculated by dividing your combined Fall and Spring credits by the full-time credit requirement for the academic year. Credits above the full-time requirement in one semester can make up for fewer credits in the other semester, up to 100%.</li>
+        <li><strong>Estimated loan amount:</strong> Your estimated loan is calculated by multiplying the federal annual loan maximum for your grade level and student type by your enrollment percentage. If you meet the full-time credit requirement for the academic year, your estimated loan will not be reduced based on enrollment.</li>
+        <li><strong>Half-time enrollment requirement:</strong> You must be enrolled at least half-time in a semester to receive a federal student loan disbursement for that semester. Undergraduate students must enroll in at least 6 credits, and graduate students must enroll in at least 4.5 credits. If you are below half-time in one semester, those credits will still count toward your annual enrollment percentage, but you will only receive loan funds for the semester in which you meet the half-time requirement.</li>
+        <li><strong>How your loan is divided:</strong> Your estimated loan is divided between the Fall and Spring semesters based on your enrollment in each term. Your Fall loan cannot exceed half of the annual loan maximum. Any remaining eligible amount is allocated to Spring. If you attend only one semester, your loan for that semester cannot exceed half of the annual loan maximum.</li>
+        <li><strong>Undergraduate grade level:</strong> Your grade level is determined by the number of earned credits that apply to your degree program:
+          <ul>
+            <li>0–29 credits: First-year student</li>
+            <li>30–59 credits: Second-year student</li>
+            <li>60–89 credits: Third-year student</li>
+            <li>90 or more credits: Fourth-year student</li>
+          </ul>
+          Transfer students can review the number of credits accepted toward their Queens College degree in <a href="https://degreeworks.cuny.edu/" target="_blank" rel="noopener">DegreeWorks</a>.
+        </li>
+      </ul>
+    </details>
+    <details class="fold">
+      <summary>Important information</summary>
+      <ul>
+        <li><strong>This calculator provides an estimate for planning purposes only.</strong> It is not an official financial aid offer and does not guarantee eligibility or a specific loan amount. The Queens College Office of Financial Aid Services makes the final determination of your eligibility and loan amount.</li>
+        <li>The estimate is based on the federal annual loan maximum for your student type and grade level. Your actual loan eligibility may be lower depending on your cost of attendance, other financial aid received, financial need (for Subsidized Loans), remaining federal borrowing limits, and the amount you choose to borrow.</li>
+        <li><strong>Your enrollment is reviewed before each loan disbursement.</strong> Adding or dropping classes may affect your loan eligibility and disbursement amount. Please contact our office before dropping a class if you have an accepted or pending federal student loan.</li>
+        <li>Your dependency status is determined by the information submitted on your FAFSA. Selecting "Independent" in this calculator does not change your federal financial aid dependency status. If you are a dependent student and your parent is denied a Parent PLUS Loan, you may qualify for additional Unsubsidized Loan funds. Please contact our office for more information.</li>
+        <li><strong>Graduate PLUS Loans:</strong> Graduate PLUS Loans are no longer available to new borrowers beginning July 1, 2026. However, certain borrowers who received a federal loan for their current program before July 1, 2026, may qualify for transitional provisions. Please contact our office to determine whether these provisions apply to you.</li>
+        <li>Withdrawing from courses or receiving grades such as F or Incomplete may affect your future financial aid eligibility, including Satisfactory Academic Progress (SAP).</li>
+        <li>This calculator does not estimate Parent PLUS Loans, which are not subject to the enrollment-based reductions described above, or other types of financial aid such as Pell Grants, TAP, Excelsior Scholarships, and other scholarships. These programs have separate eligibility and enrollment requirements.</li>
+        <li>A federal loan origination fee is deducted from each loan disbursement. As a result, the amount deposited or credited to your student account will be slightly less than the amount borrowed.</li>
+        <li>You can review your federal student loan borrowing history by logging into <a href="https://studentaid.gov/" target="_blank" rel="noopener">StudentAid.gov</a>.</li>
+        <li>This calculator was developed for planning purposes by the Queens College Office of Financial Aid Services. It is not affiliated with or endorsed by the U.S. Department of Education or Federal Student Aid.</li>
+        <li>Information entered into this calculator is not saved or transmitted.</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="contact">
+    <h3>Questions? We're here to help!</h3>
+    <p><strong>Queens College Office of Financial Aid Services</strong></p>
+    <p>Dining Hall, Room 128</p>
+    <p>Email <a href="mailto:FinancialAid@qc.cuny.edu">FinancialAid@qc.cuny.edu</a></p>
+    <p>Phone <a href="tel:+17189975102">(718) 997-5102</a></p>
+  </div>
 </main>
 
 <footer>
   <p class="f-name">Queens College · Office of Financial Aid Services</p>
   <p>City University of New York · 65-30 Kissena Blvd, Flushing, NY 11367</p>
   <p class="f-links"><a href="https://www.qc.cuny.edu/faid/contact-us/">Contact Financial Aid</a> · <a href="https://studentaid.gov">StudentAid.gov</a> · <a href="https://www.qc.cuny.edu/faid/">Financial aid at Queens College</a></p>
-  <p class="f-ver">Estimator for the 2026–27 award year · Last updated December 9, 2026</p>
+  <p class="f-ver">Estimator version 1.0 for 2026–27 · Last updated December 2026</p>
 </footer>
 
 <script src="js/calculator.js"></script>
