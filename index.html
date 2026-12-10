@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=1.15">
+<link rel="stylesheet" href="css/styles.css?v=1.16">
 </head>
 <body>
 <header class="site">
@@ -135,6 +135,11 @@
         <p class="lead" id="rLead">You may be able to borrow up to</p>
         <p class="big" id="rTotal">$0</p>
         <span class="tag" id="rStatus"></span>
+        <div class="req-cmp" id="rCmp" hidden>
+          <div><span>You asked for</span><b id="rAsk">$0</b></div>
+          <div><span>The most you can borrow</span><b id="rMax">$0</b></div>
+        </div>
+        <p class="verdict" id="rVerdict" hidden></p>
         <p class="reduce" id="rReduce" hidden></p>
       </div>
       <div class="res-sec" id="rLoans">
@@ -216,9 +221,9 @@
   <p class="f-name">Queens College · Office of Financial Aid Services</p>
   <p>City University of New York · 65-30 Kissena Blvd, Flushing, NY 11367</p>
   <p class="f-links"><a href="https://www.qc.cuny.edu/faid/contact-us/">Contact Financial Aid</a> · <a href="https://studentaid.gov">StudentAid.gov</a> · <a href="https://www.qc.cuny.edu/faid/">Financial aid at Queens College</a></p>
-  <p class="f-ver">Estimator version 1.15 for 2026–27 · Last updated December 2026</p>
+  <p class="f-ver">Estimator version 1.16 for 2026–27 · Last updated December 2026</p>
 </footer>
 
-<script src="js/calculator.js?v=1.15"></script>
+<script src="js/calculator.js?v=1.16"></script>
 </body>
 </html>
