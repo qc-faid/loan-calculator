@@ -202,7 +202,7 @@ footer .f-ver{margin-top:16px;font-size:.78rem;color:#9A9A9A}
 @media print{
   @page{margin:.6in}
   body{font-size:11pt}
-  .site,.band,.progress,.nav,.res-top,.loans,.notes,.fold.gloss-box,.fold.ans-box,.info,.contact,.reduce,.terms-split,footer,.disclaimer,.fold>summary{display:none !important}
+  .site,.band,.progress,.nav,.res-top,.loans,.notes,.fold.gloss-box,.fold.ans-box,.contact,.reduce,.terms-split,footer,.disclaimer,.fold>summary{display:none !important}
   .shell{padding:0;max-width:none}
   .fold,.step .fold:first-of-type{border:0;margin:0}
   .step{text-align:left}
@@ -211,4 +211,12 @@ footer .f-ver{margin-top:16px;font-size:.78rem;color:#9A9A9A}
 }
 .print-foot{display:none}
 @media print{.fold[open] > :not(summary){padding:0;margin:0;background:none}}
+@media print{
+  .info{margin:24px 0 0}
+  .info .fold,.info .fold:first-child{border:0}
+  .info .fold>summary{display:block !important;padding:0 0 4px;margin:18px 0 8px;font-size:12pt;font-weight:600;color:#000;border-bottom:1px solid #999}
+  .info .fold>summary::after{display:none}
+  .info .fold[open] > ul{padding-left:1.4em;font-size:10pt}
+  .info li{margin:0 0 6px;break-inside:avoid}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
