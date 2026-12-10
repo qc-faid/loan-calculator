@@ -8,7 +8,8 @@
   var GR = {graduate:20500, professional:50000};              // graduate yearly limits (Unsubsidized only)
   var UG_FT = 24, GR_FT = 18;                                  // full-time credits per year
   // ---------------------------------------------------------------------
-  var GRADE_NAME = {fr:"First-year",so:"Second-year",jr:"Third-year",sr:"Fourth-year"};
+  var GRADE_NAME = {fr:"Freshman",so:"Sophomore",jr:"Junior",sr:"Senior"};
+  var GRADE_YEAR = {fr:"first-year",so:"second-year",jr:"third-year",sr:"fourth-year"};
   // Grade level for loans comes from earned credits: 0–29, 30–59, 60–89, 90+
   function gradeOf(earned){ var n = numOf(earned); if(n===null) return null; return n<30 ? "fr" : n<60 ? "so" : n<90 ? "jr" : "sr"; }
 
@@ -23,10 +24,11 @@
   // ---- read all answers from the form ----
   function read(){
     var s = {};
-    ["level","dep","gtype","uterm","lterm"].forEach(function(n){ var e=form.querySelector('input[name="'+n+'"]:checked'); s[n]=e?e.value:null; });
+    ["level","dep","grade","gtype","uterm","lterm"].forEach(function(n){ var e=form.querySelector('input[name="'+n+'"]:checked'); s[n]=e?e.value:null; });
     ["subOnly","singleTerm","finalTerm","none"].forEach(function(n){ s[n]=form.elements[n].checked; });
     ["earned","fall","spring","req"].forEach(function(n){ s[n]=form.elements[n].value; });
-    s.grade = gradeOf(s.earned);
+    s.gradeChoice = s.grade;
+    if(s.gradeChoice==="unsure") s.grade = gradeOf(s.earned);
     return s;
   }
 
@@ -49,9 +51,10 @@
       final: !isUG && s.gtype==="graduate",
       singleTerm: isUG && s.singleTerm,
       finalTerm: !isUG && s.gtype==="graduate" && s.finalTerm,
+      unsure: isUG && s.gradeChoice==="unsure",
     };
     form.querySelectorAll("[data-if]").forEach(function(el){ el.hidden = !show[el.getAttribute("data-if")]; });
-    $("gradeOut").textContent = s.grade ? "Your grade level for loans: "+GRADE_NAME[s.grade]+" student" : "";
+    $("gradeOut").textContent = (show.unsure && s.grade) ? "With "+numOf(s.earned)+" credits, you're a "+GRADE_NAME[s.grade]+" ("+GRADE_YEAR[s.grade]+" student) for loans." : "";
     var finalT = show.finalTerm, singleT = show.singleTerm, term = finalT ? s.lterm : s.uterm;
     var oneSem = finalT || singleT;
     $("fallWrap").hidden = oneSem && term==="spring";
@@ -68,8 +71,9 @@
     if(step==="level" && !s.level) return "Please choose one to continue.";
     if(step==="dep" && !s.dep) return "Please choose one to continue.";
     if(step==="grade"){
+      if(!s.gradeChoice) return "Please choose your class level to continue.";
       var n = numOf(s.earned);
-      if(n===null || n>400){ $("earned").setAttribute("aria-invalid","true"); return "Enter the number of credits you've earned (use 0 if you're just starting)."; }
+      if(s.gradeChoice==="unsure" && (n===null || n>400)){ $("earned").setAttribute("aria-invalid","true"); return "Enter the number of credits you've earned (use 0 if you're just starting)."; }
     }
     if(step==="gtype" && !s.gtype) return "Please choose one to continue.";
     if(step==="extras"){
@@ -288,7 +292,7 @@
   function answers(s){
     var isUG = s.level!=="grad", out = [];
     out.push(["Student type", isUG?"Undergraduate":"Graduate", "level"]);
-    if(isUG){ out.push(["FAFSA status", s.dep==="ind"?"Independent":"Dependent", "dep"]); out.push(["Credits earned", numOf(s.earned)+" ("+GRADE_NAME[s.grade].toLowerCase()+")", "grade"]); }
+    if(isUG){ out.push(["FAFSA status", s.dep==="ind"?"Independent":"Dependent", "dep"]); out.push(["Class level", GRADE_NAME[s.grade]+(s.gradeChoice==="unsure" ? " (from "+numOf(s.earned)+" credits)" : ""), "grade"]); }
     else out.push(["Program type", s.gtype==="professional"?"Professional":"Graduate", "gtype"]);
     var ex = [];
     if(isUG && s.subOnly) ex.push("Subsidized only");
@@ -368,7 +372,8 @@
     else if(t.type==="checkbox" && t.name!=="none" && t.checked) form.elements.none.checked = false;
     var s = read(); sync(s);
     var err = form.querySelector(".step.on .err"); if(err) err.textContent = "";
-    if(e.target.type==="radio" && e.target.closest(".choices.single") && Date.now()-lastPointer<1500){
+    if(t.name==="grade" && t.value==="unsure") setTimeout(function(){ $("earned").focus(); }, 50);
+    if(e.target.type==="radio" && e.target.value!=="unsure" && e.target.closest(".choices.single") && Date.now()-lastPointer<1500){
       setTimeout(next, 260);
     }
   });
