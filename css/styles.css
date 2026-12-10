@@ -146,6 +146,9 @@ button{font:inherit;cursor:pointer}
 .things{margin:0 0 18px;padding-left:1.2em;font-size:.92rem}
 .things li{margin:0 0 8px}
 .note-sm{font-size:.85rem}
+.cred-box{margin:28px 0 0;padding:20px 20px 18px;background:var(--soft);border-radius:14px}
+.cred-box .fields{margin:0}
+.cred-box .note-sm{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line-2)}
 .gl{margin:14px 0 0;font-weight:600;color:var(--red-dark);text-align:center}
 .gl:empty{display:none}
 .choices.two .wide{grid-column:1 / -1}
