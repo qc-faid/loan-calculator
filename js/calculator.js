@@ -190,6 +190,10 @@
     }
 
     var tot = sub+unsub, concl;
+    var fullMax = isUG ? (subOnly ? subMax : total) : total;
+    if(termT) fullMax = fullMax/2;
+    fullMax = Math.round(fullMax);
+    var reduction = Math.max(0, fullMax - tot);
     if(isUG){
       concl = subOnly
         ? "You may be able to borrow "+(reduced?"up to ":"the full ")+money(sub)+" in Subsidized Direct Loans."
@@ -216,7 +220,7 @@
       if(!springOk && spring>0) flags.push("Spring ("+F(spring)+" credits) is below half time, so no loan can be paid out for spring.");
     }
     var status = (subOnly?"Subsidized only · ":"") + (finalT ? "Last-semester loan ("+termName+" only)" : singleT ? "One-semester loan ("+termName+" only)" : oneTerm ? oneTerm+" only · "+pct+"% of the yearly limit" : sor ? "Part time · "+pct+"% of the yearly limit" : "Full time · 100% of the yearly limit");
-    return {none:false, isUG:isUG, sub:pS, unsub:pU, asked:asked, subOnly:subOnly, status:status, lines:L, flags:flags};
+    return {none:false, isUG:isUG, sub:pS, unsub:pU, asked:asked, subOnly:subOnly, status:status, lines:L, flags:flags, reduction:reduction, fullMax:fullMax, termT:termT};
   }
 
   // ---- results screen ----
@@ -226,6 +230,9 @@
     $("rLead").textContent = r.none ? "With these credits, you're not eligible yet" : r.asked ? "You can borrow the amount you asked for" : "You may be able to borrow up to";
     $("rTotal").textContent = money(r.sub+r.unsub);
     $("rStatus").textContent = r.status;
+    var showReduce = !r.none && !r.asked && r.reduction>0;
+    $("rReduce").hidden = !showReduce;
+    $("rReduce").textContent = showReduce ? "That's "+money(r.reduction)+" less than the full "+(r.termT?"semester":"yearly")+" amount of "+money(r.fullMax)+", because you're taking fewer than full-time credits." : "";
     $("rLoans").hidden = r.none;
     $("rowSub").hidden = !showSub;
     $("rowUnsub").hidden = !showUnsub;
