@@ -1,0 +1,369 @@
+(function(){
+  // ---- 2026–27 loan limits. Update these numbers each award year. ----
+  // Undergraduate yearly limits: [total, of which Subsidized max]
+  var UG = {
+    dep:{fr:[5500,3500],so:[6500,4500],jr:[7500,5500],sr:[7500,5500]},
+    ind:{fr:[9500,3500],so:[10500,4500],jr:[12500,5500],sr:[12500,5500]}
+  };
+  var GR = {graduate:20500, professional:50000};              // graduate yearly limits (Unsubsidized only)
+  var UG_FT = 24, GR_FT = 18;                                  // full-time credits per year
+  // ---------------------------------------------------------------------
+  var GRADE_NAME = {fr:"Freshman",so:"Sophomore",jr:"Junior",sr:"Senior"};
+
+  var form = document.getElementById("f");
+  var $ = function(id){return document.getElementById(id)};
+  var fmt = function(n){return Math.round(n).toLocaleString("en-US")};
+  var money = function(n){return "$"+fmt(n)};
+  var trim = function(n,d){return String(Number(n.toFixed(d)))};
+  var esc = function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+  var numOf = function(v){ if(v===null || v===undefined || String(v).trim()==="") return null; var n=Number(v); return isFinite(n) && n>=0 ? n : null; };
+
+  // ---- read all answers from the form ----
+  function read(){
+    var s = {};
+    ["level","dep","grade","gtype","uterm","lterm"].forEach(function(n){ var e=form.querySelector('input[name="'+n+'"]:checked'); s[n]=e?e.value:null; });
+    ["plusDenied","subOnly","singleTerm","finalTerm"].forEach(function(n){ s[n]=form.elements[n].checked; });
+    ["fall","spring","req"].forEach(function(n){ s[n]=form.elements[n].value; });
+    return s;
+  }
+
+  // ---- which steps apply ----
+  function stepList(s){
+    var isUG = s.level!=="grad";
+    var a = ["level"];
+    if(isUG) a.push("dep","grade"); else a.push("gtype");
+    if(isUG || s.gtype!=="professional") a.push("extras");
+    a.push("credits");
+    a.push("amount","result");
+    return a;
+  }
+
+  // ---- show or hide the parts of a step that depend on earlier answers ----
+  function sync(s){
+    var isUG = s.level!=="grad";
+    var show = {
+      ug: isUG,
+      plus: isUG && s.dep==="dep",
+      final: !isUG && s.gtype==="graduate",
+      singleTerm: isUG && s.singleTerm,
+      finalTerm: !isUG && s.gtype==="graduate" && s.finalTerm,
+    };
+    form.querySelectorAll("[data-if]").forEach(function(el){ el.hidden = !show[el.getAttribute("data-if")]; });
+    var finalT = show.finalTerm, singleT = show.singleTerm, term = finalT ? s.lterm : s.uterm;
+    var oneSem = finalT || singleT;
+    $("fallWrap").hidden = oneSem && term==="spring";
+    $("springWrap").hidden = oneSem && term==="fall";
+    $("credFields").classList.toggle("one", oneSem);
+    $("credQ").textContent = oneSem ? "How many credits are you taking in "+(term==="fall"?"Fall 2026":"Spring 2027")+"?" : "How many credits are you taking?";
+    $("credHelp").textContent = isUG
+      ? (oneSem ? "Full time is 12 credits. You need at least 6 credits to get a loan." : "Full time is 12 credits a semester. You need at least 6 credits in a semester to get a loan for it. Enter 0 for a semester you won't attend.")
+      : (oneSem ? "Full time is 9 credits. You need at least 4.5 credits to get a loan." : "Full time is 9 credits a semester. You need at least 4.5 credits in a semester to get a loan for it. Enter 0 for a semester you won't attend.");
+  }
+
+  // ---- check a step before moving on ----
+  function check(step, s){
+    if(step==="level" && !s.level) return "Please choose one to continue.";
+    if(step==="dep" && !s.dep) return "Please choose one to continue.";
+    if(step==="grade" && !s.grade) return "Please choose your class level to continue.";
+    if(step==="gtype" && !s.gtype) return "Please choose one to continue.";
+    if(step==="credits"){
+      var fields = ["fall","spring"].filter(function(id){ return !$(id+"Wrap").hidden; });
+      for(var i=0;i<fields.length;i++){
+        var v = numOf(s[fields[i]]);
+        if(v===null || v>30){ $(fields[i]).setAttribute("aria-invalid","true"); return "Enter your credits for each semester (use 0 if you won't attend)."; }
+        $(fields[i]).removeAttribute("aria-invalid");
+      }
+    }
+    if(step==="amount" && String(s.req).trim()!=="" && numOf(s.req)===null) return "Enter an amount like 5000, or leave it blank.";
+    return "";
+  }
+
+  // ---- the loan math ----
+  function compute(s){
+    var isUG = s.level!=="grad";
+    var gt = s.gtype || "graduate";
+    var finalT = !isUG && gt==="graduate" && s.finalTerm;
+    var singleT = isUG && s.singleTerm;
+    var termT = finalT || singleT;
+    var lterm = finalT ? s.lterm : s.uterm;
+    var subOnly = isUG && s.subOnly;
+    var dep = s.dep;
+    var plusDenied = isUG && dep==="dep" && s.plusDenied;
+    var indLimits = dep==="ind" || plusDenied;
+    var fall = numOf(s.fall), spring = numOf(s.spring);
+    if(termT){ if(lterm==="fall") spring = 0; else fall = 0; }
+    var ft = isUG ? UG_FT : GR_FT;
+    var flags = [], L = [];
+    var req = numOf(s.req);
+
+    var total, subMax, unsubMax, program;
+    if(isUG){
+      var grade = s.grade;
+      var tbl = indLimits ? UG.ind : UG.dep;
+      total = tbl[grade][0]; subMax = tbl[grade][1]; unsubMax = total - subMax;
+      program = (dep==="ind"?"Independent":"Dependent")+" undergraduate, "+GRADE_NAME[grade].toLowerCase() + (plusDenied?" (parent denied PLUS, so independent limits apply)":"");
+    } else {
+      total = GR[gt]; subMax = 0; unsubMax = total;
+      program = gt==="graduate" ? "Graduate student" : "Professional student";
+    }
+
+    var B = function(t,c){L.push({k:"bullet",t:t,c:c})}, H = function(t){L.push({k:"head",t:t})};
+    var dateStr = new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+    L.push({k:"title",t:"2026–27 Direct Loan Estimate"});
+    var M = function(a,b){L.push({k:"meta",label:a,t:b})};
+    M("Date", dateStr);
+    M("You are", program);
+    if(subOnly) M("Loan type", "Subsidized only");
+    if(req!==null) M("You want", money(req));
+
+    var credits = fall + spring, ratio = credits/ft, half = ft/4;
+    var fallOk = fall>=half, springOk = spring>=half;
+    var F = function(n){return trim(n,2)};
+    var pct, sor, rawStr = trim(ratio*100,2);
+    if(ratio>=1){ pct=100; sor=false; } else { pct=Math.round(ratio*100+1e-9); sor=true; }
+
+    var sub=0, unsub=0, reduced, oneTerm=null, termName=null;
+    if(termT){
+      termName = lterm==="fall" ? "Fall" : "Spring";
+      var tc = lterm==="fall" ? fall : spring, tft = ft/2, frac = Math.min(tc/tft, 1);
+      var fracStr = frac>=1 ? "1" : trim(frac,4);
+      half = tft/2;
+      fallOk = lterm==="fall" && tc>=half; springOk = lterm==="spring" && tc>=half;
+      sor = frac<1; pct = Math.round(frac*100);
+      var tSub = isUG ? subMax/2 : 0, tUnsub = isUG ? unsubMax/2 : total/2;
+      H("Your enrollment");
+      if(isUG) B("You want a loan for "+termName+" only, and you're not graduating.");
+      else B("You're graduating at the end of "+termName+", so your loan covers "+termName+" only.");
+      B(termName+": "+F(tc)+" credits");
+      if(isUG){
+        B("Subsidized limit for one semester: "+money(subMax)+" ÷ 2 = "+money(tSub));
+        if(!subOnly) B("Unsubsidized limit for one semester: "+money(unsubMax)+" ÷ 2 = "+money(tUnsub));
+      } else B("Limit for one semester: "+money(total)+" ÷ 2 = "+money(tUnsub));
+      B("Full time for one semester: "+tft+" credits");
+      if(frac>=1) B("Your share: "+F(tc)+" ÷ "+tft+", which is full time, so you get 100% of the semester limit");
+      else B("Your share: "+F(tc)+" ÷ "+tft+" = "+fracStr+" of the semester limit");
+      if(tc<half) B(termName+" is below half time ("+F(half)+" credits), so no loan can be paid out.","flag");
+      sub = Math.round(tSub*frac);
+      unsub = subOnly ? 0 : Math.round(tUnsub*frac);
+      L.push({k:"quick",t: isUG
+        ? "Quick math: "+money(tSub)+" × "+fracStr+" = "+money(sub)+" Subsidized"+(subOnly?"":"; "+money(tUnsub)+" × "+fracStr+" = "+money(unsub)+" Unsubsidized")
+        : "Quick math: "+money(tUnsub)+" × "+fracStr+" = "+money(unsub)+" Unsubsidized"});
+      if(tc<half){
+        L.push({k:"concl",t:"You aren't eligible for a Direct Loan for "+termName+" because you're taking fewer than "+F(half)+" credits (half time). Adding credits could make you eligible."});
+        flags.push(termName+" is below half time ("+F(half)+" credits), so you aren't eligible for a loan yet. Adding credits could change that.");
+        return {none:true, isUG:isUG, sub:0, unsub:0, status:"Not eligible with these credits", lines:L, flags:flags};
+      }
+      reduced = frac<1;
+    } else {
+      H("Your enrollment");
+      B("Fall: "+F(fall)+" credits");
+      B("Spring: "+F(spring)+" credits");
+      B("Total for the year: "+F(fall)+" + "+F(spring)+" = "+F(credits)+" credits");
+      B("Full time for the year: "+ft+" credits");
+      if(!sor) B("Your share: "+F(credits)+" ÷ "+ft+" = "+rawStr+"%, so you get 100% of the yearly limit");
+      else B("Your share: "+F(credits)+" ÷ "+ft+" = "+rawStr+"%"+(Number(rawStr)===pct?"":", rounded to "+pct+"%")+" of the yearly limit");
+      oneTerm = (fall>0 && spring===0) ? "Fall" : (spring>0 && fall===0) ? "Spring" : null;
+      if(oneTerm){
+        B("You only have credits in "+oneTerm+", so your loan covers "+oneTerm+" only.");
+        B("Your limit is still measured against a full year ("+ft+" credits), so it is "+(pct===100?"not reduced (100%).":"reduced to "+pct+"%."));
+      }
+      else if(!sor) B("You're full time for the year, so your loan limits are not reduced.");
+      else B("You're taking fewer than "+ft+" credits for the year, so your loan limits are reduced to "+pct+"%.");
+      if(fall<half && !(oneTerm==="Spring" && fall===0)) B("Fall is below half time ("+F(half)+" credits), so no loan can be paid out for fall.","flag");
+      if(spring<half && !(oneTerm==="Fall" && spring===0)) B("Spring is below half time ("+F(half)+" credits), so no loan can be paid out for spring.","flag");
+      L.push({k:"quick",t: !sor
+        ? "Quick math: "+F(fall)+" + "+F(spring)+" = "+F(credits)+" of "+ft+" credits → 100% of the limit"
+        : "Quick math: "+F(fall)+" + "+F(spring)+" = "+F(credits)+" of "+ft+" credits → "+pct+"% of the limit"});
+      if(!fallOk && !springOk){
+        L.push({k:"concl",t:"You aren't eligible for Direct Loans with these credits because neither semester is at least half time ("+F(half)+" credits). Adding credits could make you eligible."});
+        flags.push("Neither semester is at least half time ("+F(half)+" credits), so you aren't eligible for a loan yet. Adding credits could change that.");
+        return {none:true, isUG:isUG, sub:0, unsub:0, status:"Not eligible with these credits", lines:L, flags:flags};
+      }
+      reduced = sor;
+      if(isUG){ sub=Math.round(subMax*pct/100); unsub=subOnly ? 0 : Math.round(unsubMax*pct/100); }
+      else { unsub=Math.round(total*pct/100); }
+      if(sor){
+        H("Your loan amounts");
+        if(isUG){ B("Subsidized: "+money(subMax)+" × "+pct+"% = "+money(sub)); if(!subOnly) B("Unsubsidized: "+money(unsubMax)+" × "+pct+"% = "+money(unsub)); }
+        else B("Unsubsidized: "+money(total)+" × "+pct+"% = "+money(unsub));
+      }
+    }
+
+    var tot = sub+unsub, concl;
+    if(isUG){
+      concl = subOnly
+        ? "You may be able to borrow "+(reduced?"up to ":"the full ")+money(sub)+" in Subsidized Direct Loans."
+        : "You may be able to borrow "+(reduced?"up to ":"the full ")+money(sub)+" Subsidized and "+money(unsub)+" Unsubsidized ("+money(tot)+" total).";
+    } else {
+      concl = "You may be able to borrow "+(reduced?"up to ":"the full ")+money(unsub)+" in Unsubsidized Direct Loans.";
+    }
+    var pS=sub, pU=unsub, asked=false;
+    if(req!==null){
+      if(req<=tot){
+        pS=Math.min(sub,req); pU=req-pS; asked = req<tot;
+        concl += " You asked for "+money(req)+", which fits"+(isUG && !subOnly && req<tot?" ("+money(pS)+" Subsidized + "+money(pU)+" Unsubsidized).":".");
+        flags.push({ok:1,t:"Good news: the "+money(req)+" you want fits within your limit"+(req<tot?" of "+money(tot)+".":".")});
+      } else {
+        concl += " You asked for "+money(req)+", which is "+money(req-tot)+" more than your limit, so the most you could borrow is "+money(tot)+".";
+        flags.push("The "+money(req)+" you want is "+money(req-tot)+" more than your limit, so we're showing the most you can borrow.");
+      }
+    }
+    L.push({k:"concl",t:concl});
+    var terms = fallOk&&springOk ? "Fall + Spring" : fallOk ? "Fall only" : "Spring only";
+    L.push({k:"pkg",label:"Your estimate ("+terms+")",sub:pS,unsub:pU,isUG:isUG,subOnly:subOnly});
+    if(!termT){
+      if(!fallOk && fall>0) flags.push("Fall ("+F(fall)+" credits) is below half time, so no loan can be paid out for fall.");
+      if(!springOk && spring>0) flags.push("Spring ("+F(spring)+" credits) is below half time, so no loan can be paid out for spring.");
+    }
+    var status = (subOnly?"Subsidized only · ":"") + (finalT ? "Last-semester loan ("+termName+" only)" : singleT ? "One-semester loan ("+termName+" only)" : oneTerm ? oneTerm+" only · "+pct+"% of the yearly limit" : sor ? "Part time · "+pct+"% of the yearly limit" : "Full time · 100% of the yearly limit");
+    return {none:false, isUG:isUG, sub:pS, unsub:pU, asked:asked, subOnly:subOnly, status:status, lines:L, flags:flags};
+  }
+
+  // ---- results screen ----
+  function showResult(s){
+    var r = compute(s);
+    var showSub = r.isUG, showUnsub = !r.subOnly;
+    $("rLead").textContent = r.none ? "With these credits, you're not eligible yet" : r.asked ? "You can borrow the amount you asked for" : "You may be able to borrow up to";
+    $("rTotal").textContent = money(r.sub+r.unsub);
+    $("rStatus").textContent = r.status;
+    $("rLoans").hidden = r.none;
+    $("rowSub").hidden = !showSub;
+    $("rowUnsub").hidden = !showUnsub;
+    $("rowTot").hidden = !(showSub && showUnsub);
+    $("rSub").textContent = money(r.sub);
+    $("rUnsub").textContent = money(r.unsub);
+    $("rSum").textContent = money(r.sub+r.unsub);
+    $("rNotes").innerHTML = r.flags.map(function(f){ return typeof f==="string" ? "<li>"+esc(f)+"</li>" : '<li class="ok">'+esc(f.t)+"</li>"; }).join("");
+    $("sheet").innerHTML = sheetHtml(r.lines);
+    $("rAnswers").innerHTML = answers(s).map(function(a){
+      return "<div><dt>"+esc(a[0])+"</dt><dd>"+esc(a[1])+'</dd><button type="button" data-go="'+a[2]+'">Change</button></div>';
+    }).join("");
+  }
+
+  function answers(s){
+    var isUG = s.level!=="grad", out = [];
+    out.push(["Student type", isUG?"Undergraduate":"Graduate", "level"]);
+    if(isUG){ out.push(["FAFSA status", s.dep==="ind"?"Independent":"Dependent", "dep"]); out.push(["Class level", GRADE_NAME[s.grade], "grade"]); }
+    else out.push(["Program type", s.gtype==="professional"?"Professional":"Graduate", "gtype"]);
+    var ex = [];
+    if(isUG && s.dep==="dep" && s.plusDenied) ex.push("Parent denied PLUS");
+    if(isUG && s.subOnly) ex.push("Subsidized only");
+    if(isUG && s.singleTerm) ex.push("One semester ("+(s.uterm==="fall"?"Fall":"Spring")+")");
+    if(!isUG && s.gtype==="graduate" && s.finalTerm) ex.push("Last semester ("+(s.lterm==="fall"?"Fall":"Spring")+")");
+    out.push(["Special situations", ex.length?ex.join(", "):"None", "extras"]);
+    var cr = [];
+    if(!$("fallWrap").hidden) cr.push("Fall "+numOf(s.fall));
+    if(!$("springWrap").hidden) cr.push("Spring "+numOf(s.spring));
+    out.push(["Credits", cr.join(", "), "credits"]);
+    out.push(["Amount you want", numOf(s.req)!==null ? money(numOf(s.req)) : "The most I can borrow", "amount"]);
+    return out;
+  }
+
+  function sheetHtml(lines){
+    var html="", inList=false, inMeta=false;
+    lines.forEach(function(l){
+      if(l.k!=="bullet" && inList){ html+="</ul>"; inList=false; }
+      if(l.k!=="meta" && inMeta){ html+="</dl>"; inMeta=false; }
+      if(l.k==="title") html+='<h3 class="ws-title">'+esc(l.t)+"</h3>";
+      else if(l.k==="meta"){ if(!inMeta){ html+='<dl class="meta">'; inMeta=true; } html+="<dt>"+esc(l.label)+"</dt><dd>"+esc(l.t)+"</dd>"; }
+      else if(l.k==="head") html+='<h4 class="ws-head">'+esc(l.t)+"</h4>";
+      else if(l.k==="bullet"){ if(!inList){ html+="<ul>"; inList=true; } html+='<li class="'+(l.c||"")+'">'+esc(l.t)+"</li>"; }
+      else if(l.k==="quick") html+='<p class="quick">'+esc(l.t)+"</p>";
+      else if(l.k==="concl") html+='<p class="concl">'+esc(l.t)+"</p>";
+      else if(l.k==="pkg"){
+        html+='<h4 class="ws-head">'+esc(l.label)+'</h4><table class="pkg"><tbody>'+
+          (l.isUG?'<tr><th scope="row">Subsidized</th><td>'+money(l.sub)+"</td></tr>":"")+
+          (l.subOnly?"":'<tr><th scope="row">Unsubsidized</th><td>'+money(l.unsub)+"</td></tr>")+
+          '<tr class="tot"><th scope="row">Total</th><td>'+money(l.sub+l.unsub)+"</td></tr></tbody></table>";
+      }
+    });
+    if(inList) html+="</ul>";
+    if(inMeta) html+="</dl>";
+    return html;
+  }
+
+  // ---- moving between steps ----
+  var current = "level";
+  function go(step, focus){
+    var s = read(); sync(s);
+    var list = stepList(s);
+    if(list.indexOf(step)<0) step = "level";
+    current = step;
+    form.querySelectorAll(".step").forEach(function(el){ el.classList.toggle("on", el.getAttribute("data-step")===step); });
+    var idx = list.indexOf(step), count = list.length-1;
+    $("progText").textContent = step==="result" ? "Your estimate" : "Question "+(idx+1)+" of "+count;
+    $("progBar").style.width = (step==="result" ? 100 : Math.round(idx/count*100)) + "%";
+    if(step==="result") showResult(s);
+    var sec = form.querySelector('.step[data-step="'+step+'"]');
+    sec.querySelectorAll(".err").forEach(function(e){ e.textContent=""; });
+    if(focus!==false){
+      var top = form.getBoundingClientRect().top + window.scrollY - 70;
+      if(window.scrollY > top) window.scrollTo(0, Math.max(0, top));
+      var h = sec.querySelector("h2"); if(h) h.focus({preventScroll:true});
+    }
+  }
+  function next(){
+    var s = read(), err = check(current, s);
+    var sec = form.querySelector('.step[data-step="'+current+'"]');
+    var box = sec.querySelector(".err");
+    if(err){ if(box) box.textContent = err; return; }
+    var list = stepList(s);
+    go(list[list.indexOf(current)+1]);
+  }
+  function back(){
+    var list = stepList(read());
+    go(list[Math.max(0, list.indexOf(current)-1)]);
+  }
+
+  // remember answers in this browser only
+  var KEY = "qc-loan-estimator-2026-27-v2";
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(read())); }catch(e){} }
+  function restore(){
+    try{
+      var s = JSON.parse(localStorage.getItem(KEY)||"null"); if(!s) return;
+      Object.keys(s).forEach(function(k){
+        form.querySelectorAll('[name="'+k+'"]').forEach(function(el){
+          if(el.type==="radio") el.checked = el.value===s[k];
+          else if(el.type==="checkbox") el.checked = !!s[k];
+          else el.value = s[k]==null ? "" : s[k];
+        });
+      });
+    }catch(e){}
+  }
+
+  // auto-advance when a single-choice answer is tapped or clicked
+  var lastPointer = 0;
+  form.addEventListener("pointerdown", function(e){ if(e.target.closest(".choices.single")) lastPointer = Date.now(); });
+  form.addEventListener("change", function(e){
+    var s = read(); sync(s); save();
+    var err = form.querySelector(".step.on .err"); if(err) err.textContent = "";
+    if(e.target.type==="radio" && e.target.closest(".choices.single") && Date.now()-lastPointer<1500){
+      setTimeout(next, 260);
+    }
+  });
+  form.addEventListener("input", function(e){ if(e.target.type==="number"){ e.target.removeAttribute("aria-invalid"); save(); } });
+  form.addEventListener("submit", function(e){ e.preventDefault(); });
+  form.addEventListener("keydown", function(e){ if(e.key==="Enter" && e.target.type==="number"){ e.preventDefault(); next(); } });
+  form.addEventListener("click", function(e){
+    var t = e.target.closest("button"); if(!t) return;
+    if(t.classList.contains("next")) next();
+    else if(t.classList.contains("back")) back();
+    else if(t.hasAttribute("data-go")) go(t.getAttribute("data-go"));
+  });
+  $("restart").addEventListener("click", function(){
+    form.reset();
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    go("level");
+  });
+  $("printBtn").addEventListener("click", function(){
+    $("mathBox").open = true;
+    var old = document.title;
+    document.title = "Direct Loan Estimate 2026-27";
+    window.print();
+    setTimeout(function(){ document.title = old; }, 1000);
+  });
+  window.addEventListener("beforeprint", function(){ $("mathBox").open = true; });
+
+  restore();
+  go("level", false);
+})();
