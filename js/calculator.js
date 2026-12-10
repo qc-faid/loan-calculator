@@ -397,7 +397,16 @@
     window.print();
     setTimeout(function(){ document.title = old; }, 1000);
   });
-  window.addEventListener("beforeprint", function(){ $("mathBox").open = true; });
+  // Printouts always include the calculation plus "How this estimate works" and "Important information".
+  var printOpen = [];
+  window.addEventListener("beforeprint", function(){
+    $("mathBox").open = true;
+    printOpen = [].map.call(document.querySelectorAll(".info details"), function(d){ var was = d.open; d.open = true; return [d, was]; });
+  });
+  window.addEventListener("afterprint", function(){
+    printOpen.forEach(function(p){ p[0].open = p[1]; });
+    printOpen = [];
+  });
 
   go("level", false);
 })();
