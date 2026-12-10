@@ -278,7 +278,7 @@ footer p{margin:0 0 6px}
         <div class="totals">
           <div><div class="k">Subsidized</div><div class="v num" id="tSub">—</div></div>
           <div><div class="k">Unsubsidized</div><div class="v num" id="tUnsub">—</div></div>
-          <div class="grand"><div class="k">Total you can borrow</div><div class="v num" id="tTot">—</div></div>
+          <div class="grand"><div class="k" id="tTotK">Total you can borrow</div><div class="v num" id="tTot">—</div></div>
         </div>
         <p class="status" id="status"></p>
         <ul class="flags" id="flags"></ul>
@@ -561,7 +561,7 @@ footer p{margin:0 0 6px}
       if(!springOk && spring>0) flags.push("Spring ("+F(spring)+" credits) is below half time, so no loan can be paid out for spring.");
     }
     var status = (subOnly?"Subsidized only · ":"") + (finalT ? "Last-semester loan ("+termName+" only)" : singleT ? "One-semester loan ("+termName+" only)" : oneTerm ? oneTerm+" only: "+pct+"% of the yearly limit" : sor ? "Less than full time: "+pct+"% of the yearly limit" : "Full time: 100% of the yearly limit");
-    render({sub:pS,unsub:pU,isUG:isUG}, status, L, flags);
+    render({sub:pS,unsub:pU,isUG:isUG,asked:req!==null && req<tot}, status, L, flags);
   }
 
   var lastLines = null;
@@ -570,6 +570,7 @@ footer p{margin:0 0 6px}
     $("tSub").textContent = res ? (res.isUG ? money(res.sub) : "N/A") : "—";
     $("tUnsub").textContent = res ? money(res.unsub) : "—";
     $("tTot").textContent = res ? money(res.sub+res.unsub) : "—";
+    $("tTotK").textContent = res && res.asked ? "Your total (what you asked for)" : "Total you can borrow";
     $("status").textContent = status || "";
     $("flags").innerHTML = (flags||[]).map(function(f){
       return typeof f==="string" ? "<li>"+esc(f)+"</li>" : '<li class="ok">'+esc(f.t)+"</li>";
