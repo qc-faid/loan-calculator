@@ -127,6 +127,10 @@ button{font:inherit;cursor:pointer}
 .fold summary::after{content:"";width:8px;height:8px;margin-right:4px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .25s var(--ease)}
 .fold[open] summary::after{transform:rotate(-135deg)}
 .fold[open] > :not(summary){animation:in .35s var(--ease)}
+.fold[open] summary{font-weight:600;color:var(--red-dark)}
+.fold[open] > :not(summary){margin:0 0 16px;padding:16px 18px;background:var(--soft);border-radius:12px;font-size:.92rem}
+.fold .answers dt,.fold .answers button{font-size:inherit}
+.fold[open] > ul{padding-left:2.4em}
 .answers{margin:0 0 12px;padding:0}
 .answers div{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
 .answers div:last-child{border-bottom:0}
@@ -196,4 +200,5 @@ footer .f-ver{margin-top:16px;font-size:.78rem;color:#9A9A9A}
   .print-foot{display:block !important;margin-top:20px;font-size:9pt;color:#444}
 }
 .print-foot{display:none}
+@media print{.fold[open] > :not(summary){padding:0;margin:0;background:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
