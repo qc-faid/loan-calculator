@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026–27 Federal Direct Loan Estimator | Queens College Financial Aid</title>
 <meta name="description" content="Answer a few quick questions to estimate how much you may be able to borrow in Federal Direct Subsidized and Unsubsidized Loans for 2026–27 at Queens College.">
+<link rel="icon" href="https://www.qc.cuny.edu/faid/wp-content/uploads/sites/102/2023/02/cropped-qc-favicon-150x150.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Minimal, centered, Queens College colors. Aptos where installed, Figtree (a close free match) everywhere else. */
+/* Minimal, centered, Queens College branding and colors. Aptos where installed, Figtree (a close free match) everywhere else. */
 :root{
   --red:#E71939; --red-dark:#B5122C; --red-tint:#FDF3F5; --ink:#1B1B1F; --muted:#6B7078;
   --line:#E7E9EC; --line-2:#D6DADF; --soft:#F6F7F8; --focus:#1A66D2;
@@ -24,13 +25,17 @@ a{color:var(--red-dark);text-underline-offset:3px}
 h1,h2,h3{font-family:inherit;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin:0}
 [hidden]{display:none !important}
 
-/* header */
-.top{border-top:4px solid var(--red);text-align:center;padding:64px 24px 0}
-.brand{margin:0;font-size:.85rem;color:var(--muted)}
-.brand span{color:var(--red);font-weight:600}
-.brand span::after{content:"";display:inline-block;width:1px;height:12px;background:var(--line-2);margin:0 10px;vertical-align:-1px}
-.top h1{margin:18px auto 0;font-size:clamp(1.6rem,4.4vw,2.1rem);max-width:20ch}
-.top .sub{margin:14px auto 0;color:var(--muted);max-width:40ch}
+/* Queens College header, title band and footer */
+.site{border-top:6px solid var(--red);background:#fff;border-bottom:1px solid var(--line)}
+.site-in{max-width:960px;margin:0 auto;padding:18px 24px;display:flex;justify-content:center}
+.logo{display:inline-block;line-height:0}
+.logo img{height:56px;width:auto}
+.logo-text{font-weight:700;color:var(--red);font-size:1.3rem;line-height:56px}
+.band{background:#F1F1F1;text-align:center;padding:52px 24px 46px;border-bottom:1px solid #E2E2E2}
+.dept{margin:0;font-size:.85rem;font-weight:600;color:var(--red)}
+.band h1{margin:12px auto 0;font-size:clamp(1.6rem,4.4vw,2.2rem);max-width:20ch;color:#111}
+.band .sub{margin:14px auto 0;color:#55595F;max-width:40ch}
+.chev{display:block;width:74px;height:14px;margin:22px auto 0}
 
 /* progress */
 .shell{max-width:600px;margin:0 auto;padding:48px 24px 80px}
@@ -159,13 +164,16 @@ button{font:inherit;cursor:pointer}
 .sheet .pkg td{text-align:right;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .sheet .pkg .tot th,.sheet .pkg .tot td{font-weight:600;border-bottom:0;border-top:1.5px solid var(--ink)}
 
-footer{max-width:600px;margin:0 auto;padding:32px 24px 56px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);text-align:center}
-footer p{margin:0 0 4px}
+footer{background:#303030;color:#C9C9C9;text-align:center;padding:44px 24px 52px;font-size:.85rem;border-top:6px solid var(--red)}
+footer p{margin:0 0 6px}
+footer .f-name{color:#fff;font-weight:600;font-size:.95rem}
+footer .f-links{margin-top:16px}
+footer a{color:#fff;text-underline-offset:3px}
 
 @media print{
   @page{margin:.6in}
   body{font-size:11pt}
-  .top,.progress,.nav,.res-top,.loans,.notes,.fold.gloss-box,.fold.ans-box,footer,.disclaimer,.fold>summary{display:none !important}
+  .site,.band,.progress,.nav,.res-top,.loans,.notes,.fold.gloss-box,.fold.ans-box,footer,.disclaimer,.fold>summary{display:none !important}
   .shell{padding:0;max-width:none}
   .fold,.step .fold:first-of-type{border:0;margin:0}
   .step{text-align:left}
@@ -177,11 +185,18 @@ footer p{margin:0 0 4px}
 </style>
 </head>
 <body>
-<header class="top">
-  <p class="brand"><span>Queens College</span>Office of Financial Aid Services</p>
+<header class="site">
+  <div class="site-in">
+    <a class="logo" href="https://www.qc.cuny.edu/faid/"><img src="https://www.qc.cuny.edu/faid/wp-content/uploads/sites/102/2021/07/New-Lockup-1.jpg" alt="Queens College, City University of New York" width="211" height="56" onerror="this.parentNode.innerHTML='<span class=&quot;logo-text&quot;>Queens College</span>'"></a>
+  </div>
+</header>
+
+<section class="band">
+  <p class="dept">Office of Financial Aid Services</p>
   <h1>2026–27 Federal Direct Loan Estimator</h1>
   <p class="sub">Answer a few quick questions to see how much you may be able to borrow. It takes about a minute.</p>
-</header>
+  <svg class="chev" viewBox="0 0 74 14" aria-hidden="true"><g fill="#E71939"><path d="M0 0h6l7 7-7 7H0l7-7z" opacity=".2"/><path d="M15 0h6l7 7-7 7h-6l7-7z" opacity=".4"/><path d="M30 0h6l7 7-7 7h-6l7-7z" opacity=".6"/><path d="M45 0h6l7 7-7 7h-6l7-7z" opacity=".8"/><path d="M60 0h6l7 7-7 7h-6l7-7z"/></g></svg>
+</section>
 
 <main class="shell">
   <div class="progress" aria-hidden="true"><span id="progText">Question 1</span><div class="bar"><i id="progBar"></i></div></div>
@@ -321,8 +336,9 @@ footer p{margin:0 0 4px}
 </main>
 
 <footer>
-  <p>Queens College, City University of New York · Office of Financial Aid Services · 65-30 Kissena Blvd, Flushing, NY 11367</p>
-  <p><a href="https://www.qc.cuny.edu/faid/contact-us/">Contact Financial Aid</a> · <a href="https://studentaid.gov">StudentAid.gov</a> · <a href="https://www.qc.cuny.edu/faid/">Financial aid at Queens College</a></p>
+  <p class="f-name">Queens College · Office of Financial Aid Services</p>
+  <p>City University of New York · 65-30 Kissena Blvd, Flushing, NY 11367</p>
+  <p class="f-links"><a href="https://www.qc.cuny.edu/faid/contact-us/">Contact Financial Aid</a> · <a href="https://studentaid.gov">StudentAid.gov</a> · <a href="https://www.qc.cuny.edu/faid/">Financial aid at Queens College</a></p>
 </footer>
 
 <script>
