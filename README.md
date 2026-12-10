@@ -10,30 +10,34 @@ It is linked from the Queens College Office of Financial Aid Services loans page
 
 ## What students can do with it
 
-Students answer a few short questions, and the estimate updates right away as they type. Nothing is submitted or sent anywhere.
+The calculator walks students through **one question at a time**, with a progress bar at the top ("Question 2 of 6"). Answers are large cards students can tap on a phone or click on a computer. Picking an answer moves to the next question automatically, and a **Back** button lets them go back. It takes about a minute. Nothing is submitted or sent anywhere.
 
-1. **Choose a student level:** undergraduate or graduate.
-2. **Undergraduates** pick their FAFSA dependency status (dependent or independent) and class level (freshman to senior).
-   **Graduate students** pick their program type (graduate or professional).
-3. **Enter fall and spring credits.**
-4. *(Optional)* Enter how much they want to borrow.
-5. *(Optional, under "More options")* Check any special situations that apply:
+**The questions:**
+
+1. **Undergraduate or graduate?**
+2. **Undergraduates:** FAFSA dependency status (dependent or independent), then class level (freshman to senior).
+   **Graduate students:** program type (graduate or professional).
+3. **Do any of these apply?** Students check any that fit, or just continue:
    - Parent was denied a Parent PLUS Loan (dependent undergraduates get the higher independent limits)
    - Subsidized loan only
    - Loan for one semester only (undergraduates who are not graduating)
-   - Last-semester loan (graduate students finishing in fall or spring)
+   - Last semester before graduating (graduate students)
    - "Legacy" borrower who keeps the limits from before July 1, 2026
-   - Amounts already borrowed, to check lifetime (aggregate) limits
+   - Has borrowed federal student loans before
+4. **How many credits?** Fall and spring, or just one semester if they chose a one-semester loan.
+5. **How much have you borrowed so far?** Only shown if they said they've borrowed before. Used to check lifetime (aggregate) limits.
+6. **How much would you like to borrow?** Optional. Leaving it blank shows the most they can borrow.
 
-The results panel then shows:
+**The results screen shows:**
 
-- **Subsidized, Unsubsidized and total** amounts they may be able to borrow
+- The **total** they may be able to borrow in large type, split into **Subsidized** and **Unsubsidized**
 - Plain-language notes, such as "Fall is below half time" or "You're close to your lifetime limit"
-- **"How we got this"**: a step-by-step worksheet showing every calculation
-- A **Print or save as PDF** button that prints only the worksheet
-- A short glossary of terms such as *subsidized*, *unsubsidized*, *half time* and *prorated*
+- **See how we calculated this**: a step-by-step worksheet with every calculation
+- **Your answers**, each with a **Change** link that jumps back to that question
+- **What do these words mean?**: a short glossary of *subsidized*, *unsubsidized*, *half time* and *prorated*
+- **Print or save as PDF** (prints just the worksheet) and **Start over**
 
-Answers are remembered in the student's own browser, so the page keeps their entries if they come back. **Start over** clears them.
+Answers are remembered in the student's own browser, so their choices are still filled in if they come back. **Start over** clears them.
 
 > **This is an estimate, not a loan offer.** A student's actual loan also depends on cost of attendance, other aid, enrollment and loan history. Official amounts appear on the student's financial aid offer.
 
