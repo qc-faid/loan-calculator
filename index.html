@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=2.0">
+<link rel="stylesheet" href="css/styles.css?v=1.5">
 </head>
 <body>
 <header class="site">
@@ -21,112 +21,147 @@
 <section class="band">
   <p class="dept">Office of Financial Aid Services</p>
   <h1>2026–27 Federal Direct Loan Estimator</h1>
-  <p class="sub">Starting in 2026–27, federal Direct Loans are reduced for students taking fewer than full-time credits. Enter your details to see your estimate.</p>
+  <p class="sub">Starting in 2026–27, federal Direct Loans are reduced for students taking fewer than full-time credits. Answer a few quick questions to see your estimate. It takes about a minute.</p>
   <svg class="chev" viewBox="0 0 74 14" aria-hidden="true"><g fill="#E71939"><path d="M0 0h6l7 7-7 7H0l7-7z" opacity=".2"/><path d="M15 0h6l7 7-7 7h-6l7-7z" opacity=".4"/><path d="M30 0h6l7 7-7 7h-6l7-7z" opacity=".6"/><path d="M45 0h6l7 7-7 7h-6l7-7z" opacity=".8"/><path d="M60 0h6l7 7-7 7h-6l7-7z"/></g></svg>
 </section>
 
 <main class="shell">
-  <div class="calc">
-    <form class="panel inputs" id="f" autocomplete="off" novalidate>
-      <div class="row-f">
-        <span class="lbl" id="l-level">Student level</span>
-        <div class="seg" role="radiogroup" aria-labelledby="l-level">
-          <label><input type="radio" name="level" value="ugrd" checked><span>Undergraduate</span></label>
-          <label><input type="radio" name="level" value="grad"><span>Graduate</span></label>
-        </div>
-      </div>
+  <div class="progress" aria-hidden="true"><span id="progText">Question 1</span><div class="bar"><i id="progBar"></i></div></div>
+  <form class="card" id="f" autocomplete="off" novalidate>
 
-      <div class="row-f" data-if="ug">
-        <span class="lbl" id="l-dep">FAFSA dependency status</span>
-        <div class="seg" role="radiogroup" aria-labelledby="l-dep">
-          <label><input type="radio" name="dep" value="dep" checked><span>Dependent</span></label>
-          <label><input type="radio" name="dep" value="ind"><span>Independent</span></label>
-        </div>
-        <p class="hint">You'll find it on your FAFSA Submission Summary.</p>
+    <!-- 1. level -->
+    <section class="step" data-step="level">
+      <h2 tabindex="-1">Are you an undergraduate or a graduate student?</h2>
+      <div class="choices single" role="radiogroup">
+        <label class="choice"><input type="radio" name="level" value="ugrd"><span class="dot"></span><span><span class="t">Undergraduate</span><span class="d">Working toward a bachelor's degree</span></span></label>
+        <label class="choice"><input type="radio" name="level" value="grad"><span class="dot"></span><span><span class="t">Graduate</span><span class="d">Working toward a master's, doctorate or graduate certificate</span></span></label>
       </div>
+      <p class="err" role="alert"></p>
+      <div class="nav"><span></span><button type="button" class="btn next">Continue</button></div>
+    </section>
 
-      <div class="row-f" data-if="ug">
-        <span class="lbl" id="l-grade">Class level</span>
-        <div class="seg four" role="radiogroup" aria-labelledby="l-grade">
-          <label><input type="radio" name="grade" value="fr"><span>Freshman</span></label>
-          <label><input type="radio" name="grade" value="so"><span>Sophomore</span></label>
-          <label><input type="radio" name="grade" value="jr"><span>Junior</span></label>
-          <label><input type="radio" name="grade" value="sr"><span>Senior</span></label>
-        </div>
-        <button type="button" class="link" id="unsureBtn" aria-expanded="false" aria-controls="unsureBox">Not sure? Enter your earned credits</button>
-        <div class="sub-f" id="unsureBox" hidden>
-          <label class="lbl-sm" for="earned">Credits earned toward your degree</label>
-          <input type="number" id="earned" name="earned" min="0" max="400" step="0.5" inputmode="decimal" placeholder="e.g. 45">
-          <p class="gl" id="gradeOut" aria-live="polite"></p>
-          <p class="hint">Transfer students can check how many credits Queens College accepted in <a href="https://degreeworks.cuny.edu/" target="_blank" rel="noopener">DegreeWorks</a>.</p>
-        </div>
+    <!-- 2a. dependency -->
+    <section class="step" data-step="dep">
+      <h2 tabindex="-1">What's your dependency status on the FAFSA?</h2>
+      <p class="help">You'll find it on your FAFSA Submission Summary. Not sure? Choose Dependent.</p>
+      <div class="choices single" role="radiogroup">
+        <label class="choice"><input type="radio" name="dep" value="dep"><span class="dot"></span><span><span class="t">Dependent</span><span class="d">You included your parents' information on the FAFSA</span></span></label>
+        <label class="choice"><input type="radio" name="dep" value="ind"><span class="dot"></span><span><span class="t">Independent</span><span class="d">For example, you're 24 or older, married, a veteran, or you support a child</span></span></label>
       </div>
+      <p class="err" role="alert"></p>
+      <div class="nav"><button type="button" class="back">Back</button><button type="button" class="btn next">Continue</button></div>
+    </section>
 
-      <div class="row-f">
-        <span class="lbl" id="l-period">Loan period</span>
-        <div class="seg" role="radiogroup" aria-labelledby="l-period">
-          <label><input type="radio" name="period" value="both" checked><span>Fall &amp; Spring</span></label>
-          <label><input type="radio" name="period" value="one"><span>One semester</span></label>
+    <!-- 2b. grade -->
+    <section class="step" data-step="grade">
+      <h2 tabindex="-1">What's your class level?</h2>
+      <p class="help">Your class level for loans is based on the credits you've earned toward your degree.</p>
+      <div class="choices two single" role="radiogroup">
+        <label class="choice"><input type="radio" name="grade" value="fr"><span class="dot"></span><span><span class="t">Freshman</span><span class="d">0–29 credits</span></span></label>
+        <label class="choice"><input type="radio" name="grade" value="so"><span class="dot"></span><span><span class="t">Sophomore</span><span class="d">30–59 credits</span></span></label>
+        <label class="choice"><input type="radio" name="grade" value="jr"><span class="dot"></span><span><span class="t">Junior</span><span class="d">60–89 credits</span></span></label>
+        <label class="choice"><input type="radio" name="grade" value="sr"><span class="dot"></span><span><span class="t">Senior</span><span class="d">90 or more credits</span></span></label>
+        <label class="choice wide"><input type="radio" name="grade" value="unsure"><span class="dot"></span><span><span class="t">I'm not sure</span><span class="d">We'll work it out from your credits</span></span></label>
+      </div>
+      <div class="more unsure-box" data-if="unsure">
+        <div class="field"><label for="earned">How many credits have you earned?</label><input type="number" id="earned" name="earned" min="0" max="400" step="0.5" inputmode="decimal" placeholder="e.g. 45"></div>
+        <p class="help">Count only earned credits that apply to your degree. Transfer students can check how many credits Queens College accepted in <a href="https://degreeworks.cuny.edu/" target="_blank" rel="noopener">DegreeWorks</a>.</p>
+        <p class="gl" id="gradeOut" aria-live="polite"></p>
+      </div>
+      <p class="err" role="alert"></p>
+      <div class="nav"><button type="button" class="back">Back</button><button type="button" class="btn next">Continue</button></div>
+    </section>
+
+    <!-- 3. special situations -->
+    <section class="step" data-step="extras">
+      <h2 tabindex="-1">Do any of these situations apply to you?</h2>
+      <p class="help">Most students borrow for both Fall and Spring. If that's you, choose “None of these apply to me.”</p>
+      <div class="choices">
+        <div data-if="ug">
+          <label class="choice"><input type="checkbox" name="subOnly"><span class="dot"></span><span><span class="t">I only want a Subsidized loan</span><span class="d">Choose this if you don't want an Unsubsidized loan. The estimate will show only Subsidized.</span></span></label>
         </div>
-        <div class="sub-f" data-if="one">
-          <span class="lbl-sm" id="l-term">Which semester?</span>
-          <div class="seg" role="radiogroup" aria-labelledby="l-term">
-            <label><input type="radio" name="term" value="fall" checked><span>Fall 2026</span></label>
-            <label><input type="radio" name="term" value="spring"><span>Spring 2027</span></label>
+        <div data-if="ug">
+          <label class="choice"><input type="checkbox" name="singleTerm"><span class="dot"></span><span><span class="t">I only need a loan for one semester</span><span class="d">Choose this if you're borrowing for only Fall or only Spring, and you're not graduating that semester.</span></span></label>
+          <div class="more" data-if="singleTerm">
+            <span class="lbl">Which semester?</span>
+            <div class="pills"><label><input type="radio" name="uterm" value="fall" checked><span>Fall 2026</span></label><label><input type="radio" name="uterm" value="spring"><span>Spring 2027</span></label></div>
           </div>
-          <p class="hint" id="oneHint"></p>
+        </div>
+        <div data-if="final">
+          <label class="choice"><input type="checkbox" name="finalTerm"><span class="dot"></span><span><span class="t">I'm graduating this school year</span><span class="d">Choose this if Fall or Spring is your last semester and you only need a loan for that semester.</span></span></label>
+          <div class="more" data-if="finalTerm">
+            <span class="lbl">Which semester is your last?</span>
+            <div class="pills"><label><input type="radio" name="lterm" value="fall" checked><span>Fall 2026</span></label><label><input type="radio" name="lterm" value="spring"><span>Spring 2027</span></label></div>
+          </div>
+        </div>
+        <div>
+          <label class="choice"><input type="checkbox" name="none"><span class="dot"></span><span><span class="t">None of these apply to me</span><span class="d">You'll get an estimate for both Fall and Spring.</span></span></label>
         </div>
       </div>
+      <p class="err" role="alert"></p>
+      <div class="nav"><button type="button" class="back">Back</button><button type="button" class="btn next">Continue</button></div>
+    </section>
 
-      <div class="row-f">
-        <span class="lbl">Credits you plan to take</span>
-        <div class="pair" id="credFields">
-          <div id="fallWrap"><label class="lbl-sm" for="fall">Fall 2026</label><input type="number" id="fall" name="fall" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
-          <div id="springWrap"><label class="lbl-sm" for="spring">Spring 2027</label><input type="number" id="spring" name="spring" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
-        </div>
-        <p class="hint" id="credHelp"></p>
+    <!-- 4. credits -->
+    <section class="step" data-step="credits">
+      <h2 tabindex="-1" id="credQ">How many credits are you taking?</h2>
+      <p class="help" id="credHelp"></p>
+      <div class="fields" id="credFields">
+        <div class="field" id="fallWrap"><label for="fall">Fall 2026 <span class="sm">credits</span></label><input type="number" id="fall" name="fall" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
+        <div class="field" id="springWrap"><label for="spring">Spring 2027 <span class="sm">credits</span></label><input type="number" id="spring" name="spring" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
       </div>
+      <p class="help note-sm">Count only courses that count toward your degree. This estimate covers fall and spring only. For summer loans, contact Financial Aid.</p>
+      <p class="err" role="alert"></p>
+      <div class="nav"><button type="button" class="back">Back</button><button type="button" class="btn next">Continue</button></div>
+    </section>
 
-      <div class="row-f" data-if="ug">
-        <label class="check"><input type="checkbox" name="subOnly"><span>I only want a Subsidized loan</span></label>
+    <!-- 5. amount -->
+    <section class="step" data-step="amount">
+      <h2 tabindex="-1">How much would you like to borrow?</h2>
+      <p class="help">Leave this blank to see the most you can borrow.</p>
+      <div class="fields one">
+        <div class="field"><label for="req" class="vh">Amount you'd like to borrow</label><div class="money"><input type="number" id="req" name="req" min="0" step="1" inputmode="numeric" placeholder="Optional"></div></div>
       </div>
+      <p class="err" role="alert"></p>
+      <div class="nav"><button type="button" class="back">Back</button><button type="button" class="btn next">See my estimate</button></div>
+    </section>
 
-      <div class="row-f last">
-        <label class="lbl" for="req">Amount you want to borrow <span class="opt">optional</span></label>
-        <div class="money"><input type="number" id="req" name="req" min="0" step="1" inputmode="numeric" placeholder="Leave blank for the most you can borrow"></div>
+    <!-- results -->
+    <section class="step" data-step="result" aria-live="polite">
+      <h2 tabindex="-1" class="vh">Your estimate</h2>
+      <div class="res-top">
+        <p class="lead" id="rLead">You may be able to borrow up to</p>
+        <p class="big" id="rTotal">$0</p>
+        <span class="tag" id="rStatus"></span>
+        <p class="reduce" id="rReduce" hidden></p>
       </div>
-
-      <button type="button" class="link reset" id="restart">Reset</button>
-    </form>
-
-    <section class="panel result" id="result" aria-live="polite" aria-labelledby="resTitle">
-      <h2 class="res-h" id="resTitle">Your estimate</h2>
-      <p class="empty" id="rEmpty">Choose your class level and enter your credits to see your estimate.</p>
-      <div id="rBody" hidden>
-        <div class="res-top">
-          <p class="lead" id="rLead">You may be able to borrow up to</p>
-          <p class="big" id="rTotal">$0</p>
-          <span class="tag" id="rStatus"></span>
-          <p class="reduce" id="rReduce" hidden></p>
-        </div>
-        <div class="loans" id="rLoans">
-          <div class="loan" id="rowSub"><div><span class="name">Subsidized</span><span class="what">Interest is paid for you while you're in school at least half time.</span></div><b id="rSub">$0</b></div>
-          <div class="loan" id="rowUnsub"><div><span class="name">Unsubsidized</span><span class="what">Interest starts once the loan is paid out.</span></div><b id="rUnsub">$0</b></div>
-          <div class="loan total" id="rowTot"><div><span class="name">Total</span></div><b id="rSum">$0</b></div>
-        </div>
-        <div class="terms-split" id="rTerms">
-          <div><span>Fall 2026</span><b id="rFall">$0</b><small id="rFallD"></small></div>
-          <div><span>Spring 2027</span><b id="rSpring">$0</b><small id="rSpringD"></small></div>
-        </div>
-        <ul class="notes" id="rNotes"></ul>
-        <details class="fold" id="mathBox"><summary>See how we calculated this</summary><div class="sheet" id="sheet"></div></details>
-        <button type="button" class="btn ghost print" id="printBtn">Print or save as PDF</button>
+      <div class="loans" id="rLoans">
+        <div class="loan" id="rowSub"><div><span class="name">Subsidized loan</span><span class="what">The government pays the interest while you're in school at least half time.</span></div><b id="rSub">$0</b></div>
+        <div class="loan" id="rowUnsub"><div><span class="name">Unsubsidized loan</span><span class="what">Interest starts adding up once the loan is paid out.</span></div><b id="rUnsub">$0</b></div>
+        <div class="loan total" id="rowTot"><div><span class="name">Total for 2026–27</span></div><b id="rSum">$0</b></div>
       </div>
+      <div class="terms-split" id="rTerms">
+        <div><span>Fall 2026</span><b id="rFall">$0</b><small id="rFallD"></small></div>
+        <div><span>Spring 2027</span><b id="rSpring">$0</b><small id="rSpringD"></small></div>
+      </div>
+      <ul class="notes" id="rNotes"></ul>
+
+      <details class="fold" id="mathBox"><summary>See how we calculated this</summary><div class="sheet" id="sheet"></div></details>
+      <details class="fold ans-box"><summary>Your answers</summary><dl class="answers" id="rAnswers"></dl></details>
+      <details class="fold gloss-box"><summary>What do these words mean?</summary>
+        <dl class="gloss">
+          <dt>Subsidized loan</dt><dd>For undergraduates with financial need. The government pays the interest while you're in school at least half time.</dd>
+          <dt>Unsubsidized loan</dt><dd>Not based on need. Interest starts adding up as soon as the loan is paid out.</dd>
+          <dt>Half time</dt><dd>At least 6 credits in a semester for undergraduates, or 4.5 for graduate students. You need to be at least half time to get a loan.</dd>
+          <dt>Prorated</dt><dd>If you take fewer credits than full time, your loan limit goes down in proportion to your credits.</dd>
+        </dl>
+      </details>
+
+      <div class="nav"><button type="button" class="btn ghost" id="restart">Start over</button><button type="button" class="btn" id="printBtn">Print or save as PDF</button></div>
+      <p class="disclaimer">This is an estimate, not a loan offer. Your actual loan also depends on your cost of attendance, other financial aid, enrollment and loan history. Your official amounts appear on your financial aid offer. Questions? <a href="https://www.qc.cuny.edu/faid/contact-us/">Contact Financial Aid</a>.</p>
       <p class="print-foot">Estimate only. Official loan amounts are on your financial aid offer from the Queens College Office of Financial Aid Services.</p>
     </section>
-  </div>
-
-  <a class="mbar" id="mbar" href="#result" hidden><span>Estimated total</span><b id="mTotal">$0</b><span class="go">See details</span></a>
+  </form>
 
   <div class="info">
     <details class="fold">
@@ -179,9 +214,9 @@
   <p class="f-name">Queens College · Office of Financial Aid Services</p>
   <p>City University of New York · 65-30 Kissena Blvd, Flushing, NY 11367</p>
   <p class="f-links"><a href="https://www.qc.cuny.edu/faid/contact-us/">Contact Financial Aid</a> · <a href="https://studentaid.gov">StudentAid.gov</a> · <a href="https://www.qc.cuny.edu/faid/">Financial aid at Queens College</a></p>
-  <p class="f-ver">Estimator version 2.0 for 2026–27 · Last updated December 2026</p>
+  <p class="f-ver">Estimator version 1.5 for 2026–27 · Last updated December 2026</p>
 </footer>
 
-<script src="js/calculator.js?v=2.0"></script>
+<script src="js/calculator.js?v=1.5"></script>
 </body>
 </html>
