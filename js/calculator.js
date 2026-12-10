@@ -231,10 +231,8 @@
       if(req<=tot){
         pS=Math.min(sub,req); pU=req-pS; asked = req<tot;
         concl += " You asked for "+money(req)+", which fits"+(isUG && !subOnly && req<tot?" ("+money(pS)+" Subsidized + "+money(pU)+" Unsubsidized).":".");
-        flags.push({ok:1,t:"Good news: the "+money(req)+" you want fits within your limit"+(req<tot?" of "+money(tot)+".":".")});
       } else {
         concl += " You asked for "+money(req)+", which is "+money(req-tot)+" more than your limit, so the most you could borrow is "+money(tot)+".";
-        flags.push("The "+money(req)+" you want is "+money(req-tot)+" more than your limit, so we're showing the most you can borrow.");
       }
     }
     // divide the loan between fall and spring
@@ -257,19 +255,31 @@
       if(!springOk && spring>0) flags.push("Spring ("+F(spring)+" credits) is below half time, so no loan can be paid out for spring.");
     }
     var status = (subOnly?"Subsidized only · ":"") + (finalT ? "Last-semester loan ("+termName+" only)" : singleT ? "One-semester loan ("+termName+" only)" : oneTerm ? oneTerm+" only · "+pct+"% of the yearly limit" : sor ? "Part time · "+pct+"% of the yearly limit" : "Full time · 100% of the yearly limit");
-    return {none:false, isUG:isUG, sub:pS, unsub:pU, asked:asked, subOnly:subOnly, status:status, lines:L, flags:flags, reduction:reduction, fullMax:fullMax, termT:termT, split:split};
+    return {none:false, isUG:isUG, sub:pS, unsub:pU, asked:asked, req:req, maxTot:tot, subOnly:subOnly, status:status, lines:L, flags:flags, reduction:reduction, fullMax:fullMax, termT:termT, split:split};
   }
 
   // ---- results screen ----
   function showResult(s){
     var r = compute(s);
     var showSub = r.isUG, showUnsub = !r.subOnly;
-    $("rLead").textContent = r.none ? "With these credits, you're not eligible yet" : r.asked ? "You can borrow the amount you asked for" : "You may be able to borrow up to";
+    // when the student entered an amount, show it next to the most they can borrow
+    var hasReq = !r.none && r.req!==null && r.req!==undefined, fits = hasReq && r.req<=r.maxTot;
+    $("rLead").textContent = r.none ? "With these credits, you're not eligible yet" : hasReq ? (fits ? "Yes, you can borrow the amount you asked for" : "You asked for more than your limit. The most you can borrow is") : "You may be able to borrow up to";
     $("rTotal").textContent = money(r.sub+r.unsub);
     $("rStatus").textContent = r.status;
-    var showReduce = !r.none && !r.asked && r.reduction>0;
+    $("rCmp").hidden = !hasReq;
+    $("rVerdict").hidden = !hasReq;
+    if(hasReq){
+      $("rAsk").textContent = money(r.req);
+      $("rMax").textContent = money(r.maxTot);
+      $("rVerdict").className = "verdict " + (fits ? "ok" : "over");
+      $("rVerdict").textContent = fits
+        ? (r.req<r.maxTot ? "Yes. The "+money(r.req)+" you asked for is within your limit. You could borrow up to "+money(r.maxTot-r.req)+" more if you need it." : "Yes. The "+money(r.req)+" you asked for is exactly the most you can borrow.")
+        : "The "+money(r.req)+" you asked for is "+money(r.req-r.maxTot)+" more than your limit, so your estimate shows the most you can borrow: "+money(r.maxTot)+".";
+    }
+    var showReduce = !r.none && r.reduction>0;
     $("rReduce").hidden = !showReduce;
-    $("rReduce").textContent = showReduce ? "That's "+money(r.reduction)+" less than the full "+(r.termT?"semester":"yearly")+" amount of "+money(r.fullMax)+", because you're taking fewer than full-time credits." : "";
+    $("rReduce").textContent = showReduce ? "Your limit of "+money(r.maxTot)+" is "+money(r.reduction)+" less than the full "+(r.termT?"semester":"yearly")+" amount of "+money(r.fullMax)+", because you're taking fewer than full-time credits." : "";
     $("rLoans").hidden = r.none;
     $("rTerms").hidden = r.none;
     if(!r.none) [["fall","rFall","rFallD"],["spring","rSpring","rSpringD"]].forEach(function(t){
