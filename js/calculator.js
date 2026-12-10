@@ -27,6 +27,7 @@
     ["level","dep","grade","gtype","uterm","lterm"].forEach(function(n){ var e=form.querySelector('input[name="'+n+'"]:checked'); s[n]=e?e.value:null; });
     ["subOnly","singleTerm","finalTerm","none"].forEach(function(n){ s[n]=form.elements[n].checked; });
     ["earned","fall","spring","req"].forEach(function(n){ s[n]=form.elements[n].value; });
+    s.gtype = "graduate";
     s.gradeChoice = s.grade;
     if(s.gradeChoice==="unsure") s.grade = gradeOf(s.earned);
     return s;
@@ -36,8 +37,8 @@
   function stepList(s){
     var isUG = s.level!=="grad";
     var a = ["level"];
-    if(isUG) a.push("dep","grade"); else a.push("gtype");
-    if(isUG || s.gtype!=="professional") a.push("extras");
+    if(isUG) a.push("dep","grade");
+    a.push("extras");
     a.push("credits");
     a.push("amount","result");
     return a;
@@ -293,7 +294,6 @@
     var isUG = s.level!=="grad", out = [];
     out.push(["Student type", isUG?"Undergraduate":"Graduate", "level"]);
     if(isUG){ out.push(["FAFSA status", s.dep==="ind"?"Independent":"Dependent", "dep"]); out.push(["Class level", GRADE_NAME[s.grade]+(s.gradeChoice==="unsure" ? " (from "+numOf(s.earned)+" credits)" : ""), "grade"]); }
-    else out.push(["Program type", s.gtype==="professional"?"Professional":"Graduate", "gtype"]);
     var ex = [];
     if(isUG && s.subOnly) ex.push("Subsidized only");
     if(isUG && s.singleTerm) ex.push("One semester ("+(s.uterm==="fall"?"Fall":"Spring")+")");
