@@ -27,7 +27,7 @@ h1,h2,h3{font-family:inherit;font-weight:600;letter-spacing:-.01em;line-height:1
 
 /* progress */
 .shell{max-width:728px;margin:0 auto;padding:28px 24px 48px}
-.progress{text-align:center;margin:0 0 24px}
+.progress{text-align:center;margin:0 0 36px}
 .progress span{display:block;font-size:.8rem;color:var(--muted);margin-bottom:12px}
 .bar{height:3px;margin:0;background:var(--line);border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--red);border-radius:3px;transition:width .5s var(--ease)}
@@ -39,7 +39,7 @@ h1,h2,h3{font-family:inherit;font-weight:600;letter-spacing:-.01em;line-height:1
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .step h2{font-size:clamp(1.4rem,3.8vw,1.7rem);margin:0;outline:none}
 .step .help{margin:8px 0 0;color:var(--muted);font-size:.95rem}
-.choices{display:grid;gap:10px;margin:20px 0 0}
+.choices{display:grid;gap:12px;margin:28px 0 0}
 .choices.two{grid-template-columns:1fr 1fr}
 @media (max-width:420px){.choices.two{grid-template-columns:1fr}}
 @media (min-width:640px){.choices.single:not(.two){grid-template-columns:1fr 1fr}}
@@ -75,7 +75,7 @@ h1,h2,h3{font-family:inherit;font-weight:600;letter-spacing:-.01em;line-height:1
 .mini input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--red);flex:none}
 
 /* inputs */
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 0;text-align:left}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0 0;text-align:left}
 .fields.one{grid-template-columns:1fr}
 @media (max-width:420px){.fields{grid-template-columns:1fr}}
 .field label{display:block;font-size:.92rem;font-weight:500;margin:0 0 10px;text-align:center}
