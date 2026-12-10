@@ -141,10 +141,6 @@ button{font:inherit;cursor:pointer}
 .reduce{margin:14px auto 0;max-width:42ch;font-size:.9rem;color:var(--muted)}
 .things{margin:0 0 18px;padding-left:1.2em;font-size:.92rem}
 .things li{margin:0 0 8px}
-.contact{margin:24px 0 0;padding:20px 20px;border:1px solid var(--line);border-radius:16px;text-align:center}
-.contact h3{font-size:1.05rem;margin:0 0 10px}
-.contact p{margin:4px 0;font-size:.92rem;color:var(--muted)}
-.contact a{font-weight:600}
 .note-sm{font-size:.85rem}
 .gl{margin:14px 0 0;font-weight:600;color:var(--red-dark);text-align:center}
 .gl:empty{display:none}
@@ -162,7 +158,6 @@ button{font:inherit;cursor:pointer}
 .info li{margin:0 0 12px}
 .info ul ul{margin:8px 0 8px}
 .info ul ul li{margin:0 0 4px}
-.info + .contact{margin-top:24px}
 .disclaimer{margin:18px auto 0;font-size:.82rem;color:var(--muted);text-align:center;max-width:46ch}
 
 /* worksheet */
