@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=1.12">
+<link rel="stylesheet" href="css/styles.css?v=1.13">
 </head>
 <body>
 <header class="site">
@@ -137,14 +137,22 @@
         <span class="tag" id="rStatus"></span>
         <p class="reduce" id="rReduce" hidden></p>
       </div>
-      <div class="loans" id="rLoans">
+      <div class="res-sec" id="rLoans">
+        <h3 class="sec-h">Your loans for 2026–27</h3>
+        <p class="sec-d">The federal Direct Loans you may be eligible for this school year.</p>
+        <div class="loans">
         <div class="loan" id="rowSub"><div><span class="name">Subsidized loan</span><span class="what">The government pays the interest while you're in school at least half time.</span></div><b id="rSub">$0</b></div>
         <div class="loan" id="rowUnsub"><div><span class="name">Unsubsidized loan</span><span class="what">Interest starts adding up once the loan is paid out.</span></div><b id="rUnsub">$0</b></div>
         <div class="loan total" id="rowTot"><div><span class="name">Total for 2026–27</span></div><b id="rSum">$0</b></div>
+        </div>
       </div>
-      <div class="terms-split" id="rTerms">
-        <div><span>Fall 2026</span><b id="rFall">$0</b><small id="rFallD"></small></div>
-        <div><span>Spring 2027</span><b id="rSpring">$0</b><small id="rSpringD"></small></div>
+      <div class="res-sec" id="rTerms">
+        <h3 class="sec-h">Your loan by semester</h3>
+        <p class="sec-d">Your loan is paid out in parts, one for each semester you're enrolled at least half time. This is how much you'd get each semester.</p>
+        <div class="terms-split">
+          <div><span>Fall 2026</span><b id="rFall">$0</b><small id="rFallD"></small></div>
+          <div><span>Spring 2027</span><b id="rSpring">$0</b><small id="rSpringD"></small></div>
+        </div>
       </div>
       <ul class="notes" id="rNotes"></ul>
 
@@ -208,9 +216,9 @@
   <p class="f-name">Queens College · Office of Financial Aid Services</p>
   <p>City University of New York · 65-30 Kissena Blvd, Flushing, NY 11367</p>
   <p class="f-links"><a href="https://www.qc.cuny.edu/faid/contact-us/">Contact Financial Aid</a> · <a href="https://studentaid.gov">StudentAid.gov</a> · <a href="https://www.qc.cuny.edu/faid/">Financial aid at Queens College</a></p>
-  <p class="f-ver">Estimator version 1.12 for 2026–27 · Last updated December 2026</p>
+  <p class="f-ver">Estimator version 1.13 for 2026–27 · Last updated December 2026</p>
 </footer>
 
-<script src="js/calculator.js?v=1.12"></script>
+<script src="js/calculator.js?v=1.13"></script>
 </body>
 </html>
