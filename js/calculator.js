@@ -8,7 +8,9 @@
   var GR = {graduate:20500, professional:50000};              // graduate yearly limits (Unsubsidized only)
   var UG_FT = 24, GR_FT = 18;                                  // full-time credits per year
   // ---------------------------------------------------------------------
-  var GRADE_NAME = {fr:"Freshman",so:"Sophomore",jr:"Junior",sr:"Senior"};
+  var GRADE_NAME = {fr:"First-year",so:"Second-year",jr:"Third-year",sr:"Fourth-year"};
+  // Grade level for loans comes from earned credits: 0–29, 30–59, 60–89, 90+
+  function gradeOf(earned){ var n = numOf(earned); if(n===null) return null; return n<30 ? "fr" : n<60 ? "so" : n<90 ? "jr" : "sr"; }
 
   var form = document.getElementById("f");
   var $ = function(id){return document.getElementById(id)};
@@ -21,9 +23,10 @@
   // ---- read all answers from the form ----
   function read(){
     var s = {};
-    ["level","dep","grade","gtype","uterm","lterm"].forEach(function(n){ var e=form.querySelector('input[name="'+n+'"]:checked'); s[n]=e?e.value:null; });
-    ["plusDenied","subOnly","singleTerm","finalTerm"].forEach(function(n){ s[n]=form.elements[n].checked; });
-    ["fall","spring","req"].forEach(function(n){ s[n]=form.elements[n].value; });
+    ["level","dep","gtype","uterm","lterm"].forEach(function(n){ var e=form.querySelector('input[name="'+n+'"]:checked'); s[n]=e?e.value:null; });
+    ["subOnly","singleTerm","finalTerm","none"].forEach(function(n){ s[n]=form.elements[n].checked; });
+    ["earned","fall","spring","req"].forEach(function(n){ s[n]=form.elements[n].value; });
+    s.grade = gradeOf(s.earned);
     return s;
   }
 
@@ -43,12 +46,12 @@
     var isUG = s.level!=="grad";
     var show = {
       ug: isUG,
-      plus: isUG && s.dep==="dep",
       final: !isUG && s.gtype==="graduate",
       singleTerm: isUG && s.singleTerm,
       finalTerm: !isUG && s.gtype==="graduate" && s.finalTerm,
     };
     form.querySelectorAll("[data-if]").forEach(function(el){ el.hidden = !show[el.getAttribute("data-if")]; });
+    $("gradeOut").textContent = s.grade ? "Your grade level for loans: "+GRADE_NAME[s.grade]+" student" : "";
     var finalT = show.finalTerm, singleT = show.singleTerm, term = finalT ? s.lterm : s.uterm;
     var oneSem = finalT || singleT;
     $("fallWrap").hidden = oneSem && term==="spring";
@@ -64,8 +67,15 @@
   function check(step, s){
     if(step==="level" && !s.level) return "Please choose one to continue.";
     if(step==="dep" && !s.dep) return "Please choose one to continue.";
-    if(step==="grade" && !s.grade) return "Please choose your class level to continue.";
+    if(step==="grade"){
+      var n = numOf(s.earned);
+      if(n===null || n>400){ $("earned").setAttribute("aria-invalid","true"); return "Enter the number of credits you've earned (use 0 if you're just starting)."; }
+    }
     if(step==="gtype" && !s.gtype) return "Please choose one to continue.";
+    if(step==="extras"){
+      var any = s.none || (s.level!=="grad" ? (s.subOnly || s.singleTerm) : s.finalTerm);
+      if(!any) return "Choose at least one option. If none fit, choose “None of these apply to me.”";
+    }
     if(step==="credits"){
       var fields = ["fall","spring"].filter(function(id){ return !$(id+"Wrap").hidden; });
       for(var i=0;i<fields.length;i++){
@@ -88,8 +98,7 @@
     var lterm = finalT ? s.lterm : s.uterm;
     var subOnly = isUG && s.subOnly;
     var dep = s.dep;
-    var plusDenied = isUG && dep==="dep" && s.plusDenied;
-    var indLimits = dep==="ind" || plusDenied;
+    var indLimits = dep==="ind";
     var fall = numOf(s.fall), spring = numOf(s.spring);
     if(termT){ if(lterm==="fall") spring = 0; else fall = 0; }
     var ft = isUG ? UG_FT : GR_FT;
@@ -101,7 +110,7 @@
       var grade = s.grade;
       var tbl = indLimits ? UG.ind : UG.dep;
       total = tbl[grade][0]; subMax = tbl[grade][1]; unsubMax = total - subMax;
-      program = (dep==="ind"?"Independent":"Dependent")+" undergraduate, "+GRADE_NAME[grade].toLowerCase() + (plusDenied?" (parent denied PLUS, so independent limits apply)":"");
+      program = (dep==="ind"?"Independent":"Dependent")+" undergraduate, "+GRADE_NAME[grade].toLowerCase();
     } else {
       total = GR[gt]; subMax = 0; unsubMax = total;
       program = gt==="graduate" ? "Graduate student" : "Professional student";
@@ -189,6 +198,17 @@
       }
     }
 
+    // a loan paid in only one semester can't be more than half the yearly maximum
+    var halfCap = Math.floor((isUG ? (subOnly ? subMax : total) : total)/2);
+    if(!termT && fallOk!==springOk && sub+unsub>halfCap){
+      var e0 = sub+unsub, only = fallOk ? "Fall" : "Spring";
+      sub = Math.round(sub*halfCap/e0); unsub = halfCap - sub;
+      reduced = true;
+      H("One-semester limit");
+      B("Your loan can only be paid in "+only+", and a one-semester loan can't be more than half the yearly maximum: "+money(halfCap)+".");
+      flags.push("Your loan can only be paid in "+only+", so it's limited to half the yearly maximum ("+money(halfCap)+").");
+    }
+
     var tot = sub+unsub, concl;
     var fullMax = isUG ? (subOnly ? subMax : total) : total;
     if(termT) fullMax = fullMax/2;
@@ -212,6 +232,18 @@
         flags.push("The "+money(req)+" you want is "+money(req-tot)+" more than your limit, so we're showing the most you can borrow.");
       }
     }
+    // divide the loan between fall and spring
+    var P = pS+pU, split, tf = function(a,b){ return {sub:a, unsub:b}; };
+    if(termT) split = lterm==="fall" ? {fall:tf(pS,pU), spring:null} : {fall:null, spring:tf(pS,pU)};
+    else if(fallOk && springOk){
+      var rawFall = P*fall/credits, fa = Math.min(Math.round(rawFall), halfCap);
+      var fs = P ? Math.min(pS, Math.round(fa*pS/P)) : 0;
+      split = {fall:tf(fs, fa-fs), spring:tf(pS-fs, pU-(fa-fs))};
+      H("How your loan is divided");
+      B("Fall: "+money(P)+" × "+F(fall)+" ÷ "+F(credits)+" credits = "+money(rawFall)+(Math.round(rawFall)>halfCap ? ", capped at half the yearly maximum ("+money(halfCap)+")" : ""));
+      B("Spring: the rest, "+money(P)+" − "+money(fa)+" = "+money(P-fa));
+    }
+    else split = fallOk ? {fall:tf(pS,pU), spring:null} : {fall:null, spring:tf(pS,pU)};
     L.push({k:"concl",t:concl});
     var terms = fallOk&&springOk ? "Fall + Spring" : fallOk ? "Fall only" : "Spring only";
     L.push({k:"pkg",label:"Your estimate ("+terms+")",sub:pS,unsub:pU,isUG:isUG,subOnly:subOnly});
@@ -220,7 +252,7 @@
       if(!springOk && spring>0) flags.push("Spring ("+F(spring)+" credits) is below half time, so no loan can be paid out for spring.");
     }
     var status = (subOnly?"Subsidized only · ":"") + (finalT ? "Last-semester loan ("+termName+" only)" : singleT ? "One-semester loan ("+termName+" only)" : oneTerm ? oneTerm+" only · "+pct+"% of the yearly limit" : sor ? "Part time · "+pct+"% of the yearly limit" : "Full time · 100% of the yearly limit");
-    return {none:false, isUG:isUG, sub:pS, unsub:pU, asked:asked, subOnly:subOnly, status:status, lines:L, flags:flags, reduction:reduction, fullMax:fullMax, termT:termT};
+    return {none:false, isUG:isUG, sub:pS, unsub:pU, asked:asked, subOnly:subOnly, status:status, lines:L, flags:flags, reduction:reduction, fullMax:fullMax, termT:termT, split:split};
   }
 
   // ---- results screen ----
@@ -234,6 +266,12 @@
     $("rReduce").hidden = !showReduce;
     $("rReduce").textContent = showReduce ? "That's "+money(r.reduction)+" less than the full "+(r.termT?"semester":"yearly")+" amount of "+money(r.fullMax)+", because you're taking fewer than full-time credits." : "";
     $("rLoans").hidden = r.none;
+    $("rTerms").hidden = r.none;
+    if(!r.none) [["fall","rFall","rFallD"],["spring","rSpring","rSpringD"]].forEach(function(t){
+      var x = r.split[t[0]];
+      $(t[1]).textContent = money(x ? x.sub+x.unsub : 0);
+      $(t[2]).textContent = !x ? "No loan this semester" : !r.isUG ? "Unsubsidized" : r.subOnly ? "Subsidized" : "Sub "+money(x.sub)+" · Unsub "+money(x.unsub);
+    });
     $("rowSub").hidden = !showSub;
     $("rowUnsub").hidden = !showUnsub;
     $("rowTot").hidden = !(showSub && showUnsub);
@@ -250,10 +288,9 @@
   function answers(s){
     var isUG = s.level!=="grad", out = [];
     out.push(["Student type", isUG?"Undergraduate":"Graduate", "level"]);
-    if(isUG){ out.push(["FAFSA status", s.dep==="ind"?"Independent":"Dependent", "dep"]); out.push(["Class level", GRADE_NAME[s.grade], "grade"]); }
+    if(isUG){ out.push(["FAFSA status", s.dep==="ind"?"Independent":"Dependent", "dep"]); out.push(["Credits earned", numOf(s.earned)+" ("+GRADE_NAME[s.grade].toLowerCase()+")", "grade"]); }
     else out.push(["Program type", s.gtype==="professional"?"Professional":"Graduate", "gtype"]);
     var ex = [];
-    if(isUG && s.dep==="dep" && s.plusDenied) ex.push("Parent denied PLUS");
     if(isUG && s.subOnly) ex.push("Subsidized only");
     if(isUG && s.singleTerm) ex.push("One semester ("+(s.uterm==="fall"?"Fall":"Spring")+")");
     if(!isUG && s.gtype==="graduate" && s.finalTerm) ex.push("Last semester ("+(s.lterm==="fall"?"Fall":"Spring")+")");
@@ -322,33 +359,20 @@
     go(list[Math.max(0, list.indexOf(current)-1)]);
   }
 
-  // remember answers in this browser only
-  var KEY = "qc-loan-estimator-2026-27-v2";
-  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(read())); }catch(e){} }
-  function restore(){
-    try{
-      var s = JSON.parse(localStorage.getItem(KEY)||"null"); if(!s) return;
-      Object.keys(s).forEach(function(k){
-        form.querySelectorAll('[name="'+k+'"]').forEach(function(el){
-          if(el.type==="radio") el.checked = el.value===s[k];
-          else if(el.type==="checkbox") el.checked = !!s[k];
-          else el.value = s[k]==null ? "" : s[k];
-        });
-      });
-    }catch(e){}
-  }
-
   // auto-advance when a single-choice answer is tapped or clicked
   var lastPointer = 0;
   form.addEventListener("pointerdown", function(e){ if(e.target.closest(".choices.single")) lastPointer = Date.now(); });
   form.addEventListener("change", function(e){
-    var s = read(); sync(s); save();
+    var t = e.target;
+    if(t.name==="none" && t.checked) ["subOnly","singleTerm","finalTerm"].forEach(function(n){ form.elements[n].checked = false; });
+    else if(t.type==="checkbox" && t.name!=="none" && t.checked) form.elements.none.checked = false;
+    var s = read(); sync(s);
     var err = form.querySelector(".step.on .err"); if(err) err.textContent = "";
     if(e.target.type==="radio" && e.target.closest(".choices.single") && Date.now()-lastPointer<1500){
       setTimeout(next, 260);
     }
   });
-  form.addEventListener("input", function(e){ if(e.target.type==="number"){ e.target.removeAttribute("aria-invalid"); save(); } });
+  form.addEventListener("input", function(e){ if(e.target.type==="number"){ e.target.removeAttribute("aria-invalid"); if(e.target.id==="earned") sync(read()); } });
   form.addEventListener("submit", function(e){ e.preventDefault(); });
   form.addEventListener("keydown", function(e){ if(e.key==="Enter" && e.target.type==="number"){ e.preventDefault(); next(); } });
   form.addEventListener("click", function(e){
@@ -359,7 +383,6 @@
   });
   $("restart").addEventListener("click", function(){
     form.reset();
-    try{ localStorage.removeItem(KEY); }catch(e){}
     go("level");
   });
   $("printBtn").addEventListener("click", function(){
@@ -371,6 +394,5 @@
   });
   window.addEventListener("beforeprint", function(){ $("mathBox").open = true; });
 
-  restore();
   go("level", false);
 })();
