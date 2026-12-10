@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026–27 Federal Direct Loan Estimator | Queens College Financial Aid</title>
+<meta name="description" content="Estimate how much you may be able to borrow in Federal Direct Subsidized and Unsubsidized Loans for the 2026–27 school year at Queens College.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Ubuntu:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#E71939; --red-dark:#B8102B; --ink:#1F1F22; --muted:#5C6068; --rule:#D9DCE1;
+  --bg:#F4F5F7; --panel:#FFFFFF; --field:#FFFFFF; --soft:#F7F8FA;
+  --warn-bg:#FFF4E0; --warn-ink:#7A4300; --ok-bg:#E6F4EA; --ok-ink:#1E6236;
+  --focus:#1A66D2;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Open Sans",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55}
+a{color:var(--red-dark)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:8px 12px;z-index:10}
+.skip:focus{left:8px;top:8px}
+
+/* top bar */
+.topbar{background:var(--red);color:#fff}
+.topbar .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.topbar a{color:#fff;text-decoration:none}
+.topbar a:hover{text-decoration:underline}
+.hero{background:#fff;border-bottom:1px solid var(--rule)}
+.hero .in{max-width:1180px;margin:0 auto;padding:28px 20px 24px}
+.hero h1{font-family:Ubuntu,"Open Sans",Arial,sans-serif;font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.15;margin:0 0 8px;font-weight:700}
+.hero p{margin:0;color:var(--muted);max-width:68ch}
+
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 56px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:24px}
+@media (max-width:520px){.panel{padding:18px}}
+
+/* form */
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend,.lbl{display:block;font-weight:700;font-size:1rem;margin:0 0 8px;padding:0}
+.hint{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+.opt{font-weight:400;color:var(--muted);font-size:.88rem}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--soft)}
+.seg label{flex:1 1 0;min-width:0;position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:46px;text-align:center;padding:8px 6px;font-size:.95rem;border-left:1px solid var(--rule)}
+.seg label:first-child span{border-left:0}
+.seg input:checked + span{background:var(--red);color:#fff;font-weight:700}
+.seg input:focus-visible + span{outline:3px solid var(--focus);outline-offset:-3px}
+@media (max-width:420px){.seg.four label{flex:1 1 50%}.seg.four label:nth-child(3) span{border-left:0}.seg.four label:nth-child(n+3) span{border-top:1px solid var(--rule)}}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:420px){.row{grid-template-columns:1fr}}
+input[type=number]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid #B9BEC6;border-radius:10px;padding:11px 12px;min-height:46px}
+input[type=number]:disabled{background:var(--soft);color:var(--muted)}
+.money{position:relative}
+.money::before{content:"$";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.money input{padding-left:24px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.95rem;cursor:pointer}
+.check input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--red)}
+.sub{margin-top:12px;padding:14px;border-radius:10px;background:var(--soft)}
+.divider{border-top:1px solid var(--rule);padding-top:20px}
+details.more{border:1px solid var(--rule);border-radius:10px;padding:0;margin:0 0 22px}
+details.more>summary{cursor:pointer;font-weight:700;padding:14px 16px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--red)}
+details.more[open]>summary::after{content:"–"}
+details.more .body{padding:0 16px 16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border-radius:10px;padding:11px 18px;min-height:46px;cursor:pointer;border:2px solid var(--red)}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn-quiet{background:#fff;color:var(--red-dark)}
+.btn-quiet:hover{background:#FDECEF}
+.hidden{display:none !important}
+
+/* results */
+.result{position:sticky;top:16px}
+@media (max-width:900px){.result{position:static}}
+.result h2{font-family:Ubuntu,"Open Sans",Arial,sans-serif;font-size:1.3rem;margin:0 0 14px}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.totals>div{background:#fff;padding:14px 16px}
+.totals .k{font-size:.85rem;color:var(--muted);font-weight:600}
+.totals .v{font-size:clamp(1.3rem,2.6vw,1.75rem);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.totals .grand{background:#FDECEF}
+.totals .grand .v{color:var(--red-dark)}
+@media (max-width:420px){.totals{grid-template-columns:1fr 1fr}.totals .grand{grid-column:1 / -1}}
+.status{font-weight:700;margin:0 0 12px}
+.flags{margin:0 0 14px;padding:0;list-style:none}
+.flags li{padding:10px 12px;border-radius:10px;margin-bottom:8px;font-size:.93rem;background:var(--warn-bg);color:var(--warn-ink)}
+.flags li.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.terms{font-size:.9rem;color:var(--muted);margin:0 0 18px}
+.terms summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.terms dl{margin:10px 0 0}
+.terms dt{font-weight:700;color:var(--ink);margin-top:8px}
+.terms dd{margin:2px 0 0}
+
+/* worksheet */
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.sheet-head h3{margin:0;font-size:1.05rem}
+.sheet{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:24px 26px;font-size:.95rem}
+@media (max-width:520px){.sheet{padding:18px}}
+.sheet .ws-title{font-family:Ubuntu,"Open Sans",Arial,sans-serif;font-size:1.2rem;margin:0 0 12px;padding-bottom:10px;border-bottom:3px solid var(--red)}
+.sheet .meta{display:grid;grid-template-columns:max-content 1fr;gap:3px 16px;margin:0 0 10px}
+.sheet .meta dt{color:var(--muted);font-weight:600}
+.sheet .meta dd{margin:0}
+.sheet .ws-head{font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--red-dark);margin:18px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.sheet ul{margin:0;padding-left:1.2em}
+.sheet li{margin:3px 0}
+.sheet p{margin:0}
+.sheet .flag{color:var(--warn-ink);font-weight:700}
+.sheet .quick{background:#FFF3B0;color:#1A1A1A;font-weight:600;padding:10px 12px;border-radius:8px;margin:14px 0 0}
+.sheet .concl{margin:18px 0 0;padding:12px 14px;border-left:4px solid var(--red);background:var(--soft);font-weight:700}
+.sheet .pkg{border-collapse:collapse;min-width:260px}
+.sheet .pkg th{text-align:left;font-weight:400;padding:6px 28px 6px 0;border-bottom:1px solid var(--rule)}
+.sheet .pkg td{text-align:right;padding:6px 0;border-bottom:1px solid var(--rule)}
+.sheet .pkg .tot th,.sheet .pkg .tot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+.sheet .empty{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.note{margin:16px 0 0;font-size:.88rem;color:var(--muted)}
+.msg{font-size:.88rem;color:var(--ok-ink);margin:8px 0 0;min-height:1.2em}
+
+footer{border-top:1px solid var(--rule);background:#fff}
+footer .in{max-width:1180px;margin:0 auto;padding:22px 20px;font-size:.9rem;color:var(--muted)}
+footer p{margin:0 0 6px}
+
+@media print{
+  @page{margin:.6in}
+  body{background:#fff}
+  .topbar,.hero,.form-panel,.totals,.status,.flags,.terms,.sheet-head,.note,.msg,footer,.skip{display:none !important}
+  .wrap{padding:0;max-width:none}
+  .grid{display:block}
+  .result{position:static}
+  .sheet{border:0;padding:0;font-size:11pt}
+  .sheet .quick,.sheet .concl{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-foot{display:block !important;margin-top:24px;font-size:9pt;color:#444}
+}
+.print-foot{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+
+<div class="topbar"><div class="in">
+  <span>Queens College · Office of Financial Aid Services</span>
+  <a href="https://www.qc.cuny.edu/faid/contact-us/">Contact Financial Aid</a>
+</div></div>
+
+<header class="hero"><div class="in">
+  <h1>2026–27 Federal Direct Loan Estimator</h1>
+  <p>Answer a few questions to see how much you may be able to borrow in Federal Direct Subsidized and Unsubsidized Loans this school year. Your estimate updates as you type.</p>
+</div></header>
+
+<main class="wrap" id="calc">
+  <div class="grid">
+    <form class="panel form-panel" id="f" autocomplete="off" novalidate>
+      <fieldset>
+        <legend>Are you an undergraduate or graduate student?</legend>
+        <div class="seg">
+          <label><input type="radio" name="level" value="ugrd" checked><span>Undergraduate</span></label>
+          <label><input type="radio" name="level" value="grad"><span>Graduate</span></label>
+        </div>
+      </fieldset>
+
+      <div id="ugOnly">
+        <fieldset>
+          <legend>What is your dependency status on the FAFSA?</legend>
+          <div class="seg">
+            <label><input type="radio" name="dep" value="dep" checked><span>Dependent</span></label>
+            <label><input type="radio" name="dep" value="ind"><span>Independent</span></label>
+          </div>
+          <p class="hint">Your FAFSA Submission Summary tells you which one you are. If you're not sure, choose Dependent.</p>
+          <label class="check" id="plusWrap"><input type="checkbox" id="plusDenied"><span>My parent applied for a Parent PLUS Loan and was denied</span></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>What is your class level?</legend>
+          <div class="seg four">
+            <label><input type="radio" name="grade" value="fr" checked><span>Freshman</span></label>
+            <label><input type="radio" name="grade" value="so"><span>Sophomore</span></label>
+            <label><input type="radio" name="grade" value="jr"><span>Junior</span></label>
+            <label><input type="radio" name="grade" value="sr"><span>Senior</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div id="gradOnly" class="hidden">
+        <fieldset>
+          <legend>What type of program are you in?</legend>
+          <div class="seg">
+            <label><input type="radio" name="gtype" value="graduate" checked><span>Graduate</span></label>
+            <label><input type="radio" name="gtype" value="professional"><span>Professional</span></label>
+          </div>
+          <p class="hint">Most master's, certificate and doctoral programs are Graduate. Professional programs are degrees such as law, medicine or pharmacy. Not sure? Choose Graduate.</p>
+        </fieldset>
+      </div>
+
+      <fieldset>
+        <legend>How many credits are you taking?</legend>
+        <div class="row">
+          <div><label class="lbl" for="fall">Fall 2026 credits</label><input type="number" id="fall" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
+          <div><label class="lbl" for="spring">Spring 2027 credits</label><input type="number" id="spring" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
+        </div>
+        <p class="hint" id="ftHint">Full time is 12 credits a semester (24 for the year). You need at least 6 credits in a semester to get a loan for it. Enter 0 for a semester you won't attend.</p>
+      </fieldset>
+
+      <fieldset>
+        <label class="lbl" for="req">How much do you want to borrow? <span class="opt">(optional)</span></label>
+        <div class="money"><input type="number" id="req" min="0" step="1" inputmode="numeric" placeholder="Leave blank to see the most you can borrow"></div>
+      </fieldset>
+
+      <details class="more" id="moreOpts">
+        <summary>More options <span class="opt">(only if they apply to you)</span></summary>
+        <div class="body">
+          <div id="ugOpts">
+            <label class="check" style="margin-top:4px"><input type="checkbox" id="subOnly"><span>I only want a Subsidized loan, not an Unsubsidized loan</span></label>
+            <label class="check"><input type="checkbox" id="singleTerm"><span>I only want a loan for one semester, and I'm not graduating</span></label>
+            <div id="utermWrap" class="sub hidden">
+              <span class="lbl">Which semester?</span>
+              <div class="seg">
+                <label><input type="radio" name="uterm" value="fall" checked><span>Fall</span></label>
+                <label><input type="radio" name="uterm" value="spring"><span>Spring</span></label>
+              </div>
+              <p class="hint">A one-semester loan is half of the yearly limit, based on 12 credits as full time for that semester.</p>
+            </div>
+          </div>
+          <div id="finalWrap" class="hidden">
+            <label class="check" style="margin-top:4px"><input type="checkbox" id="finalTerm"><span>I'm graduating at the end of this semester and only need a loan for my last semester</span></label>
+            <div id="ltermWrap" class="sub hidden">
+              <span class="lbl">Which semester is your last?</span>
+              <div class="seg">
+                <label><input type="radio" name="lterm" value="fall" checked><span>Fall</span></label>
+                <label><input type="radio" name="lterm" value="spring"><span>Spring</span></label>
+              </div>
+              <p class="hint">A last-semester loan is half of the yearly limit, based on 9 credits as full time for that semester.</p>
+            </div>
+          </div>
+
+          <div class="divider" style="margin-top:18px">
+            <span class="lbl">Did you already have a Direct Loan for this same program before July 1, 2026?</span>
+            <label class="check" style="margin-top:0"><input type="checkbox" id="legacy"><span>Yes, I'm a "legacy" borrower</span></label>
+            <label class="check hidden" id="healthWrap"><input type="checkbox" id="health"><span>My program is an eligible health profession program</span></label>
+            <p class="hint">Check this only if all of these are true: you were enrolled in your current program by June 30, 2026, you received a Direct Loan for it before July 1, 2026, and you're still on track to finish it in the expected time. Legacy borrowers keep the loan limits from before July 1, 2026.</p>
+          </div>
+
+          <div class="divider" style="margin-top:18px" id="aggBox">
+            <span class="lbl">How much have you already borrowed? <span class="opt">(optional)</span></span>
+            <p class="hint" id="aggHint" style="margin:0 0 12px"></p>
+            <div class="row" id="aggUg">
+              <div><label class="lbl" for="pTot">Total Subsidized + Unsubsidized so far</label><div class="money"><input type="number" id="pTot" min="0" step="1" inputmode="numeric"></div></div>
+              <div><label class="lbl" for="pSub">Subsidized so far</label><div class="money"><input type="number" id="pSub" min="0" step="1" inputmode="numeric"></div></div>
+            </div>
+            <div class="row hidden" id="aggGrL">
+              <div style="grid-column:1 / -1"><label class="lbl" for="pLeg">Total Subsidized + Unsubsidized so far, including undergraduate loans</label><div class="money"><input type="number" id="pLeg" min="0" step="1" inputmode="numeric"></div></div>
+            </div>
+            <div class="row hidden" id="aggGr">
+              <div><label class="lbl" for="pGrad">Graduate/professional Unsubsidized so far</label><div class="money"><input type="number" id="pGrad" min="0" step="1" inputmode="numeric"></div></div>
+              <div><label class="lbl" for="pLife">All federal student loans so far (not Parent PLUS)</label><div class="money"><input type="number" id="pLife" min="0" step="1" inputmode="numeric"></div></div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="printBtn">Print or save as PDF</button>
+        <button type="button" class="btn-quiet" id="clearBtn">Start over</button>
+      </div>
+      <p class="msg" id="saveMsg" role="status"></p>
+    </form>
+
+    <section class="result" aria-labelledby="resTitle">
+      <h2 id="resTitle">Your estimate</h2>
+      <div aria-live="polite">
+        <div class="totals">
+          <div><div class="k">Subsidized</div><div class="v num" id="tSub">—</div></div>
+          <div><div class="k">Unsubsidized</div><div class="v num" id="tUnsub">—</div></div>
+          <div class="grand"><div class="k">Total you can borrow</div><div class="v num" id="tTot">—</div></div>
+        </div>
+        <p class="status" id="status"></p>
+        <ul class="flags" id="flags"></ul>
+      </div>
+      <details class="terms">
+        <summary>What do these words mean?</summary>
+        <dl>
+          <dt>Subsidized loan</dt><dd>For undergraduates with financial need. The government pays the interest while you're in school at least half time.</dd>
+          <dt>Unsubsidized loan</dt><dd>Not based on need. Interest starts adding up as soon as the loan is paid out.</dd>
+          <dt>Half time</dt><dd>At least 6 credits in a semester for undergraduates, or 4.5 for graduate students. You must be at least half time to receive a loan.</dd>
+          <dt>Prorated (reduced)</dt><dd>If you take fewer credits than full time, your loan limit goes down in proportion to your credits.</dd>
+        </dl>
+      </details>
+      <div class="sheet-head"><h3>How we got this</h3></div>
+      <div class="sheet" id="sheet"><p class="empty">Enter your fall and spring credits to see your estimate and the math behind it.</p></div>
+      <p class="note">This is an estimate, not a loan offer. The amount you actually receive also depends on your cost of attendance, other financial aid, your enrollment and your loan history. Your official loan amounts appear on your financial aid offer. Questions? <a href="https://www.qc.cuny.edu/faid/contact-us/">Contact the Office of Financial Aid Services</a>.</p>
+      <p class="print-foot">Estimate only. Official loan amounts are on your financial aid offer from the Queens College Office of Financial Aid Services.</p>
+    </section>
+  </div>
+</main>
+
+<footer><div class="in">
+  <p>Queens College, City University of New York · Office of Financial Aid Services · 65-30 Kissena Blvd, Flushing, NY 11367</p>
+  <p>Check your federal loan history at <a href="https://studentaid.gov">StudentAid.gov</a>. Learn about <a href="https://www.qc.cuny.edu/faid/">financial aid at Queens College</a>.</p>
+</div></footer>
+
+<script>
+(function(){
+  // ---- 2026–27 loan limits. Update these numbers each award year. ----
+  // Undergraduate yearly limits: [total, of which Subsidized max]
+  var UG = {
+    dep:{fr:[5500,3500],so:[6500,4500],jr:[7500,5500],sr:[7500,5500]},
+    ind:{fr:[9500,3500],so:[10500,4500],jr:[12500,5500],sr:[12500,5500]}
+  };
+  var UG_AGG = {dep:31000, ind:57500}, UG_SUB_AGG = 23000;   // undergraduate lifetime limits
+  var GR = {graduate:[20500,100000], professional:[50000,200000]}; // [yearly, program lifetime]
+  var GR_LEGACY_YEARLY = 20500, GR_LEGACY_AGG = 138500, GR_LEGACY_HEALTH_AGG = 224000;
+  var LIFETIME = 257500, UG_FT = 24, GR_FT = 18;              // lifetime cap; full-time credits per year
+  // ---------------------------------------------------------------------
+  var GRADE_NAME = {fr:"freshman",so:"sophomore",jr:"junior",sr:"senior"};
+
+  var $ = function(id){return document.getElementById(id)};
+  var radio = function(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null};
+  var num = function(id){var el=$(id); if(el.disabled) return null; var v=el.value.trim(); if(v==="")return null; var n=Number(v); return isFinite(n)&&n>=0?n:null};
+  var fmt = function(n){return Math.round(n).toLocaleString("en-US")};
+  var money = function(n){return "$"+fmt(n)};
+  var trim = function(n,d){return String(Number(n.toFixed(d)))};
+  var esc = function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+  var hide = function(id,h){$(id).classList.toggle("hidden",h)};
+
+  function calc(){
+    var isUG = radio("level")==="ugrd";
+    hide("ugOnly", !isUG); hide("gradOnly", isUG);
+    hide("ugOpts", !isUG); hide("aggUg", !isUG);
+    var legacy = $("legacy").checked;
+    hide("aggGr", isUG || legacy); hide("aggGrL", isUG || !legacy); hide("healthWrap", isUG || !legacy);
+    var health = !isUG && legacy && $("health").checked;
+    $("ftHint").textContent = isUG
+      ? "Full time is 12 credits a semester (24 for the year). You need at least 6 credits in a semester to get a loan for it. Enter 0 for a semester you won't attend."
+      : "Full time is 9 credits a semester (18 for the year). You need at least 4.5 credits in a semester to get a loan for it. Enter 0 for a semester you won't attend.";
+    var gt = radio("gtype");
+    hide("finalWrap", isUG || gt!=="graduate");
+    var finalT = !isUG && gt==="graduate" && $("finalTerm").checked;
+    var singleT = isUG && $("singleTerm").checked;
+    hide("utermWrap", !singleT); hide("ltermWrap", !finalT);
+    var termT = finalT || singleT;
+    var lterm = finalT ? radio("lterm") : radio("uterm");
+    $("fall").disabled = termT && lterm==="spring";
+    $("spring").disabled = termT && lterm==="fall";
+    var subOnly = isUG && $("subOnly").checked;
+    var dep = radio("dep");
+    hide("plusWrap", dep!=="dep");
+    var plusDenied = isUG && dep==="dep" && $("plusDenied").checked;
+    var indLimits = dep==="ind" || plusDenied;
+
+    $("aggHint").textContent = (!isUG && legacy)
+      ? "You can find these totals on StudentAid.gov. As a legacy borrower, your lifetime limit is "+money(health?GR_LEGACY_HEALTH_AGG:GR_LEGACY_AGG)+" in Subsidized + Unsubsidized loans, including undergraduate loans."
+      : isUG
+      ? "You can find these totals on StudentAid.gov. Your lifetime limit is "+money(UG_AGG[indLimits?"ind":"dep"])+" total, and no more than "+money(UG_SUB_AGG)+" of that can be Subsidized."
+      : "You can find these totals on StudentAid.gov. The lifetime limit for "+(gt==="graduate"?"graduate":"professional")+" Unsubsidized loans is "+money(GR[gt][1])+", and the limit for all federal student loans combined is "+money(LIFETIME)+".";
+
+    var fall = num("fall"), spring = num("spring");
+    if(termT){ if(lterm==="fall") spring = 0; else fall = 0; }
+    var ft = isUG ? UG_FT : GR_FT;
+    var flags = [], L = [];
+    var req = num("req");
+
+    var total, subMax, unsubMax, program;
+    if(isUG){
+      var grade = radio("grade");
+      var tbl = indLimits ? UG.ind : UG.dep;
+      total = tbl[grade][0]; subMax = tbl[grade][1]; unsubMax = total - subMax;
+      program = (dep==="ind"?"Independent":"Dependent")+" undergraduate, "+GRADE_NAME[grade] + (plusDenied?" (parent denied PLUS, so independent limits apply)":"");
+    } else {
+      total = legacy ? GR_LEGACY_YEARLY : GR[gt][0]; subMax = 0; unsubMax = total;
+      program = gt==="graduate" ? "Graduate student" : "Professional student";
+    }
+    if(legacy) program += ", legacy borrower";
+
+    if(fall===null || spring===null){ render(null, "", [], []); return; }
+
+    var B = function(t,c){L.push({k:"bullet",t:t,c:c})}, H = function(t){L.push({k:"head",t:t})};
+    var dateStr = new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+    L.push({k:"title",t:"2026–27 Direct Loan Estimate"});
+    var M = function(a,b){L.push({k:"meta",label:a,t:b})};
+    M("Date", dateStr);
+    M("You are", program);
+    if(subOnly) M("Loan type", "Subsidized only");
+    if(req!==null) M("You want", money(req));
+
+    var credits = fall + spring, ratio = credits/ft, half = ft/4;
+    var fallOk = fall>=half, springOk = spring>=half;
+    var F = function(n){return trim(n,2)};
+    var pct, sor, rawStr = trim(ratio*100,2);
+    if(ratio>=1){ pct=100; sor=false; } else { pct=Math.round(ratio*100+1e-9); sor=true; }
+
+    if(legacy){
+      H("Legacy borrower");
+      B("Because you're a legacy borrower, the loan limits from before July 1, 2026 still apply to you.");
+      if(isUG){
+        B("Undergraduate yearly and lifetime limits are the same as before.");
+        if(dep==="dep" && !plusDenied) B("Your parent can still borrow a Parent PLUS Loan up to your cost of attendance minus other aid.");
+      } else {
+        B("Yearly Unsubsidized limit: "+money(GR_LEGACY_YEARLY));
+        B("Lifetime limit: "+money(health?GR_LEGACY_HEALTH_AGG:GR_LEGACY_AGG)+" in Subsidized + Unsubsidized, including undergraduate loans");
+      }
+      B("The "+money(LIFETIME)+" lifetime limit doesn't apply to you while you finish your program on time.");
+    }
+
+    var sub=0, unsub=0, reduced, oneTerm=null, termName=null;
+    if(termT){
+      termName = lterm==="fall" ? "Fall" : "Spring";
+      var tc = lterm==="fall" ? fall : spring, tft = ft/2, frac = Math.min(tc/tft, 1);
+      var fracStr = frac>=1 ? "1" : trim(frac,4);
+      half = tft/2;
+      fallOk = lterm==="fall" && tc>=half; springOk = lterm==="spring" && tc>=half;
+      sor = frac<1; pct = Math.round(frac*100);
+      var tSub = isUG ? subMax/2 : 0, tUnsub = isUG ? unsubMax/2 : total/2;
+      H("Your enrollment");
+      if(isUG) B("You want a loan for "+termName+" only, and you're not graduating.");
+      else B("You're graduating at the end of "+termName+", so your loan covers "+termName+" only.");
+      B(termName+": "+F(tc)+" credits");
+      if(isUG){
+        B("Subsidized limit for one semester: "+money(subMax)+" ÷ 2 = "+money(tSub));
+        if(!subOnly) B("Unsubsidized limit for one semester: "+money(unsubMax)+" ÷ 2 = "+money(tUnsub));
+      } else B("Limit for one semester: "+money(total)+" ÷ 2 = "+money(tUnsub));
+      B("Full time for one semester: "+tft+" credits");
+      if(frac>=1) B("Your share: "+F(tc)+" ÷ "+tft+", which is full time, so you get 100% of the semester limit");
+      else B("Your share: "+F(tc)+" ÷ "+tft+" = "+fracStr+" of the semester limit");
+      if(tc<half) B(termName+" is below half time ("+F(half)+" credits), so no loan can be paid out.","flag");
+      sub = Math.round(tSub*frac);
+      unsub = subOnly ? 0 : Math.round(tUnsub*frac);
+      L.push({k:"quick",t: isUG
+        ? "Quick math: "+money(tSub)+" × "+fracStr+" = "+money(sub)+" Subsidized"+(subOnly?"":"; "+money(tUnsub)+" × "+fracStr+" = "+money(unsub)+" Unsubsidized")
+        : "Quick math: "+money(tUnsub)+" × "+fracStr+" = "+money(unsub)+" Unsubsidized"});
+      if(tc<half){
+        L.push({k:"concl",t:"You aren't eligible for a Direct Loan for "+termName+" because you're taking fewer than "+F(half)+" credits (half time). Adding credits could make you eligible."});
+        flags.push(termName+" is below half time ("+F(half)+" credits), so you aren't eligible for a loan yet.");
+        render({sub:0,unsub:0,isUG:isUG}, "Not eligible with these credits", L, flags); return;
+      }
+      reduced = frac<1;
+    } else {
+      H("Your enrollment");
+      B("Fall: "+F(fall)+" credits");
+      B("Spring: "+F(spring)+" credits");
+      B("Total for the year: "+F(fall)+" + "+F(spring)+" = "+F(credits)+" credits");
+      B("Full time for the year: "+ft+" credits");
+      if(!sor) B("Your share: "+F(credits)+" ÷ "+ft+" = "+rawStr+"%, so you get 100% of the yearly limit");
+      else B("Your share: "+F(credits)+" ÷ "+ft+" = "+rawStr+"%"+(Number(rawStr)===pct?"":", rounded to "+pct+"%")+" of the yearly limit");
+      oneTerm = (fall>0 && spring===0) ? "Fall" : (spring>0 && fall===0) ? "Spring" : null;
+      if(oneTerm){
+        B("You only have credits in "+oneTerm+", so your loan covers "+oneTerm+" only.");
+        B("Your limit is still measured against a full year ("+ft+" credits), so it is "+(pct===100?"not reduced (100%).":"reduced to "+pct+"%."));
+      }
+      else if(!sor) B("You're full time for the year, so your loan limits are not reduced.");
+      else B("You're taking fewer than "+ft+" credits for the year, so your loan limits are reduced to "+pct+"%.");
+      if(fall<half && !(oneTerm==="Spring" && fall===0)) B("Fall is below half time ("+F(half)+" credits), so no loan can be paid out for fall.","flag");
+      if(spring<half && !(oneTerm==="Fall" && spring===0)) B("Spring is below half time ("+F(half)+" credits), so no loan can be paid out for spring.","flag");
+      L.push({k:"quick",t: !sor
+        ? "Quick math: "+F(fall)+" + "+F(spring)+" = "+F(credits)+" of "+ft+" credits → 100% of the limit"
+        : "Quick math: "+F(fall)+" + "+F(spring)+" = "+F(credits)+" of "+ft+" credits → "+pct+"% of the limit"});
+      if(!fallOk && !springOk){
+        L.push({k:"concl",t:"You aren't eligible for Direct Loans with these credits because neither semester is at least half time ("+F(half)+" credits). Adding credits could make you eligible."});
+        flags.push("Neither semester is at least half time ("+F(half)+" credits), so you aren't eligible for a loan yet.");
+        render({sub:0,unsub:0,isUG:isUG}, "Not eligible with these credits", L, flags); return;
+      }
+      reduced = sor;
+      if(isUG){ sub=Math.round(subMax*pct/100); unsub=subOnly ? 0 : Math.round(unsubMax*pct/100); }
+      else { unsub=Math.round(total*pct/100); }
+      if(sor){
+        H("Your loan amounts");
+        if(isUG){ B("Subsidized: "+money(subMax)+" × "+pct+"% = "+money(sub)); if(!subOnly) B("Unsubsidized: "+money(unsubMax)+" × "+pct+"% = "+money(unsub)); }
+        else B("Unsubsidized: "+money(total)+" × "+pct+"% = "+money(unsub));
+      }
+    }
+
+    // ---- lifetime (aggregate) limits ----
+    if(isUG){
+      var pTot=num("pTot"), pSub=num("pSub");
+      if(pTot!==null || pSub!==null){
+        var agg = UG_AGG[indLimits?"ind":"dep"], pt=pTot||0, ps=pSub||0;
+        var remTot=Math.max(0,agg-pt), remSubRaw=Math.max(0,UG_SUB_AGG-ps), remSub=Math.min(remSubRaw,remTot);
+        H("Your lifetime limits");
+        B("Total limit: "+money(agg)+" − "+money(pt)+" already borrowed = "+money(remTot)+" left");
+        B("Subsidized limit: "+money(UG_SUB_AGG)+" − "+money(ps)+" already borrowed = "+money(remSubRaw)+" left");
+        var elig=Math.min(sub+unsub,remTot), nsub=Math.min(sub,remSub,elig), nunsub=elig-nsub;
+        if(subOnly){ elig=nsub; nunsub=0; }
+        if(subOnly && nsub<sub){
+          B("You're close to your lifetime limit, so your Subsidized loan is limited to "+money(nsub)+".");
+          flags.push("You're close to your lifetime limit: Subsidized is limited to "+money(nsub)+".");
+          sub=nsub; reduced=true;
+        } else if(subOnly){ B("This year's loan fits within your lifetime limits."); }
+        else if(nsub!==sub || nunsub!==unsub){
+          if(elig<sub+unsub) B("You're close to your lifetime limit, so you can only borrow "+money(elig)+" of the "+money(sub+unsub)+" yearly amount.");
+          if(nsub<sub) B("Subsidized is limited by what's left of your Subsidized limit: "+money(nsub));
+          B("The rest goes to Unsubsidized: "+money(elig)+" − "+money(nsub)+" = "+money(nunsub));
+          flags.push("You're close to your lifetime limit: this year is limited to "+money(elig)+(nsub<sub?" (Subsidized limited to "+money(nsub)+")":"")+".");
+          sub=nsub; unsub=nunsub; reduced=true;
+        } else B("This year's loan fits within your lifetime limits.");
+        var leftTot=remTot-(sub+unsub), leftSub=remSubRaw-sub;
+        B("Left after this year: "+money(leftTot)+" total, including "+money(Math.max(0,Math.min(leftSub,leftTot)))+" Subsidized");
+        if(leftTot===0){ B("You will reach your lifetime limit with this loan.","flag"); flags.push("You will reach your lifetime limit with this loan."); }
+        else if(leftTot<(subOnly?subMax:total)){ B("You won't have a full year of loans left next year.","flag"); flags.push("Only "+money(leftTot)+" will be left for future years."); }
+      }
+    } else {
+      var pLg=num("pLeg");
+      if(legacy && pLg!==null){
+        var capL = health?GR_LEGACY_HEALTH_AGG:GR_LEGACY_AGG, remLg=Math.max(0,capL-pLg);
+        H("Your lifetime limits");
+        B("Lifetime limit: "+money(capL)+" − "+money(pLg)+" already borrowed (including undergraduate) = "+money(remLg)+" left");
+        var e3=Math.min(unsub,remLg);
+        if(e3<unsub){ B("You're close to your lifetime limit, so you can only borrow "+money(e3)+" of the "+money(unsub)+(finalT?" semester":" yearly")+" amount."); flags.push("You're close to your lifetime limit: limited to "+money(e3)+"."); unsub=e3; reduced=true; }
+        else B("This loan fits within your lifetime limit.");
+        var leftL=remLg-unsub;
+        B("Left after this loan: "+money(leftL));
+        if(leftL===0){ B("You will reach your lifetime limit with this loan.","flag"); flags.push("You will reach your lifetime limit with this loan."); }
+        else if(leftL<total && !finalT){ B("You won't have a full year of loans left next year.","flag"); flags.push("Only "+money(leftL)+" will be left for future years."); }
+      }
+      var pG=legacy?null:num("pGrad"), pL=legacy?null:num("pLife");
+      if(pG!==null || pL!==null){
+        var cap=GR[gt][1], g=pG||0, l=pL||0, remA=Math.max(0,cap-g), remL=Math.max(0,LIFETIME-l);
+        H("Your lifetime limits");
+        B("Program limit: "+money(cap)+" − "+money(g)+" already borrowed = "+money(remA)+" left");
+        B("Limit for all federal student loans: "+money(LIFETIME)+" − "+money(l)+" already borrowed = "+money(remL)+" left");
+        var e2=Math.min(unsub,remA,remL);
+        if(e2<unsub){ B("You're close to your lifetime limit, so you can only borrow "+money(e2)+" of the "+money(unsub)+(finalT?" semester":" yearly")+" amount."); flags.push("You're close to your lifetime limit: limited to "+money(e2)+"."); unsub=e2; reduced=true; }
+        else B("This loan fits within your lifetime limits.");
+        var leftG=Math.min(remA,remL)-unsub;
+        B("Left after this loan: "+money(leftG));
+        if(leftG===0){ B("You will reach your lifetime limit with this loan.","flag"); flags.push("You will reach your lifetime limit with this loan."); }
+        else if(leftG<total && !finalT){ B("You won't have a full year of loans left next year.","flag"); flags.push("Only "+money(leftG)+" will be left for future years."); }
+      }
+    }
+
+    var tot = sub+unsub, concl;
+    if(isUG){
+      concl = subOnly
+        ? "You may be able to borrow "+(reduced?"up to ":"the full ")+money(sub)+" in Subsidized Direct Loans."
+        : "You may be able to borrow "+(reduced?"up to ":"the full ")+money(sub)+" Subsidized and "+money(unsub)+" Unsubsidized ("+money(tot)+" total).";
+    } else {
+      concl = "You may be able to borrow "+(reduced?"up to ":"the full ")+money(unsub)+" in Unsubsidized Direct Loans.";
+      if(legacy) concl += " As a legacy borrower, you can also apply for a Grad PLUS Loan for up to your cost of attendance minus other aid.";
+    }
+    var pS=sub, pU=unsub;
+    if(req!==null){
+      if(req<=tot){
+        pS=Math.min(sub,req); pU=req-pS;
+        concl += " You asked for "+money(req)+", which fits"+(isUG && !subOnly && req<tot?" ("+money(pS)+" Subsidized + "+money(pU)+" Unsubsidized).":".");
+        flags.push({ok:1,t:"The "+money(req)+" you want to borrow fits within your limit."+(isUG && !subOnly && req<tot?" Subsidized is used first: "+money(pS)+" Subsidized + "+money(pU)+" Unsubsidized.":"")});
+      } else {
+        concl += " You asked for "+money(req)+", which is "+money(req-tot)+" more than your limit, so the most you could borrow is "+money(tot)+".";
+        flags.push("The "+money(req)+" you want is "+money(req-tot)+" more than your limit of "+money(tot)+".");
+      }
+    }
+    L.push({k:"concl",t:concl});
+    var terms = fallOk&&springOk ? "Fall + Spring" : fallOk ? "Fall only" : "Spring only";
+    L.push({k:"pkg",label:"Your estimate ("+terms+")",sub:pS,unsub:pU,isUG:isUG,subOnly:subOnly});
+    if(!termT){
+      if(!fallOk && fall>0) flags.push("Fall ("+F(fall)+" credits) is below half time, so no loan can be paid out for fall.");
+      if(!springOk && spring>0) flags.push("Spring ("+F(spring)+" credits) is below half time, so no loan can be paid out for spring.");
+    }
+    var status = (subOnly?"Subsidized only · ":"") + (finalT ? "Last-semester loan ("+termName+" only)" : singleT ? "One-semester loan ("+termName+" only)" : oneTerm ? oneTerm+" only: "+pct+"% of the yearly limit" : sor ? "Less than full time: "+pct+"% of the yearly limit" : "Full time: 100% of the yearly limit");
+    render({sub:pS,unsub:pU,isUG:isUG}, status, L, flags);
+  }
+
+  var lastLines = null;
+  function render(res, status, lines, flags){
+    lastLines = res ? lines : null;
+    $("tSub").textContent = res ? (res.isUG ? money(res.sub) : "N/A") : "—";
+    $("tUnsub").textContent = res ? money(res.unsub) : "—";
+    $("tTot").textContent = res ? money(res.sub+res.unsub) : "—";
+    $("status").textContent = status || "";
+    $("flags").innerHTML = (flags||[]).map(function(f){
+      return typeof f==="string" ? "<li>"+esc(f)+"</li>" : '<li class="ok">'+esc(f.t)+"</li>";
+    }).join("");
+    if(!res){ $("sheet").innerHTML = '<p class="empty">Enter your fall and spring credits to see your estimate and the math behind it.</p>'; return; }
+    var html="", inList=false, inMeta=false;
+    lines.forEach(function(l){
+      if(l.k!=="bullet" && inList){ html+="</ul>"; inList=false; }
+      if(l.k!=="meta" && inMeta){ html+="</dl>"; inMeta=false; }
+      if(l.k==="title") html+='<h2 class="ws-title">'+esc(l.t)+"</h2>";
+      else if(l.k==="meta"){ if(!inMeta){ html+='<dl class="meta">'; inMeta=true; } html+="<dt>"+esc(l.label)+"</dt><dd>"+esc(l.t)+"</dd>"; }
+      else if(l.k==="head") html+='<h4 class="ws-head">'+esc(l.t)+"</h4>";
+      else if(l.k==="bullet"){ if(!inList){ html+="<ul>"; inList=true; } html+='<li class="num '+(l.c||"")+'">'+esc(l.t)+"</li>"; }
+      else if(l.k==="quick") html+='<p class="quick num">'+esc(l.t)+"</p>";
+      else if(l.k==="concl") html+='<p class="concl num">'+esc(l.t)+"</p>";
+      else if(l.k==="pkg"){
+        html+='<h4 class="ws-head">'+esc(l.label)+'</h4><table class="pkg num"><tbody>'+
+          (l.isUG?'<tr><th scope="row">Subsidized</th><td>'+money(l.sub)+"</td></tr>":"")+
+          (l.subOnly?"":'<tr><th scope="row">Unsubsidized</th><td>'+money(l.unsub)+"</td></tr>")+
+          '<tr class="tot"><th scope="row">Total</th><td>'+money(l.sub+l.unsub)+"</td></tr></tbody></table>";
+      }
+    });
+    if(inList) html+="</ul>";
+    if(inMeta) html+="</dl>";
+    $("sheet").innerHTML = html;
+  }
+
+  // remember answers in this browser only
+  var KEY = "qc-loan-estimator-2026-27";
+  function save(){
+    try{
+      var data = {};
+      Array.prototype.forEach.call($("f").elements, function(el){
+        if(!el.name && !el.id) return;
+        if(el.type==="radio"){ if(el.checked) data["r:"+el.name]=el.value; }
+        else if(el.type==="checkbox") data["c:"+el.id]=el.checked;
+        else if(el.type==="number") data["n:"+el.id]=el.value;
+      });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    }catch(e){}
+  }
+  function restore(){
+    try{
+      var data = JSON.parse(localStorage.getItem(KEY)||"null");
+      if(!data) return;
+      Object.keys(data).forEach(function(k){
+        var t=k.slice(0,2), name=k.slice(2);
+        if(t==="r:"){ var r=document.querySelector('input[name="'+name+'"][value="'+data[k]+'"]'); if(r) r.checked=true; }
+        else if(t==="c:"){ if($(name)) $(name).checked=!!data[k]; }
+        else if(t==="n:"){ if($(name)) $(name).value=data[k]; }
+      });
+      if(["subOnly","singleTerm","finalTerm","legacy","pTot","pSub","pLeg","pGrad","pLife"].some(function(id){var e=$(id);return e.type==="checkbox"?e.checked:e.value!==""})) $("moreOpts").open = true;
+    }catch(e){}
+  }
+
+  $("f").addEventListener("submit", function(e){ e.preventDefault(); });
+  $("f").addEventListener("input", function(){ calc(); save(); });
+  $("f").addEventListener("change", function(){ calc(); save(); });
+  $("printBtn").addEventListener("click", function(){
+    if(!lastLines){ $("saveMsg").textContent = "Enter your fall and spring credits first."; $("fall").focus(); return; }
+    $("saveMsg").textContent = "";
+    var old = document.title;
+    document.title = "Direct Loan Estimate 2026-27";
+    window.print();
+    setTimeout(function(){ document.title = old; }, 1000);
+  });
+  $("clearBtn").addEventListener("click", function(){
+    $("f").reset();
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    $("saveMsg").textContent = "";
+    calc();
+    $("fall").focus();
+  });
+  restore();
+  calc();
+})();
+</script>
+</body>
+</html>
