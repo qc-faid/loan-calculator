@@ -132,6 +132,14 @@ button{font:inherit;cursor:pointer}
 .gloss dt:first-child{margin-top:0}
 .gloss dd{margin:2px 0 0;color:var(--muted)}
 .step[data-step=result] .nav{margin-top:40px}
+.reduce{margin:14px auto 0;max-width:42ch;font-size:.9rem;color:var(--muted)}
+.things{margin:0 0 18px;padding-left:1.2em;font-size:.92rem}
+.things li{margin:0 0 8px}
+.contact{margin:32px 0 0;padding:26px 24px;border:1px solid var(--line);border-radius:16px;text-align:center}
+.contact h3{font-size:1.05rem;margin:0 0 10px}
+.contact p{margin:4px 0;font-size:.92rem;color:var(--muted)}
+.contact a{font-weight:600}
+.note-sm{font-size:.85rem}
 .disclaimer{margin:28px auto 0;font-size:.82rem;color:var(--muted);text-align:center;max-width:46ch}
 
 /* worksheet */
@@ -157,11 +165,12 @@ footer p{margin:0 0 6px}
 footer .f-name{color:#fff;font-weight:600;font-size:.95rem}
 footer .f-links{margin-top:16px}
 footer a{color:#fff;text-underline-offset:3px}
+footer .f-ver{margin-top:16px;font-size:.78rem;color:#9A9A9A}
 
 @media print{
   @page{margin:.6in}
   body{font-size:11pt}
-  .site,.band,.progress,.nav,.res-top,.loans,.notes,.fold.gloss-box,.fold.ans-box,footer,.disclaimer,.fold>summary{display:none !important}
+  .site,.band,.progress,.nav,.res-top,.loans,.notes,.fold.gloss-box,.fold.ans-box,.fold.things-box,.contact,.reduce,footer,.disclaimer,.fold>summary{display:none !important}
   .shell{padding:0;max-width:none}
   .fold,.step .fold:first-of-type{border:0;margin:0}
   .step{text-align:left}
