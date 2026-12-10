@@ -111,7 +111,8 @@ To update for a new year:
 - **Privacy:** no data is collected or sent anywhere. Answers are saved only in the student's own browser (`localStorage`) and can be cleared with **Start over**.
 - **Accessibility:** keyboard friendly with visible focus outlines, labeled fields, results announced to screen readers, and large touch targets for phones.
 - **Works on phones, tablets and computers.** Everything sits in one centered column.
-- **Design:** minimal and centered, with Queens College red used as an accent.
+- **Design:** minimal and centered, with Queens College branding: the official QC + CUNY logo, a grey title band with the red QC chevrons, and the dark QC-style footer. Queens College red is used for accents.
+- **Logo:** loaded directly from the Queens College website, so it always matches the approved file. If that image ever moves, the page shows "Queens College" in text instead. To change it, update the logo address near the top of `index.html`.
 - **Fonts:** Aptos on devices that have it (such as Windows with Microsoft Office). Everywhere else it uses Figtree, a free Google font with a very similar look. Aptos itself can't be hosted on a website because it is licensed by Microsoft.
 
 ## Questions
