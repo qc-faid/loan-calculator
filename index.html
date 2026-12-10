@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=1.10">
+<link rel="stylesheet" href="css/styles.css?v=1.11">
 </head>
 <body>
 <header class="site">
@@ -106,11 +106,13 @@
     <section class="step" data-step="credits">
       <h2 tabindex="-1" id="credQ">How many credits are you taking?</h2>
       <p class="help" id="credHelp"></p>
-      <div class="fields" id="credFields">
-        <div class="field" id="fallWrap"><label for="fall">Fall 2026 <span class="sm">credits</span></label><input type="number" id="fall" name="fall" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
-        <div class="field" id="springWrap"><label for="spring">Spring 2027 <span class="sm">credits</span></label><input type="number" id="spring" name="spring" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
+      <div class="cred-box">
+        <div class="fields" id="credFields">
+          <div class="field" id="fallWrap"><label for="fall">Fall 2026 <span class="sm">credits</span></label><input type="number" id="fall" name="fall" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
+          <div class="field" id="springWrap"><label for="spring">Spring 2027 <span class="sm">credits</span></label><input type="number" id="spring" name="spring" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
+        </div>
+        <p class="help note-sm">Count only courses that count toward your degree. This estimate covers fall and spring only. For summer loans, contact Financial Aid.</p>
       </div>
-      <p class="help note-sm">Count only courses that count toward your degree. This estimate covers fall and spring only. For summer loans, contact Financial Aid.</p>
       <p class="err" role="alert"></p>
       <div class="nav"><button type="button" class="back">Back</button><button type="button" class="btn next">Continue</button></div>
     </section>
@@ -206,9 +208,9 @@
   <p class="f-name">Queens College · Office of Financial Aid Services</p>
   <p>City University of New York · 65-30 Kissena Blvd, Flushing, NY 11367</p>
   <p class="f-links"><a href="https://www.qc.cuny.edu/faid/contact-us/">Contact Financial Aid</a> · <a href="https://studentaid.gov">StudentAid.gov</a> · <a href="https://www.qc.cuny.edu/faid/">Financial aid at Queens College</a></p>
-  <p class="f-ver">Estimator version 1.10 for 2026–27 · Last updated December 2026</p>
+  <p class="f-ver">Estimator version 1.11 for 2026–27 · Last updated December 2026</p>
 </footer>
 
-<script src="js/calculator.js?v=1.10"></script>
+<script src="js/calculator.js?v=1.11"></script>
 </body>
 </html>
