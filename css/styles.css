@@ -140,6 +140,19 @@ button{font:inherit;cursor:pointer}
 .contact p{margin:4px 0;font-size:.92rem;color:var(--muted)}
 .contact a{font-weight:600}
 .note-sm{font-size:.85rem}
+.gl{margin:18px 0 0;font-weight:600;color:var(--red-dark);min-height:1.6em}
+.terms-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 0}
+.terms-split>div{border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center}
+.terms-split span{display:block;font-size:.85rem;color:var(--muted)}
+.terms-split b{display:block;font-size:1.3rem;font-weight:600;margin:2px 0;font-variant-numeric:tabular-nums}
+.terms-split small{display:block;font-size:.8rem;color:var(--muted)}
+.info{margin:72px 0 0;text-align:left}
+.info .fold:first-child{border-top:1px solid var(--line)}
+.info ul{margin:0 0 20px;padding-left:1.2em;font-size:.92rem}
+.info li{margin:0 0 12px}
+.info ul ul{margin:8px 0 8px}
+.info ul ul li{margin:0 0 4px}
+.info + .contact{margin-top:40px}
 .disclaimer{margin:28px auto 0;font-size:.82rem;color:var(--muted);text-align:center;max-width:46ch}
 
 /* worksheet */
@@ -170,7 +183,7 @@ footer .f-ver{margin-top:16px;font-size:.78rem;color:#9A9A9A}
 @media print{
   @page{margin:.6in}
   body{font-size:11pt}
-  .site,.band,.progress,.nav,.res-top,.loans,.notes,.fold.gloss-box,.fold.ans-box,.fold.things-box,.contact,.reduce,footer,.disclaimer,.fold>summary{display:none !important}
+  .site,.band,.progress,.nav,.res-top,.loans,.notes,.fold.gloss-box,.fold.ans-box,.info,.contact,.reduce,.terms-split,footer,.disclaimer,.fold>summary{display:none !important}
   .shell{padding:0;max-width:none}
   .fold,.step .fold:first-of-type{border:0;margin:0}
   .step{text-align:left}
