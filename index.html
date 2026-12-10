@@ -21,7 +21,7 @@
 <section class="band">
   <p class="dept">Office of Financial Aid Services</p>
   <h1>2026–27 Federal Direct Loan Estimator</h1>
-  <p class="sub">Answer a few quick questions to see how much you may be able to borrow. It takes about a minute.</p>
+  <p class="sub">Starting in 2026–27, federal Direct Loans are reduced for students taking fewer than full-time credits. Answer a few quick questions to see your estimate. It takes about a minute.</p>
   <svg class="chev" viewBox="0 0 74 14" aria-hidden="true"><g fill="#E71939"><path d="M0 0h6l7 7-7 7H0l7-7z" opacity=".2"/><path d="M15 0h6l7 7-7 7h-6l7-7z" opacity=".4"/><path d="M30 0h6l7 7-7 7h-6l7-7z" opacity=".6"/><path d="M45 0h6l7 7-7 7h-6l7-7z" opacity=".8"/><path d="M60 0h6l7 7-7 7h-6l7-7z"/></g></svg>
 </section>
 
@@ -114,6 +114,7 @@
         <div class="field" id="fallWrap"><label for="fall">Fall 2026 <span class="sm">credits</span></label><input type="number" id="fall" name="fall" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
         <div class="field" id="springWrap"><label for="spring">Spring 2027 <span class="sm">credits</span></label><input type="number" id="spring" name="spring" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
       </div>
+      <p class="help note-sm">Count only courses that count toward your degree. This estimate covers fall and spring only. For summer loans, contact Financial Aid.</p>
       <p class="err" role="alert"></p>
       <div class="nav"><button type="button" class="back">Back</button><button type="button" class="btn next">Continue</button></div>
     </section>
@@ -136,6 +137,7 @@
         <p class="lead" id="rLead">You may be able to borrow up to</p>
         <p class="big" id="rTotal">$0</p>
         <span class="tag" id="rStatus"></span>
+        <p class="reduce" id="rReduce" hidden></p>
       </div>
       <div class="loans" id="rLoans">
         <div class="loan" id="rowSub"><div><span class="name">Subsidized loan</span><span class="what">The government pays the interest while you're in school at least half time.</span></div><b id="rSub">$0</b></div>
@@ -145,6 +147,17 @@
       <ul class="notes" id="rNotes"></ul>
 
       <details class="fold" id="mathBox"><summary>See how we calculated this</summary><div class="sheet" id="sheet"></div></details>
+      <details class="fold things-box"><summary>Important things to know</summary>
+        <ul class="things">
+          <li>This is an estimate for planning. It isn't a financial aid offer, and the Office of Financial Aid Services makes the final decision.</li>
+          <li>Your actual loan may be lower because of your cost of attendance, other aid you receive, financial need (Subsidized loans are need-based), or how much you've already borrowed.</li>
+          <li>Your enrollment is checked before each loan payment. Adding or dropping classes can change your loan, so talk to us before you drop a class.</li>
+          <li>A small origination fee is taken out of each loan payment, so you'll receive slightly less than the amount you borrow.</li>
+          <li>If you had a federal loan for your current program before July 1, 2026, or you're close to your lifetime borrowing limit, different limits may apply. Please contact us.</li>
+          <li>Graduate PLUS Loans aren't available to new borrowers starting July 1, 2026.</li>
+          <li>This tool doesn't estimate Parent PLUS Loans, Pell Grants, TAP, Excelsior or scholarships.</li>
+        </ul>
+      </details>
       <details class="fold ans-box"><summary>Your answers</summary><dl class="answers" id="rAnswers"></dl></details>
       <details class="fold gloss-box"><summary>What do these words mean?</summary>
         <dl class="gloss">
@@ -154,6 +167,13 @@
           <dt>Prorated</dt><dd>If you take fewer credits than full time, your loan limit goes down in proportion to your credits.</dd>
         </dl>
       </details>
+
+      <div class="contact">
+        <h3>Questions? We're here to help.</h3>
+        <p>Email <a href="mailto:financialaid@qc.cuny.edu">financialaid@qc.cuny.edu</a> (include your CUNYfirst ID)</p>
+        <p>Call <a href="tel:+17189975102">718-997-5102</a></p>
+        <p>Visit Jefferson Hall, Room 206</p>
+      </div>
 
       <div class="nav"><button type="button" class="btn ghost" id="restart">Start over</button><button type="button" class="btn" id="printBtn">Print or save as PDF</button></div>
       <p class="disclaimer">This is an estimate, not a loan offer. Your actual loan also depends on your cost of attendance, other financial aid, enrollment and loan history. Your official amounts appear on your financial aid offer. Questions? <a href="https://www.qc.cuny.edu/faid/contact-us/">Contact Financial Aid</a>.</p>
@@ -166,6 +186,7 @@
   <p class="f-name">Queens College · Office of Financial Aid Services</p>
   <p>City University of New York · 65-30 Kissena Blvd, Flushing, NY 11367</p>
   <p class="f-links"><a href="https://www.qc.cuny.edu/faid/contact-us/">Contact Financial Aid</a> · <a href="https://studentaid.gov">StudentAid.gov</a> · <a href="https://www.qc.cuny.edu/faid/">Financial aid at Queens College</a></p>
+  <p class="f-ver">Estimator for the 2026–27 award year · Last updated December 9, 2026</p>
 </footer>
 
 <script src="js/calculator.js"></script>
