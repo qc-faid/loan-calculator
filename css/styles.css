@@ -44,7 +44,12 @@ h1,h2,h3{font-family:inherit;font-weight:600;letter-spacing:-.01em;line-height:1
 @media (max-width:420px){.choices.two{grid-template-columns:1fr}}
 
 .choice{position:relative;display:flex;align-items:flex-start;gap:16px;padding:20px 22px;border:1px solid var(--line-2);border-radius:12px;background:#fff;cursor:pointer;text-align:left;transition:border-color .2s var(--ease),background-color .2s var(--ease),box-shadow .2s var(--ease)}
-.choice:hover{border-color:#B9BFC6}
+@media (hover:hover){
+  .choice:hover{border-color:#F08A9C;background:#FFF8F9}
+  .choice:has(input:checked):hover{border-color:var(--red);background:var(--red-tint)}
+  .pills label:hover span{border-color:#F08A9C;background:#FFF8F9}
+  .pills label:hover input:checked + span{border-color:var(--red);background:var(--red)}
+}
 .choice:has(input:checked){border-color:var(--red);background:var(--red-tint);box-shadow:inset 0 0 0 1px var(--red)}
 .choice input{position:absolute;opacity:0;width:1px;height:1px}
 .single .choice{justify-content:center;text-align:center;padding:22px}
