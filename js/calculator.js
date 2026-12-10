@@ -21,44 +21,75 @@
   var esc = function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
   var numOf = function(v){ if(v===null || v===undefined || String(v).trim()==="") return null; var n=Number(v); return isFinite(n) && n>=0 ? n : null; };
 
-  // ---- read the form ----
-  function radio(n){ var e = form.querySelector('input[name="'+n+'"]:checked'); return e ? e.value : null; }
+  // ---- read all answers from the form ----
   function read(){
-    var s = {
-      level: radio("level"), dep: radio("dep"), grade: radio("grade"), gtype: "graduate",
-      period: radio("period"), term: radio("term"),
-      subOnly: form.elements.subOnly.checked,
-      earned: form.elements.earned.value, fall: form.elements.fall.value, spring: form.elements.spring.value, req: form.elements.req.value
-    };
-    var isUG = s.level!=="grad", one = s.period==="one";
-    s.singleTerm = isUG && one; s.finalTerm = !isUG && one;
-    s.uterm = s.lterm = s.term;
-    if(!isUG) s.subOnly = false;
+    var s = {};
+    ["level","dep","grade","gtype","uterm","lterm"].forEach(function(n){ var e=form.querySelector('input[name="'+n+'"]:checked'); s[n]=e?e.value:null; });
+    ["subOnly","singleTerm","finalTerm","none"].forEach(function(n){ s[n]=form.elements[n].checked; });
+    ["earned","fall","spring","req"].forEach(function(n){ s[n]=form.elements[n].value; });
+    s.gtype = "graduate";
+    s.gradeChoice = s.grade;
+    if(s.gradeChoice==="unsure") s.grade = gradeOf(s.earned);
     return s;
   }
 
-  // ---- show or hide inputs that depend on other answers ----
-  function sync(s){
-    var isUG = s.level!=="grad", one = s.period==="one";
-    var show = { ug: isUG, one: one };
-    form.querySelectorAll("[data-if]").forEach(function(el){ el.hidden = !show[el.getAttribute("data-if")]; });
-    $("fallWrap").hidden = one && s.term==="spring";
-    $("springWrap").hidden = one && s.term==="fall";
-    $("credFields").classList.toggle("one", one);
-    $("oneHint").textContent = isUG
-      ? "For a loan in only one semester when you're not graduating. Your loan is based on half the yearly limit and that semester's credits."
-      : "For your last semester before graduating. Your loan is based on half the yearly limit and that semester's credits.";
-    $("credHelp").textContent = isUG
-      ? "Full time is 12 credits a semester. You need at least 6 in a semester to get a loan for it. Count only courses toward your degree."
-      : "Full time is 9 credits a semester. You need at least 4.5 in a semester to get a loan for it. Count only courses toward your degree.";
+  // ---- which steps apply ----
+  function stepList(s){
+    var isUG = s.level!=="grad";
+    var a = ["level"];
+    if(isUG) a.push("dep","grade");
+    a.push("extras");
+    a.push("credits");
+    a.push("amount","result");
+    return a;
   }
 
-  // ---- is there enough to estimate? ----
-  function ready(s){
-    if(s.level!=="grad" && !s.grade) return "Choose your class level and enter your credits to see your estimate.";
-    var f = ["fall","spring"].filter(function(id){ return !$(id+"Wrap").hidden; });
-    for(var i=0;i<f.length;i++){ var v = numOf(s[f[i]]); if(v===null) return "Enter your credits to see your estimate."; if(v>30) return "Credits must be between 0 and 30."; }
-    if(String(s.req).trim()!=="" && numOf(s.req)===null) return "Enter the amount as a number, like 5000.";
+  // ---- show or hide the parts of a step that depend on earlier answers ----
+  function sync(s){
+    var isUG = s.level!=="grad";
+    var show = {
+      ug: isUG,
+      final: !isUG && s.gtype==="graduate",
+      singleTerm: isUG && s.singleTerm,
+      finalTerm: !isUG && s.gtype==="graduate" && s.finalTerm,
+      unsure: isUG && s.gradeChoice==="unsure",
+    };
+    form.querySelectorAll("[data-if]").forEach(function(el){ el.hidden = !show[el.getAttribute("data-if")]; });
+    $("gradeOut").textContent = (show.unsure && s.grade) ? "With "+numOf(s.earned)+" credits, you're a "+GRADE_NAME[s.grade]+" ("+GRADE_YEAR[s.grade]+" student) for loans." : "";
+    var finalT = show.finalTerm, singleT = show.singleTerm, term = finalT ? s.lterm : s.uterm;
+    var oneSem = finalT || singleT;
+    $("fallWrap").hidden = oneSem && term==="spring";
+    $("springWrap").hidden = oneSem && term==="fall";
+    $("credFields").classList.toggle("one", oneSem);
+    $("credQ").textContent = oneSem ? "How many credits are you taking in "+(term==="fall"?"Fall 2026":"Spring 2027")+"?" : "How many credits are you taking?";
+    $("credHelp").textContent = isUG
+      ? (oneSem ? "Full time is 12 credits. You need at least 6 credits to get a loan." : "Full time is 12 credits a semester. You need at least 6 credits in a semester to get a loan for it. Enter 0 for a semester you won't attend.")
+      : (oneSem ? "Full time is 9 credits. You need at least 4.5 credits to get a loan." : "Full time is 9 credits a semester. You need at least 4.5 credits in a semester to get a loan for it. Enter 0 for a semester you won't attend.");
+  }
+
+  // ---- check a step before moving on ----
+  function check(step, s){
+    if(step==="level" && !s.level) return "Please choose one to continue.";
+    if(step==="dep" && !s.dep) return "Please choose one to continue.";
+    if(step==="grade"){
+      if(!s.gradeChoice) return "Please choose your class level to continue.";
+      var n = numOf(s.earned);
+      if(s.gradeChoice==="unsure" && (n===null || n>400)){ $("earned").setAttribute("aria-invalid","true"); return "Enter the number of credits you've earned (use 0 if you're just starting)."; }
+    }
+    if(step==="gtype" && !s.gtype) return "Please choose one to continue.";
+    if(step==="extras"){
+      var any = s.none || (s.level!=="grad" ? (s.subOnly || s.singleTerm) : s.finalTerm);
+      if(!any) return "Choose at least one option. If none fit, choose “None of these apply to me.”";
+    }
+    if(step==="credits"){
+      var fields = ["fall","spring"].filter(function(id){ return !$(id+"Wrap").hidden; });
+      for(var i=0;i<fields.length;i++){
+        var v = numOf(s[fields[i]]);
+        if(v===null || v>30){ $(fields[i]).setAttribute("aria-invalid","true"); return "Enter your credits for each semester (use 0 if you won't attend)."; }
+        $(fields[i]).removeAttribute("aria-invalid");
+      }
+    }
+    if(step==="amount" && String(s.req).trim()!=="" && numOf(s.req)===null) return "Enter an amount like 5000, or leave it blank.";
     return "";
   }
 
@@ -229,32 +260,51 @@
     return {none:false, isUG:isUG, sub:pS, unsub:pU, asked:asked, subOnly:subOnly, status:status, lines:L, flags:flags, reduction:reduction, fullMax:fullMax, termT:termT, split:split};
   }
 
-  // ---- show the estimate ----
-  function update(){
-    var s = read(); sync(s);
-    var msg = ready(s);
-    $("rEmpty").hidden = !msg; $("rBody").hidden = !!msg;
-    if(msg){ $("rEmpty").textContent = msg; $("mbar").hidden = true; return; }
+  // ---- results screen ----
+  function showResult(s){
     var r = compute(s);
     var showSub = r.isUG, showUnsub = !r.subOnly;
     $("rLead").textContent = r.none ? "With these credits, you're not eligible yet" : r.asked ? "You can borrow the amount you asked for" : "You may be able to borrow up to";
     $("rTotal").textContent = money(r.sub+r.unsub);
-    $("mTotal").textContent = money(r.sub+r.unsub);
-    $("mbar").hidden = false;
     $("rStatus").textContent = r.status;
     var showReduce = !r.none && !r.asked && r.reduction>0;
     $("rReduce").hidden = !showReduce;
     $("rReduce").textContent = showReduce ? "That's "+money(r.reduction)+" less than the full "+(r.termT?"semester":"yearly")+" amount of "+money(r.fullMax)+", because you're taking fewer than full-time credits." : "";
-    $("rLoans").hidden = r.none; $("rTerms").hidden = r.none;
-    $("rowSub").hidden = !showSub; $("rowUnsub").hidden = !showUnsub; $("rowTot").hidden = !(showSub && showUnsub);
-    $("rSub").textContent = money(r.sub); $("rUnsub").textContent = money(r.unsub); $("rSum").textContent = money(r.sub+r.unsub);
+    $("rLoans").hidden = r.none;
+    $("rTerms").hidden = r.none;
     if(!r.none) [["fall","rFall","rFallD"],["spring","rSpring","rSpringD"]].forEach(function(t){
       var x = r.split[t[0]];
       $(t[1]).textContent = money(x ? x.sub+x.unsub : 0);
       $(t[2]).textContent = !x ? "No loan this semester" : !r.isUG ? "Unsubsidized" : r.subOnly ? "Subsidized" : "Subsidized "+money(x.sub)+"\nUnsubsidized "+money(x.unsub);
     });
+    $("rowSub").hidden = !showSub;
+    $("rowUnsub").hidden = !showUnsub;
+    $("rowTot").hidden = !(showSub && showUnsub);
+    $("rSub").textContent = money(r.sub);
+    $("rUnsub").textContent = money(r.unsub);
+    $("rSum").textContent = money(r.sub+r.unsub);
     $("rNotes").innerHTML = r.flags.map(function(f){ return typeof f==="string" ? "<li>"+esc(f)+"</li>" : '<li class="ok">'+esc(f.t)+"</li>"; }).join("");
     $("sheet").innerHTML = sheetHtml(r.lines);
+    $("rAnswers").innerHTML = answers(s).map(function(a){
+      return "<div><dt>"+esc(a[0])+"</dt><dd>"+esc(a[1])+'</dd><button type="button" data-go="'+a[2]+'">Change</button></div>';
+    }).join("");
+  }
+
+  function answers(s){
+    var isUG = s.level!=="grad", out = [];
+    out.push(["Student type", isUG?"Undergraduate":"Graduate", "level"]);
+    if(isUG){ out.push(["FAFSA status", s.dep==="ind"?"Independent":"Dependent", "dep"]); out.push(["Class level", GRADE_NAME[s.grade]+(s.gradeChoice==="unsure" ? " (from "+numOf(s.earned)+" credits)" : ""), "grade"]); }
+    var ex = [];
+    if(isUG && s.subOnly) ex.push("Subsidized only");
+    if(isUG && s.singleTerm) ex.push("One semester ("+(s.uterm==="fall"?"Fall":"Spring")+")");
+    if(!isUG && s.gtype==="graduate" && s.finalTerm) ex.push("Last semester ("+(s.lterm==="fall"?"Fall":"Spring")+")");
+    out.push(["Special situations", ex.length?ex.join(", "):"None", "extras"]);
+    var cr = [];
+    if(!$("fallWrap").hidden) cr.push("Fall "+numOf(s.fall));
+    if(!$("springWrap").hidden) cr.push("Spring "+numOf(s.spring));
+    out.push(["Credits", cr.join(", "), "credits"]);
+    out.push(["Amount you want", numOf(s.req)!==null ? money(numOf(s.req)) : "The most I can borrow", "amount"]);
+    return out;
   }
 
   function sheetHtml(lines){
@@ -280,26 +330,65 @@
     return html;
   }
 
-  // ---- events ----
-  form.addEventListener("submit", function(e){ e.preventDefault(); });
-  form.addEventListener("input", update);
+  // ---- moving between steps ----
+  var current = "level";
+  function go(step, focus){
+    var s = read(); sync(s);
+    var list = stepList(s);
+    if(list.indexOf(step)<0) step = "level";
+    current = step;
+    form.querySelectorAll(".step").forEach(function(el){ el.classList.toggle("on", el.getAttribute("data-step")===step); });
+    var idx = list.indexOf(step), count = list.length-1;
+    $("progText").textContent = step==="result" ? "Your estimate" : "Question "+(idx+1)+" of "+count;
+    $("progBar").style.width = (step==="result" ? 100 : Math.round(idx/count*100)) + "%";
+    if(step==="result") showResult(s);
+    var sec = form.querySelector('.step[data-step="'+step+'"]');
+    sec.querySelectorAll(".err").forEach(function(e){ e.textContent=""; });
+    if(focus!==false){
+      var top = form.getBoundingClientRect().top + window.scrollY - 70;
+      if(window.scrollY > top) window.scrollTo(0, Math.max(0, top));
+      var h = sec.querySelector("h2"); if(h) h.focus({preventScroll:true});
+    }
+  }
+  function next(){
+    var s = read(), err = check(current, s);
+    var sec = form.querySelector('.step[data-step="'+current+'"]');
+    var box = sec.querySelector(".err");
+    if(err){ if(box) box.textContent = err; return; }
+    var list = stepList(s);
+    go(list[list.indexOf(current)+1]);
+  }
+  function back(){
+    var list = stepList(read());
+    go(list[Math.max(0, list.indexOf(current)-1)]);
+  }
+
+  // auto-advance when a single-choice answer is tapped or clicked
+  var lastPointer = 0;
+  form.addEventListener("pointerdown", function(e){ if(e.target.closest(".choices.single")) lastPointer = Date.now(); });
   form.addEventListener("change", function(e){
-    if(e.target.name==="grade"){ $("unsureBox").hidden = true; $("unsureBtn").setAttribute("aria-expanded","false"); $("earned").value = ""; $("gradeOut").textContent = ""; }
-    update();
+    var t = e.target;
+    if(t.name==="none" && t.checked) ["subOnly","singleTerm","finalTerm"].forEach(function(n){ form.elements[n].checked = false; });
+    else if(t.type==="checkbox" && t.name!=="none" && t.checked) form.elements.none.checked = false;
+    var s = read(); sync(s);
+    var err = form.querySelector(".step.on .err"); if(err) err.textContent = "";
+    if(t.name==="grade" && t.value==="unsure") setTimeout(function(){ $("earned").focus(); }, 50);
+    if(e.target.type==="radio" && e.target.value!=="unsure" && e.target.closest(".choices.single") && Date.now()-lastPointer<1500){
+      setTimeout(next, 260);
+    }
   });
-  $("unsureBtn").addEventListener("click", function(){
-    var open = $("unsureBox").hidden;
-    $("unsureBox").hidden = !open; this.setAttribute("aria-expanded", String(open));
-    if(open) $("earned").focus();
-  });
-  $("earned").addEventListener("input", function(){
-    var g = gradeOf(this.value);
-    form.querySelectorAll('input[name="grade"]').forEach(function(el){ el.checked = el.value===g; });
-    $("gradeOut").textContent = g ? "With "+numOf(this.value)+" credits, you're a "+GRADE_NAME[g]+" ("+GRADE_YEAR[g]+" student) for loans." : "";
+  form.addEventListener("input", function(e){ if(e.target.type==="number"){ e.target.removeAttribute("aria-invalid"); if(e.target.id==="earned") sync(read()); } });
+  form.addEventListener("submit", function(e){ e.preventDefault(); });
+  form.addEventListener("keydown", function(e){ if(e.key==="Enter" && e.target.type==="number"){ e.preventDefault(); next(); } });
+  form.addEventListener("click", function(e){
+    var t = e.target.closest("button"); if(!t) return;
+    if(t.classList.contains("next")) next();
+    else if(t.classList.contains("back")) back();
+    else if(t.hasAttribute("data-go")) go(t.getAttribute("data-go"));
   });
   $("restart").addEventListener("click", function(){
-    form.reset(); $("unsureBox").hidden = true; $("unsureBtn").setAttribute("aria-expanded","false"); $("gradeOut").textContent = "";
-    update(); window.scrollTo(0, 0);
+    form.reset();
+    go("level");
   });
   $("printBtn").addEventListener("click", function(){
     $("mathBox").open = true;
@@ -310,5 +399,5 @@
   });
   window.addEventListener("beforeprint", function(){ $("mathBox").open = true; });
 
-  update();
+  go("level", false);
 })();
