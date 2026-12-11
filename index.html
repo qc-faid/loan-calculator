@@ -21,7 +21,7 @@
 <section class="band">
   <p class="dept">Office of Financial Aid Services</p>
   <h1>Federal Loan Estimator</h1>
-  <p class="sub">Not sure how much you may be eligible to borrow? Use our Federal Loan Calculator to get an estimate of your federal student loan eligibility based on your enrollment and the new federal loan rules under the One Big Beautiful Bill Act (OBBBA). Simply enter your information to see how your enrollment may affect your loan amount.</p>
+  <p class="sub">Not sure how much you may be eligible to borrow? Use our Federal Loan Calculator to get an estimate of your federal student loan eligibility based on your enrollment and the new federal loan rules under the One Big Beautiful Bill Act (OBBBA).</p>
   <svg class="chev" viewBox="0 0 74 14" aria-hidden="true"><g fill="#E71939"><path d="M0 0h6l7 7-7 7H0l7-7z" opacity=".2"/><path d="M15 0h6l7 7-7 7h-6l7-7z" opacity=".4"/><path d="M30 0h6l7 7-7 7h-6l7-7z" opacity=".6"/><path d="M45 0h6l7 7-7 7h-6l7-7z" opacity=".8"/><path d="M60 0h6l7 7-7 7h-6l7-7z"/></g></svg>
 </section>
 
@@ -34,7 +34,7 @@
       <h2 tabindex="-1">Are you an undergraduate or a graduate student?</h2>
       <div class="choices single" role="radiogroup">
         <label class="choice"><input type="radio" name="level" value="ugrd"><span class="dot"></span><span><span class="t">Undergraduate</span><span class="d">Working toward a bachelor's degree</span></span></label>
-        <label class="choice"><input type="radio" name="level" value="grad"><span class="dot"></span><span><span class="t">Graduate</span><span class="d">Working toward a master's, doctorate or graduate certificate</span></span></label>
+        <label class="choice"><input type="radio" name="level" value="grad"><span class="dot"></span><span><span class="t">Graduate</span><span class="d">Working toward a masters or graduate certificate</span></span></label>
       </div>
       <p class="err" role="alert"></p>
       <div class="nav"><span></span><button type="button" class="btn next">Continue</button></div>
@@ -43,10 +43,10 @@
     <!-- 2a. dependency -->
     <section class="step" data-step="dep">
       <h2 tabindex="-1">What's your dependency status on the FAFSA?</h2>
-      <p class="help">You'll find it on your FAFSA Submission Summary. Not sure? Choose Dependent.</p>
+      <p class="help">Not sure? Look on your FAFSA Submission Summary page. </p>
       <div class="choices single" role="radiogroup">
         <label class="choice"><input type="radio" name="dep" value="dep"><span class="dot"></span><span><span class="t">Dependent</span><span class="d">You included your parents' information on the FAFSA</span></span></label>
-        <label class="choice"><input type="radio" name="dep" value="ind"><span class="dot"></span><span><span class="t">Independent</span><span class="d">For example, you're 24 or older, married, a veteran, or you support a child</span></span></label>
+        <label class="choice"><input type="radio" name="dep" value="ind"><span class="dot"></span><span><span class="t">Independent</span><span class="d">For example, you're 24 or older, married, a veteran, or you have dependents</span></span></label>
       </div>
       <p class="err" role="alert"></p>
       <div class="nav"><button type="button" class="back">Back</button><button type="button" class="btn next">Continue</button></div>
@@ -54,8 +54,8 @@
 
     <!-- 2b. grade -->
     <section class="step" data-step="grade">
-      <h2 tabindex="-1">What's your class level?</h2>
-      <p class="help">Your class level for loans is based on the credits you've earned toward your degree.</p>
+      <h2 tabindex="-1">What's your grade level?</h2>
+      <p class="help">Your grade level for loans is based on the credits you've earned toward your degree.</p>
       <div class="choices two single" role="radiogroup">
         <label class="choice"><input type="radio" name="grade" value="fr"><span class="dot"></span><span><span class="t">Freshman</span><span class="d">0–29 credits</span></span></label>
         <label class="choice"><input type="radio" name="grade" value="so"><span class="dot"></span><span><span class="t">Sophomore</span><span class="d">30–59 credits</span></span></label>
@@ -65,7 +65,7 @@
       </div>
       <div class="more unsure-box" data-if="unsure">
         <div class="field"><label for="earned">How many credits have you earned?</label><input type="number" id="earned" name="earned" min="0" max="400" step="0.5" inputmode="decimal" placeholder="e.g. 45"></div>
-        <p class="help">Count only earned credits that apply to your degree. Transfer students can check how many credits Queens College accepted in <a href="https://degreeworks.cuny.edu/" target="_blank" rel="noopener">DegreeWorks</a>.</p>
+        <p class="help">Not sure? Look at your transcript or <a href="https://degreeworks.cuny.edu/" target="_blank" rel="noopener">DegreeWorks</a>.</p>
         <p class="gl" id="gradeOut" aria-live="polite"></p>
       </div>
       <p class="err" role="alert"></p>
@@ -78,12 +78,12 @@
       <p class="help">Most students borrow for both Fall and Spring. If that's you, choose “None of these apply to me.”</p>
       <div class="choices">
         <div data-if="ug">
-          <label class="choice"><input type="checkbox" name="subOnly"><span class="dot"></span><span><span class="t">I only want a Subsidized loan</span><span class="d">Choose this if you don't want an Unsubsidized loan. The estimate will show only Subsidized.</span></span></label>
+          <label class="choice"><input type="checkbox" name="subOnly"><span class="dot"></span><span><span class="t">I only want a Subsidized loan</span><span class="d">This estimate will show only your eligiblity for a Subsidized loan. Note: Subsidized Loans are student loans where the government pays the interest while you are in school. </span></span></label>
         </div>
         <div data-if="ug">
-          <label class="choice"><input type="checkbox" name="singleTerm"><span class="dot"></span><span><span class="t">I only need a loan for one semester</span><span class="d">Choose this if you're borrowing for only Fall or only Spring, and you're not graduating that semester.</span></span></label>
+          <label class="choice"><input type="checkbox" name="singleTerm"><span class="dot"></span><span><span class="t">I only need a loan for one semester</span><span class="d">Choose this if you're looking to borrow for either Fall OR Spring.</span></span></label>
           <div class="more" data-if="singleTerm">
-            <span class="lbl">Which semester?</span>
+            <span class="lbl">Which semester do you want to request the loan for?</span>
             <div class="pills"><label><input type="radio" name="uterm" value="fall" checked><span>Fall 2026</span></label><label><input type="radio" name="uterm" value="spring"><span>Spring 2027</span></label></div>
           </div>
         </div>
@@ -95,7 +95,7 @@
           </div>
         </div>
         <div>
-          <label class="choice"><input type="checkbox" name="none"><span class="dot"></span><span><span class="t">None of these apply to me</span><span class="d">You'll get an estimate for both Fall and Spring.</span></span></label>
+          <label class="choice"><input type="checkbox" name="none"><span class="dot"></span><span><span class="t">None of these apply to me</span><span class="d">You will get an estimate of your Fall + Spring eligiblity</span></span></label>
         </div>
       </div>
       <p class="err" role="alert"></p>
@@ -104,14 +104,14 @@
 
     <!-- 4. credits -->
     <section class="step" data-step="credits">
-      <h2 tabindex="-1" id="credQ">How many credits are you taking?</h2>
+      <h2 tabindex="-1" id="credQ">How many credits are you taking for Fall and Spring?</h2>
       <p class="help" id="credHelp"></p>
       <div class="cred-box">
         <div class="fields" id="credFields">
           <div class="field" id="fallWrap"><label for="fall">Fall 2026 <span class="sm">credits</span></label><input type="number" id="fall" name="fall" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
           <div class="field" id="springWrap"><label for="spring">Spring 2027 <span class="sm">credits</span></label><input type="number" id="spring" name="spring" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
         </div>
-        <p class="help note-sm">Count only courses that count toward your degree. This estimate covers fall and spring only. For summer loans, contact Financial Aid.</p>
+        <p class="help note-sm">This estimate covers fall and spring only.</p>
       </div>
       <p class="err" role="alert"></p>
       <div class="nav"><button type="button" class="back">Back</button><button type="button" class="btn next">Continue</button></div>
@@ -120,7 +120,7 @@
     <!-- 5. amount -->
     <section class="step" data-step="amount">
       <h2 tabindex="-1">How much would you like to borrow?</h2>
-      <p class="help">Leave this blank to see the most you can borrow.</p>
+      <p class="help">Leave this blank if you would like to see the maximum you can borrow.</p>
       <div class="fields one">
         <div class="field"><label for="req" class="vh">Amount you'd like to borrow</label><div class="money"><input type="number" id="req" name="req" min="0" step="1" inputmode="numeric" placeholder="Optional"></div></div>
       </div>
