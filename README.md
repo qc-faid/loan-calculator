@@ -1,4 +1,4 @@
-# Queens College 2026–27 Federal Direct Loan Estimator
+# Queens College Federal Direct Loan Estimator
 
 A free calculator that helps Queens College students estimate how much they may be able to borrow in **Federal Direct Subsidized and Unsubsidized Loans** for the 2026–27 school year. Starting in 2026–27, federal Direct Loans are reduced for students taking fewer than full-time credits, and this tool shows students what that means for them before they register or change their schedule.
 
