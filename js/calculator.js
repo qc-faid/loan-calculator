@@ -403,7 +403,7 @@
   $("printBtn").addEventListener("click", function(){
     $("mathBox").open = true;
     var old = document.title;
-    document.title = "Direct Loan Estimate 2026-27";
+    document.title = "Federal Direct Loan Estimate:";
     window.print();
     setTimeout(function(){ document.title = old; }, 1000);
   });
