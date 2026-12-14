@@ -68,7 +68,7 @@
     $("credHelp").textContent = ugFall
       ? "Fall is your last semester, so your loan is based on your Fall credits out of a full year (24 credits). You need at least 6 credits to get a loan."
       : isUG
-      ? (oneSem ? "Full time is 12 credits. You need at least 6 credits to get a loan." : "Full time is 12 credits a semester. You need at least 6 credits in a semester to get a loan for it. Enter 0 for a semester you won't attend.")
+      ? (oneSem ? "Full time is 12 credits. You need at least 6 credits to get a loan." : "Full-time enrollment is 12 credits per semester. You must be enrolled in at least 6 credits in a semester to qualify for a loan for that semester. If you do not plan to attend a semester, enter 0 for that semester.")
       : (oneSem ? "Full time is 9 credits. You need at least 4.5 credits to get a loan." : "Full time is 9 credits a semester. You need at least 4.5 credits in a semester to get a loan for it. Enter 0 for a semester you won't attend.");
   }
 
