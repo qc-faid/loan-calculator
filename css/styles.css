@@ -199,12 +199,12 @@ button{font:inherit;cursor:pointer}
 .sheet .pkg td{text-align:right;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .sheet .pkg .tot th,.sheet .pkg .tot td{font-weight:600;border-bottom:0;border-top:1.5px solid var(--ink)}
 
-footer{background:#303030;color:#C9C9C9;text-align:center;padding:30px 24px 36px;font-size:.85rem;border-top:6px solid var(--red)}
-footer p{margin:0 0 6px}
+footer{background:#303030;color:#C9C9C9;text-align:center;padding:18px 24px 20px;font-size:.85rem;border-top:6px solid var(--red)}
+footer p{margin:0 0 4px}
 footer .f-name{color:#fff;font-weight:600;font-size:.95rem}
-footer .f-links{margin-top:16px}
+footer .f-links{margin-top:8px}
 footer a{color:#fff;text-underline-offset:3px}
-footer .f-ver{margin-top:16px;font-size:.78rem;color:#9A9A9A}
+footer .f-ver{margin-top:8px;font-size:.78rem;color:#9A9A9A}
 
 @media print{
   @page{margin:.6in}
