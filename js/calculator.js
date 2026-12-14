@@ -61,7 +61,7 @@
     $("fallWrap").hidden = oneSem && term==="spring";
     $("springWrap").hidden = oneSem && term==="fall";
     $("credFields").classList.toggle("one", oneSem);
-    $("credQ").textContent = oneSem ? "How many credits are you taking in "+(term==="fall"?"Fall 2026":"Spring 2027")+"?" : "How many credits are you taking?";
+    $("credQ").textContent = oneSem ? "How many credits are you taking in "+(term==="fall"?"Fall":"Spring")+"?" : "How many credits are you taking?";
     $("credHelp").textContent = isUG
       ? (oneSem ? "Full time is 12 credits. You need at least 6 credits to get a loan." : "Full time is 12 credits a semester. You need at least 6 credits in a semester to get a loan for it. Enter 0 for a semester you won't attend.")
       : (oneSem ? "Full time is 9 credits. You need at least 4.5 credits to get a loan." : "Full time is 9 credits a semester. You need at least 4.5 credits in a semester to get a loan for it. Enter 0 for a semester you won't attend.");
@@ -123,7 +123,7 @@
 
     var B = function(t,c){L.push({k:"bullet",t:t,c:c})}, H = function(t){L.push({k:"head",t:t})};
     var dateStr = new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
-    L.push({k:"title",t:"2026–27 Direct Loan Estimate"});
+    L.push({k:"title",t:"Direct Loan Estimate"});
     var M = function(a,b){L.push({k:"meta",label:a,t:b})};
     M("Date", dateStr);
     M("You are", program);
