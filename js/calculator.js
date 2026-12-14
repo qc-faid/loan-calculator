@@ -24,8 +24,8 @@
   // ---- read all answers from the form ----
   function read(){
     var s = {};
-    ["level","dep","grade","gtype","uterm","lterm"].forEach(function(n){ var e=form.querySelector('input[name="'+n+'"]:checked'); s[n]=e?e.value:null; });
-    ["subOnly","singleTerm","finalTerm","none"].forEach(function(n){ s[n]=form.elements[n].checked; });
+    ["level","dep","grade","gtype","uterm","lterm","gterm"].forEach(function(n){ var e=form.querySelector('input[name="'+n+'"]:checked'); s[n]=e?e.value:null; });
+    ["subOnly","singleTerm","finalTerm","ugGrad","none"].forEach(function(n){ s[n]=form.elements[n].checked; });
     ["earned","fall","spring","req"].forEach(function(n){ s[n]=form.elements[n].value; });
     s.gtype = "graduate";
     s.gradeChoice = s.grade;
@@ -52,17 +52,22 @@
       final: !isUG && s.gtype==="graduate",
       singleTerm: isUG && s.singleTerm,
       finalTerm: !isUG && s.gtype==="graduate" && s.finalTerm,
+      ugGrad: isUG && s.ugGrad,
       unsure: isUG && s.gradeChoice==="unsure",
     };
     form.querySelectorAll("[data-if]").forEach(function(el){ el.hidden = !show[el.getAttribute("data-if")]; });
     $("gradeOut").textContent = (show.unsure && s.grade) ? "With "+numOf(s.earned)+" credits, you're a "+GRADE_NAME[s.grade]+" ("+GRADE_YEAR[s.grade]+" student) for loans." : "";
-    var finalT = show.finalTerm, singleT = show.singleTerm, term = finalT ? s.lterm : s.uterm;
-    var oneSem = finalT || singleT;
+    // an undergrad graduating in Fall only enters Fall credits
+    var ugFall = show.ugGrad && s.gterm==="fall";
+    var finalT = show.finalTerm, singleT = show.singleTerm, term = finalT ? s.lterm : ugFall ? "fall" : s.uterm;
+    var oneSem = finalT || singleT || ugFall;
     $("fallWrap").hidden = oneSem && term==="spring";
     $("springWrap").hidden = oneSem && term==="fall";
     $("credFields").classList.toggle("one", oneSem);
     $("credQ").textContent = oneSem ? "How many credits are you taking in "+(term==="fall"?"Fall":"Spring")+"?" : "How many credits are you taking?";
-    $("credHelp").textContent = isUG
+    $("credHelp").textContent = ugFall
+      ? "Fall is your last semester, so your loan is based on your Fall credits out of a full year (24 credits). You need at least 6 credits to get a loan."
+      : isUG
       ? (oneSem ? "Full time is 12 credits. You need at least 6 credits to get a loan." : "Full time is 12 credits a semester. You need at least 6 credits in a semester to get a loan for it. Enter 0 for a semester you won't attend.")
       : (oneSem ? "Full time is 9 credits. You need at least 4.5 credits to get a loan." : "Full time is 9 credits a semester. You need at least 4.5 credits in a semester to get a loan for it. Enter 0 for a semester you won't attend.");
   }
@@ -78,7 +83,7 @@
     }
     if(step==="gtype" && !s.gtype) return "Please choose one to continue.";
     if(step==="extras"){
-      var any = s.none || (s.level!=="grad" ? (s.subOnly || s.singleTerm) : s.finalTerm);
+      var any = s.none || (s.level!=="grad" ? (s.subOnly || s.singleTerm || s.ugGrad) : s.finalTerm);
       if(!any) return "Choose at least one option. If none fit, choose “None of these apply to me.”";
     }
     if(step==="credits"){
@@ -100,12 +105,16 @@
     var finalT = !isUG && gt==="graduate" && s.finalTerm;
     var singleT = isUG && s.singleTerm;
     var termT = finalT || singleT;
+    // undergrad graduating in Fall: Fall credits are measured against a full year (24),
+    // the whole loan is paid in Fall, and it is not held to half the yearly limit
+    var ugFall = isUG && !singleT && s.ugGrad && s.gterm==="fall";
     var lterm = finalT ? s.lterm : s.uterm;
     var subOnly = isUG && s.subOnly;
     var dep = s.dep;
     var indLimits = dep==="ind";
     var fall = numOf(s.fall), spring = numOf(s.spring);
     if(termT){ if(lterm==="fall") spring = 0; else fall = 0; }
+    if(ugFall) spring = 0;
     var ft = isUG ? UG_FT : GR_FT;
     var flags = [], L = [];
     var req = numOf(s.req);
@@ -157,6 +166,9 @@
       if(termT){
         e.push({t:termName+": "+F(tc)+" credits. Full time for one semester is "+tft+" credits."});
         e.push({t: tc>=tft ? "You're full time, so you get 100% of your limit." : "You're taking "+F(tc)+" of "+tft+" credits, so you get "+pct+"% of your limit."});
+      } else if(ugFall){
+        e.push({t:"Fall: "+F(fall)+" credits. Fall is your last semester, so it's measured against a full year of "+ft+" credits."});
+        e.push({t: !sor ? "You're taking "+F(fall)+" credits, which is a full year's worth, so you get 100% of your limit." : "You're taking "+F(fall)+" of "+ft+" credits, so you get "+pct+"% of your limit."});
       } else {
         e.push({t:"Fall "+F(fall)+" + Spring "+F(spring)+" = "+F(credits)+" credits. Full time for the year is "+ft+" credits."});
         e.push({t: !sor ? "You're full time, so you get 100% of your limit." : "You're taking "+F(credits)+" of "+ft+" credits, so you get "+pct+"% of your limit."});
@@ -245,7 +257,7 @@
     var preCap = sub+unsub, capped = false;
     // a loan paid in only one semester can't be more than half the yearly maximum
     var halfCap = Math.floor((isUG ? (subOnly ? subMax : total) : total)/2);
-    if(!termT && fallOk!==springOk && sub+unsub>halfCap){
+    if(!termT && !ugFall && fallOk!==springOk && sub+unsub>halfCap){
       var e0 = sub+unsub, only = fallOk ? "Fall" : "Spring";
       sub = Math.round(sub*halfCap/e0); unsub = halfCap - sub;
       reduced = true; capped = true;
@@ -294,7 +306,7 @@
       if(!fallOk && fall>0) flags.push("Fall ("+F(fall)+" credits) is below half time, so no loan can be paid out for fall.");
       if(!springOk && spring>0) flags.push("Spring ("+F(spring)+" credits) is below half time, so no loan can be paid out for spring.");
     }
-    var status = (subOnly?"Subsidized only · ":"") + (finalT ? "Last-semester loan ("+termName+" only)" : singleT ? "One-semester loan ("+termName+" only)" : oneTerm ? oneTerm+" only · "+pct+"% of the yearly limit" : sor ? "Part time · "+pct+"% of the yearly limit" : "Full time · 100% of the yearly limit");
+    var status = (subOnly?"Subsidized only · ":"") + (ugFall ? "Graduating in Fall · "+pct+"% of the yearly limit" : finalT ? "Last-semester loan ("+termName+" only)" : singleT ? "One-semester loan ("+termName+" only)" : oneTerm ? oneTerm+" only · "+pct+"% of the yearly limit" : sor ? "Part time · "+pct+"% of the yearly limit" : "Full time · 100% of the yearly limit");
     return {none:false, isUG:isUG, sub:pS, unsub:pU, asked:asked, req:req, maxTot:tot, subOnly:subOnly, status:status, lines:sheet({pre:preCap, capped:capped, tot:tot, split:split, pkg:L[L.length-1]}), flags:flags, reduction:reduction, fullMax:fullMax, termT:termT, split:split};
   }
 
@@ -347,6 +359,7 @@
     var ex = [];
     if(isUG && s.subOnly) ex.push("Subsidized only");
     if(isUG && s.singleTerm) ex.push("One semester ("+(s.uterm==="fall"?"Fall":"Spring")+")");
+    if(isUG && s.ugGrad) ex.push("Graduating in "+(s.gterm==="fall"?"Fall":"Spring"));
     if(!isUG && s.gtype==="graduate" && s.finalTerm) ex.push("Last semester ("+(s.lterm==="fall"?"Fall":"Spring")+")");
     out.push(["Special situations", ex.length?ex.join(", "):"None", "extras"]);
     var cr = [];
@@ -419,7 +432,10 @@
   form.addEventListener("pointerdown", function(e){ if(e.target.closest(".choices.single")) lastPointer = Date.now(); });
   form.addEventListener("change", function(e){
     var t = e.target;
-    if(t.name==="none" && t.checked) ["subOnly","singleTerm","finalTerm"].forEach(function(n){ form.elements[n].checked = false; });
+    if(t.name==="none" && t.checked) ["subOnly","singleTerm","finalTerm","ugGrad"].forEach(function(n){ form.elements[n].checked = false; });
+    // "one semester" and "graduating" can't both be chosen
+    if(t.name==="singleTerm" && t.checked) form.elements.ugGrad.checked = false;
+    if(t.name==="ugGrad" && t.checked) form.elements.singleTerm.checked = false;
     else if(t.type==="checkbox" && t.name!=="none" && t.checked) form.elements.none.checked = false;
     var s = read(); sync(s);
     var err = form.querySelector(".step.on .err"); if(err) err.textContent = "";
