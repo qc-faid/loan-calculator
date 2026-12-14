@@ -333,6 +333,12 @@
     $("rReduce").hidden = !showReduce;
     $("rReduce").textContent = showReduce ? "Your limit of "+money(r.maxTot)+" is "+money(r.reduction)+" less than the full "+(r.termT?"semester":"yearly")+" amount of "+money(r.fullMax)+", because you're taking fewer than full-time credits." : "";
     $("rLoans").hidden = r.none;
+    // name the semester when the whole loan is paid in just one of them
+    var oneSemName = (!r.none && r.split) ? (r.split.fall && !r.split.spring ? "Fall" : r.split.spring && !r.split.fall ? "Spring" : null) : null;
+    var loansBox = $("rLoans"), secH = loansBox.querySelector(".sec-h"), secD = loansBox.querySelector(".sec-d"), totName = $("rowTot").querySelector(".name");
+    if(secH) secH.textContent = oneSemName ? "Your loans for the "+oneSemName+" semester" : "Your loans for the school year";
+    if(secD) secD.textContent = oneSemName ? "The federal Direct Loans you may be eligible for in the "+oneSemName+" semester." : "The federal Direct Loans you may be eligible for this school year.";
+    if(totName) totName.textContent = oneSemName ? "Total for the "+oneSemName+" semester" : "Total for the year";
     $("rTerms").hidden = r.none;
     if(!r.none) [["fall","rFall","rFallD"],["spring","rSpring","rSpringD"]].forEach(function(t){
       var x = r.split[t[0]];
