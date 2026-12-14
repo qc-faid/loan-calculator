@@ -158,6 +158,8 @@ button{font:inherit;cursor:pointer}
 .cred-box .fields{margin:0}
 .cred-box .field input{border-color:#B9BFC6}
 .cred-box .field input::placeholder{color:#8D939B}
+/* example text in empty boxes ("e.g. 12") is smaller than what students type */
+input::placeholder{font-size:1rem;font-weight:400}
 .cred-box .note-sm{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line-2);color:#4A4F57}
 .gl{margin:14px 0 0;font-weight:600;color:var(--red-dark);text-align:center}
 .gl:empty{display:none}
