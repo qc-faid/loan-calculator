@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=1.20">
+<link rel="stylesheet" href="css/styles.css?v=1.21">
 </head>
 <body>
 <header class="site">
@@ -84,14 +84,14 @@
           <label class="choice"><input type="checkbox" name="singleTerm"><span class="dot"></span><span><span class="t">I only need a loan for one semester</span><span class="d">Choose this if you're looking to borrow for either Fall OR Spring.</span></span></label>
           <div class="more" data-if="singleTerm">
             <span class="lbl">Which semester do you want to request the loan for?</span>
-            <div class="pills"><label><input type="radio" name="uterm" value="fall" checked><span>Fall 2026</span></label><label><input type="radio" name="uterm" value="spring"><span>Spring 2027</span></label></div>
+            <div class="pills"><label><input type="radio" name="uterm" value="fall" checked><span>Fall</span></label><label><input type="radio" name="uterm" value="spring"><span>Spring</span></label></div>
           </div>
         </div>
         <div data-if="final">
           <label class="choice"><input type="checkbox" name="finalTerm"><span class="dot"></span><span><span class="t">I'm graduating this school year</span><span class="d">Choose this if Fall or Spring is your last semester and you only need a loan for that semester.</span></span></label>
           <div class="more" data-if="finalTerm">
             <span class="lbl">Which semester is your last?</span>
-            <div class="pills"><label><input type="radio" name="lterm" value="fall" checked><span>Fall 2026</span></label><label><input type="radio" name="lterm" value="spring"><span>Spring 2027</span></label></div>
+            <div class="pills"><label><input type="radio" name="lterm" value="fall" checked><span>Fall</span></label><label><input type="radio" name="lterm" value="spring"><span>Spring</span></label></div>
           </div>
         </div>
         <div>
@@ -108,8 +108,8 @@
       <p class="help" id="credHelp"></p>
       <div class="cred-box">
         <div class="fields" id="credFields">
-          <div class="field" id="fallWrap"><label for="fall">Fall 2026 <span class="sm">credits</span></label><input type="number" id="fall" name="fall" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
-          <div class="field" id="springWrap"><label for="spring">Spring 2027 <span class="sm">credits</span></label><input type="number" id="spring" name="spring" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
+          <div class="field" id="fallWrap"><label for="fall">Fall <span class="sm">credits</span></label><input type="number" id="fall" name="fall" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
+          <div class="field" id="springWrap"><label for="spring">Spring <span class="sm">credits</span></label><input type="number" id="spring" name="spring" min="0" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 12"></div>
         </div>
         <p class="help note-sm">This estimate covers fall and spring only.</p>
       </div>
@@ -143,20 +143,20 @@
         <p class="reduce" id="rReduce" hidden></p>
       </div>
       <div class="res-sec" id="rLoans">
-        <h3 class="sec-h">Your loans for 2026–27</h3>
+        <h3 class="sec-h">Your loans for the school year</h3>
         <p class="sec-d">The federal Direct Loans you may be eligible for this school year.</p>
         <div class="loans">
         <div class="loan" id="rowSub"><div><span class="name">Subsidized loan</span><span class="what">The government pays the interest while you're in school at least half time.</span></div><b id="rSub">$0</b></div>
         <div class="loan" id="rowUnsub"><div><span class="name">Unsubsidized loan</span><span class="what">Interest starts adding up once the loan is paid out.</span></div><b id="rUnsub">$0</b></div>
-        <div class="loan total" id="rowTot"><div><span class="name">Total for 2026–27</span></div><b id="rSum">$0</b></div>
+        <div class="loan total" id="rowTot"><div><span class="name">Total for the year</span></div><b id="rSum">$0</b></div>
         </div>
       </div>
       <div class="res-sec" id="rTerms">
         <h3 class="sec-h">Your loan by semester</h3>
         <p class="sec-d">Your loan is paid out in parts, one for each semester you're enrolled at least half time. This is how much you'd get each semester.</p>
         <div class="terms-split">
-          <div><span>Fall 2026</span><b id="rFall">$0</b><small id="rFallD"></small></div>
-          <div><span>Spring 2027</span><b id="rSpring">$0</b><small id="rSpringD"></small></div>
+          <div><span>Fall</span><b id="rFall">$0</b><small id="rFallD"></small></div>
+          <div><span>Spring</span><b id="rSpring">$0</b><small id="rSpringD"></small></div>
         </div>
       </div>
       <ul class="notes" id="rNotes"></ul>
@@ -224,6 +224,6 @@
   <p class="f-ver">Last updated December 2026</p>
 </footer>
 
-<script src="js/calculator.js?v=1.20"></script>
+<script src="js/calculator.js?v=1.21"></script>
 </body>
 </html>
