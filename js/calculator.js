@@ -137,6 +137,42 @@
     if(ratio>=1){ pct=100; sor=false; } else { pct=Math.round(ratio*100+1e-9); sor=true; }
 
     var sub=0, unsub=0, reduced, oneTerm=null, termName=null;
+
+    // ---- the simple step-by-step worksheet shown under "See how we calculated this" ----
+    function sheet(o){
+      var S = [{k:"title",t:"Direct Loan Estimate"}];
+      S.push({k:"meta",label:"Date",t:dateStr});
+      S.push({k:"meta",label:"You are",t:program});
+      if(subOnly) S.push({k:"meta",label:"Loan type",t:"Subsidized only"});
+      if(req!==null) S.push({k:"meta",label:"You asked for",t:money(req)});
+      var n = 0, step = function(h, ps){ S.push({k:"step", n:++n, h:h, ps:ps}); };
+      var yearMax = isUG ? (subOnly ? subMax : total) : total;
+      var lim = !isUG ? "Unsubsidized "+money(total) : subOnly ? "Subsidized "+money(subMax) : "Subsidized "+money(subMax)+" + Unsubsidized "+money(unsubMax)+" = "+money(total);
+      if(termT) step("Your limit for one semester", [{t:"Yearly limit: "+lim}, {t:"One semester is half of that: "+money(yearMax/2)}]);
+      else step("Your yearly limit", [{t:lim}]);
+      var e = [];
+      if(termT){
+        e.push({t:termName+": "+F(tc)+" credits. Full time for one semester is "+tft+" credits."});
+        e.push({t: tc>=tft ? "You're full time, so you get 100% of your limit." : "You're taking "+F(tc)+" of "+tft+" credits, so you get "+pct+"% of your limit."});
+      } else {
+        e.push({t:"Fall "+F(fall)+" + Spring "+F(spring)+" = "+F(credits)+" credits. Full time for the year is "+ft+" credits."});
+        e.push({t: !sor ? "You're full time, so you get 100% of your limit." : "You're taking "+F(credits)+" of "+ft+" credits, so you get "+pct+"% of your limit."});
+      }
+      if(!fallOk && fall>0) e.push({t:"Fall is below half time ("+F(half)+" credits), so no loan can be paid for fall.", c:"flag"});
+      if(!springOk && spring>0) e.push({t:"Spring is below half time ("+F(half)+" credits), so no loan can be paid for spring.", c:"flag"});
+      step("Your enrollment", e);
+      if(o.none){ S.push({k:"concl",t:o.msg}); return S; }
+      var l = [{t: money(termT ? yearMax/2 : yearMax)+" × "+pct+"% = "+money(o.pre)}];
+      if(o.capped) l.push({t:"Your loan can only be paid in one semester, and that can't be more than half the yearly limit, so it's "+money(o.tot)+"."});
+      if(req!==null) l.push({t: req<=o.tot ? "You asked for "+money(req)+", which is within your limit." : "You asked for "+money(req)+", which is more than your limit, so your estimate is "+money(o.tot)+"."});
+      step("Your loan", l);
+      if(o.split && o.split.fall && o.split.spring){
+        var a = o.split.fall, b = o.split.spring;
+        step("How it's split between semesters", [{t:"Fall "+money(a.sub+a.unsub)+" + Spring "+money(b.sub+b.unsub)+" = "+money(a.sub+a.unsub+b.sub+b.unsub)}]);
+      }
+      S.push(o.pkg);
+      return S;
+    }
     if(termT){
       termName = lterm==="fall" ? "Fall" : "Spring";
       var tc = lterm==="fall" ? fall : spring, tft = ft/2, frac = Math.min(tc/tft, 1);
@@ -165,7 +201,7 @@
       if(tc<half){
         L.push({k:"concl",t:"You aren't eligible for a Direct Loan for "+termName+" because you're taking fewer than "+F(half)+" credits (half time). Adding credits could make you eligible."});
         flags.push(termName+" is below half time ("+F(half)+" credits), so you aren't eligible for a loan yet. Adding credits could change that.");
-        return {none:true, isUG:isUG, sub:0, unsub:0, status:"Not eligible with these credits", lines:L, flags:flags};
+        return {none:true, isUG:isUG, sub:0, unsub:0, status:"Not eligible with these credits", lines:sheet({none:true, msg:L[L.length-1].t}), flags:flags};
       }
       reduced = frac<1;
     } else {
@@ -191,7 +227,7 @@
       if(!fallOk && !springOk){
         L.push({k:"concl",t:"You aren't eligible for Direct Loans with these credits because neither semester is at least half time ("+F(half)+" credits). Adding credits could make you eligible."});
         flags.push("Neither semester is at least half time ("+F(half)+" credits), so you aren't eligible for a loan yet. Adding credits could change that.");
-        return {none:true, isUG:isUG, sub:0, unsub:0, status:"Not eligible with these credits", lines:L, flags:flags};
+        return {none:true, isUG:isUG, sub:0, unsub:0, status:"Not eligible with these credits", lines:sheet({none:true, msg:L[L.length-1].t}), flags:flags};
       }
       reduced = sor;
       if(isUG){ sub=Math.round(subMax*pct/100); unsub=subOnly ? 0 : Math.round(unsubMax*pct/100); }
@@ -203,12 +239,13 @@
       }
     }
 
+    var preCap = sub+unsub, capped = false;
     // a loan paid in only one semester can't be more than half the yearly maximum
     var halfCap = Math.floor((isUG ? (subOnly ? subMax : total) : total)/2);
     if(!termT && fallOk!==springOk && sub+unsub>halfCap){
       var e0 = sub+unsub, only = fallOk ? "Fall" : "Spring";
       sub = Math.round(sub*halfCap/e0); unsub = halfCap - sub;
-      reduced = true;
+      reduced = true; capped = true;
       H("One-semester limit");
       B("Your loan can only be paid in "+only+", and a one-semester loan can't be more than half the yearly maximum: "+money(halfCap)+".");
       flags.push("Your loan can only be paid in "+only+", so it's limited to half the yearly maximum ("+money(halfCap)+").");
@@ -255,7 +292,7 @@
       if(!springOk && spring>0) flags.push("Spring ("+F(spring)+" credits) is below half time, so no loan can be paid out for spring.");
     }
     var status = (subOnly?"Subsidized only · ":"") + (finalT ? "Last-semester loan ("+termName+" only)" : singleT ? "One-semester loan ("+termName+" only)" : oneTerm ? oneTerm+" only · "+pct+"% of the yearly limit" : sor ? "Part time · "+pct+"% of the yearly limit" : "Full time · 100% of the yearly limit");
-    return {none:false, isUG:isUG, sub:pS, unsub:pU, asked:asked, req:req, maxTot:tot, subOnly:subOnly, status:status, lines:L, flags:flags, reduction:reduction, fullMax:fullMax, termT:termT, split:split};
+    return {none:false, isUG:isUG, sub:pS, unsub:pU, asked:asked, req:req, maxTot:tot, subOnly:subOnly, status:status, lines:sheet({pre:preCap, capped:capped, tot:tot, split:split, pkg:L[L.length-1]}), flags:flags, reduction:reduction, fullMax:fullMax, termT:termT, split:split};
   }
 
   // ---- results screen ----
@@ -327,6 +364,7 @@
       else if(l.k==="head") html+='<h4 class="ws-head">'+esc(l.t)+"</h4>";
       else if(l.k==="bullet"){ if(!inList){ html+="<ul>"; inList=true; } html+='<li class="'+(l.c||"")+'">'+esc(l.t)+"</li>"; }
       else if(l.k==="quick") html+='<p class="quick">'+esc(l.t)+"</p>";
+      else if(l.k==="step") html+='<div class="ws-step"><span class="n">'+l.n+'</span><div><h4>'+esc(l.h)+'</h4>'+l.ps.map(function(p){ return '<p class="'+(p.c||"")+'">'+esc(p.t)+"</p>"; }).join("")+"</div></div>";
       else if(l.k==="concl") html+='<p class="concl">'+esc(l.t)+"</p>";
       else if(l.k==="pkg"){
         html+='<h4 class="ws-head">'+esc(l.label)+'</h4><table class="pkg"><tbody>'+
