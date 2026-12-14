@@ -88,6 +88,13 @@
             <div class="pills"><label><input type="radio" name="uterm" value="fall" checked><span>Fall</span></label><label><input type="radio" name="uterm" value="spring"><span>Spring</span></label></div>
           </div>
         </div>
+        <div data-if="ug">
+          <label class="choice"><input type="checkbox" name="ugGrad"><span class="dot"></span><span><span class="t">I'm graduating this school year</span><span class="d">Choose this if Fall or Spring is your last semester.</span></span></label>
+          <div class="more" data-if="ugGrad">
+            <span class="lbl">Which semester is your last?</span>
+            <div class="pills"><label><input type="radio" name="gterm" value="fall" checked><span>Fall</span></label><label><input type="radio" name="gterm" value="spring"><span>Spring</span></label></div>
+          </div>
+        </div>
         <div data-if="final">
           <label class="choice"><input type="checkbox" name="finalTerm"><span class="dot"></span><span><span class="t">I'm graduating this school year</span><span class="d">Choose this if Fall or Spring is your last semester and you only need a loan for that semester.</span></span></label>
           <div class="more" data-if="finalTerm">
