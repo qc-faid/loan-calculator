@@ -171,7 +171,7 @@
       step("Your loan", l);
       if(o.split && o.split.fall && o.split.spring){
         var a = o.split.fall, b = o.split.spring;
-        step("How it's split between semesters", [{t:"Fall "+money(a.sub+a.unsub)+" + Spring "+money(b.sub+b.unsub)+" = "+money(a.sub+a.unsub+b.sub+b.unsub)}]);
+        step("Split equally between semesters", [{t:money(a.sub+a.unsub+b.sub+b.unsub)+" ÷ 2 = Fall "+money(a.sub+a.unsub)+" and Spring "+money(b.sub+b.unsub)}]);
       }
       S.push(o.pkg);
       return S;
@@ -279,12 +279,12 @@
     var P = pS+pU, split, tf = function(a,b){ return {sub:a, unsub:b}; };
     if(termT) split = lterm==="fall" ? {fall:tf(pS,pU), spring:null} : {fall:null, spring:tf(pS,pU)};
     else if(fallOk && springOk){
-      var rawFall = P*fall/credits, fa = Math.min(Math.round(rawFall), halfCap);
+      var fa = Math.round(P/2);  // equal disbursements: half in fall, half in spring
       var fs = P ? Math.min(pS, Math.round(fa*pS/P)) : 0;
       split = {fall:tf(fs, fa-fs), spring:tf(pS-fs, pU-(fa-fs))};
       H("How your loan is divided");
-      B("Fall: "+money(P)+" × "+F(fall)+" ÷ "+F(credits)+" credits = "+money(rawFall)+(Math.round(rawFall)>halfCap ? ", capped at half the yearly maximum ("+money(halfCap)+")" : ""));
-      B("Spring: the rest, "+money(P)+" − "+money(fa)+" = "+money(P-fa));
+      B("Fall: "+money(P)+" ÷ 2 = "+money(fa));
+      B("Spring: "+money(P)+" − "+money(fa)+" = "+money(P-fa));
     }
     else split = fallOk ? {fall:tf(pS,pU), spring:null} : {fall:null, spring:tf(pS,pU)};
     L.push({k:"concl",t:concl});
