@@ -122,7 +122,10 @@
     }
 
     var B = function(t,c){L.push({k:"bullet",t:t,c:c})}, H = function(t){L.push({k:"head",t:t})};
-    var dateStr = new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+    // dates are written with an ordinal ending, e.g. "December 14th, 2026"
+    var now = new Date(), dd = now.getDate();
+    var ord = (dd%100>=11 && dd%100<=13) ? "th" : (["th","st","nd","rd"][dd%10] || "th");
+    var dateStr = now.toLocaleDateString("en-US",{month:"long"})+" "+dd+ord+", "+now.getFullYear();
     L.push({k:"title",t:"Direct Loan Estimate"});
     var M = function(a,b){L.push({k:"meta",label:a,t:b})};
     M("Date", dateStr);
