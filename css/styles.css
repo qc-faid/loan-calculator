@@ -246,3 +246,23 @@ footer .f-ver{margin-top:0;color:#9A9A9A}
   .info li{margin:0 0 6px;break-inside:avoid}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+/* ---- printout: header, tidy information sections, no animations ---- */
+.print-head{display:none}
+@media print{
+  *{animation:none !important;transition:none !important}
+  body{font-size:10pt;line-height:1.45;color:#000}
+  .print-head{display:flex !important;justify-content:space-between;align-items:baseline;gap:12pt;padding-bottom:6pt;margin-bottom:14pt;border-bottom:2px solid #E71939;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-head strong{font-size:13pt}
+  .print-head span{font-size:9pt;color:#444}
+  .sheet .ws-title{font-size:14pt}
+  .print-foot{margin-top:12pt;padding-top:6pt;border-top:1px solid #999;font-size:8.5pt;line-height:1.4;color:#333}
+  .info{margin:20pt 0 0}
+  .info .fold>summary{font-size:12pt;font-weight:700;margin:16pt 0 8pt;padding:0 0 4pt;border-bottom:1.5px solid #E71939;break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .info .fold[open] > ul{list-style:none;margin:0 !important;padding:0 !important;font-size:9.5pt;line-height:1.45}
+  .info li{position:relative;margin:0 0 6pt;padding:0 0 0 13pt;break-inside:avoid}
+  .info li::before{content:"";position:absolute;left:2pt;top:.6em;width:4pt;height:4pt;border-radius:50%;background:#E71939;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .info li ul{list-style:none;margin:4pt 0 0;padding:0 !important;font-size:9.5pt !important}
+  .info li li{margin:0 0 2pt;padding-left:12pt;font-size:9.5pt !important}
+  .info li li::before{width:3pt;height:3pt;background:#777}
+}
