@@ -187,6 +187,7 @@ input::placeholder{font-size:1rem;font-weight:400}
 .disc-sm{margin:14px 0;font-size:.66rem;line-height:1.5;color:#4A4F57;text-align:center}
 /* an empty notes list takes no space, so the gaps above and below the note match */
 .notes:empty{margin:0}
+#rNotes:empty + .fold{margin-top:14px}
 @media print{.ws-disc,.disc-sm{display:none !important}}
 
 /* worksheet */
