@@ -269,7 +269,7 @@ footer .f-ver{margin-top:0;color:#9A9A9A}
   .print-foot{margin-top:10pt;padding:6pt 8pt;border:1px solid #000;font-size:7.5pt;line-height:1.4;color:#000}
   .info{margin:14pt 0 0}
   .info .fold>summary{font-size:9pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:12pt 0 6pt;padding:0 0 3pt;border-bottom:1px solid #000;color:#000;break-after:avoid}
-  .info .fold[open] > ul{list-style:none;margin:0 !important;padding:0 !important;counter-reset:term;font-size:8pt;line-height:1.4;text-align:justify}
+  .info .fold[open] > ul{list-style:none;margin:0 !important;padding:0 !important;counter-reset:term;font-size:8pt;line-height:1.4;text-align:left}
   .info .fold[open] > ul > li{counter-increment:term;position:relative;margin:0 0 4pt;padding:0 0 0 16pt;break-inside:avoid}
   .info .fold[open] > ul > li::before{content:counter(term) ".";position:absolute;left:0;top:0;font-weight:700}
   .info li ul{list-style:none;margin:2pt 0 0;padding:0 !important;font-size:8pt !important;text-align:left}
@@ -277,4 +277,18 @@ footer .f-ver{margin-top:0;color:#9A9A9A}
   .info li li::before{content:"\2013";position:absolute;left:0;top:0}
   .info li strong{font-weight:700}
   .info a{color:#000;text-decoration:underline}
+}
+@media print{
+  /* "Your answers" goes first as a short summary, then the math */
+  .step[data-step=result].on{display:flex !important;flex-direction:column}
+  .step .fold.ans-box{display:block !important;order:-1;margin:0 0 8pt !important;border:0}
+  .step .fold.ans-box>summary{display:block !important;font-size:9pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:0 0 4pt;padding:0 0 3pt;border-bottom:1px solid #000;color:#000}
+  .step .fold.ans-box>summary::after{display:none}
+  .answers{display:flex !important;flex-wrap:wrap;gap:2pt 14pt;margin:0 !important;padding:0 !important;font-size:8.5pt}
+  .answers div{display:inline-flex !important;gap:4pt;padding:0 !important;border:0 !important}
+  .answers dt{width:auto !important;font-size:8.5pt !important;color:#444}
+  .answers dt::after{content:":"}
+  .answers dd{font-weight:600;font-size:8.5pt !important}
+  .answers button{display:none !important}
+  .sheet .ws-title{display:none !important}
 }
