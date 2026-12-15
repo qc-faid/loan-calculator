@@ -22,7 +22,7 @@ h1,h2,h3{font-family:inherit;font-weight:600;letter-spacing:-.01em;line-height:1
 .band{background:#F1F1F1;text-align:center;padding:28px 24px 35px;border-bottom:1px solid #E2E2E2}
 .dept{margin:0;font-size:.85rem;font-weight:600;color:var(--red)}
 .band h1{margin:14px auto 0;font-size:clamp(1.6rem,4.4vw,2.2rem);max-width:32ch;color:#111}
-.band .sub{font-size:.92rem;line-height:1.6;margin:16px auto 0;color:#55595F;max-width:64ch}
+.band .sub{font-size:.92rem;line-height:1.6;margin:16px auto 0;color:#55595F;max-width:680px}
 .band .sub + .sub{margin-top:10px}
 .chev{display:block;width:74px;height:14px;margin:22px auto 0}
 
