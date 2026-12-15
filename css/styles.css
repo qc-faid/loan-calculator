@@ -217,7 +217,8 @@ footer .f-name{color:#fff;font-weight:600;font-size:.95rem}
 footer .f-links{margin-top:8px}
 footer a{color:#fff;text-underline-offset:3px}
 footer .f-ver{margin-top:8px;font-size:.78rem;color:#9A9A9A}
-footer .f-disc{max-width:680px;margin:10px auto 0;font-size:.68rem;line-height:1.5;color:#A8A8A8}
+.q-disc{margin:24px 0 0;padding-top:12px;border-top:1px solid var(--line-2);font-size:.72rem;line-height:1.5;color:var(--muted);text-align:left}
+@media print{.q-disc{display:none !important}}
 
 @media print{
   @page{margin:.6in}
