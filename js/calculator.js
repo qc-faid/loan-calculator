@@ -291,8 +291,9 @@
     var P = pS+pU, split, tf = function(a,b){ return {sub:a, unsub:b}; };
     if(termT) split = lterm==="fall" ? {fall:tf(pS,pU), spring:null} : {fall:null, spring:tf(pS,pU)};
     else if(fallOk && springOk){
-      var fa = Math.round(P/2);  // equal disbursements: half in fall, half in spring
-      var fs = P ? Math.min(pS, Math.round(fa*pS/P)) : 0;
+      // equal disbursements: half in fall, half in spring; if it doesn't split evenly, spring gets the extra $1
+      var fa = Math.floor(P/2);
+      var fs = Math.floor(pS/2);
       split = {fall:tf(fs, fa-fs), spring:tf(pS-fs, pU-(fa-fs))};
       H("How your loan is divided");
       B("Fall: "+money(P)+" ÷ 2 = "+money(fa));
