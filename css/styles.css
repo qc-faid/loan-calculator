@@ -216,12 +216,12 @@ input::placeholder{font-size:1rem;font-weight:400}
 .sheet .pkg td{text-align:right;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .sheet .pkg .tot th,.sheet .pkg .tot td{font-weight:600;border-bottom:0;border-top:1.5px solid var(--ink)}
 
-footer{background:#303030;color:#C9C9C9;text-align:center;padding:12px 24px 14px;font-size:.85rem;border-top:6px solid var(--red)}
-footer p{margin:0 0 2px}
-footer .f-name{color:#fff;font-weight:600;font-size:.95rem}
-footer .f-links{margin-top:4px}
+footer{background:#303030;color:#C9C9C9;text-align:center;padding:14px 24px;font-size:.75rem;line-height:1.7;border-top:6px solid var(--red)}
+footer p{margin:0}
+footer .f-name{color:#fff;font-weight:600}
+footer .f-links{margin-top:0}
 footer a{color:#fff;text-underline-offset:3px}
-footer .f-ver{margin-top:4px;font-size:.78rem;color:#9A9A9A}
+footer .f-ver{margin-top:0;color:#9A9A9A}
 .q-disc{margin:24px 0 0;padding-top:24px;border-top:1px solid var(--line-2);font-size:.66rem;line-height:1.5;color:#4A4F57;text-align:left}
 @media print{.q-disc{display:none !important}}
 
