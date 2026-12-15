@@ -56,7 +56,7 @@
       unsure: isUG && s.gradeChoice==="unsure",
     };
     form.querySelectorAll("[data-if]").forEach(function(el){ el.hidden = !show[el.getAttribute("data-if")]; });
-    $("gradeOut").textContent = (show.unsure && s.grade) ? "With "+numOf(s.earned)+" credits, you're a "+GRADE_NAME[s.grade]+" ("+GRADE_YEAR[s.grade]+" student) for loans." : "";
+    $("gradeOut").textContent = (show.unsure && s.grade && numOf(s.earned)<=400) ? "With "+numOf(s.earned)+" credits, you're a "+GRADE_NAME[s.grade]+" ("+GRADE_YEAR[s.grade]+" student) for loans." : "";
     // an undergrad graduating in Fall only enters Fall credits
     var ugFall = show.ugGrad && s.gterm==="fall";
     var finalT = show.finalTerm, singleT = show.singleTerm, term = finalT ? s.lterm : ugFall ? "fall" : s.uterm;
@@ -345,7 +345,13 @@
       var x = r.split[t[0]];
       $(t[1]).textContent = money(x ? x.sub+x.unsub : 0);
       $(t[2]).textContent = !x ? "No loan this semester" : !r.isUG ? "Unsubsidized" : r.subOnly ? "Subsidized" : "Subsidized "+money(x.sub)+"\nUnsubsidized "+money(x.unsub);
+      $(t[1]).parentNode.hidden = !x;   // hide the card for a semester with no loan
     });
+    if(!r.none){
+      var termsBox = $("rTerms").querySelector(".terms-split"), termsD = $("rTerms").querySelector(".sec-d");
+      if(termsBox) termsBox.classList.toggle("one", !!oneSemName);
+      if(termsD) termsD.textContent = oneSemName ? "Your whole loan would be paid out in the "+oneSemName+" semester." : "Your loan is paid out in parts, one for each semester you're enrolled at least half time. This is how much you'd get each semester.";
+    }
     $("rowSub").hidden = !showSub;
     $("rowUnsub").hidden = !showUnsub;
     $("rowTot").hidden = !(showSub && showUnsub);
