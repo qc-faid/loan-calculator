@@ -176,15 +176,15 @@ input::placeholder{font-size:1rem;font-weight:400}
 .terms-split b{display:block;font-size:1.6rem;font-weight:600;margin:6px 0 10px;font-variant-numeric:tabular-nums}
 .terms-split small{display:block;padding-top:10px;border-top:1px solid var(--line-2);font-size:.92rem;line-height:1.5;color:#4A4F57;white-space:pre-line}
 @media print{.res-sec{display:none !important}}
-.info{margin:40px 0 0;text-align:left}
+.info{margin:24px 0 0;text-align:left}
 .info .fold:first-child{border-top:1px solid var(--line)}
 .info ul{margin:0 0 20px;padding-left:1.2em;font-size:.92rem}
 .info li{margin:0 0 12px}
 .info ul ul{margin:8px 0 8px}
 .info ul ul li{margin:0 0 4px}
-.disclaimer{margin:24px 0 0;font-size:.72rem;line-height:1.55;color:var(--muted);text-align:center}
-.ws-disc{margin:4px 0 0;padding-top:12px;border-top:1px solid var(--line-2);font-size:.72rem;line-height:1.5;color:var(--muted)}
-.disc-sm{margin:10px 0 0;font-size:.72rem;line-height:1.5;color:var(--muted);text-align:center}
+.disclaimer{margin:24px 0 0;font-size:.66rem;line-height:1.55;color:#4A4F57;text-align:center}
+.ws-disc{margin:4px 0 0;padding-top:12px;border-top:1px solid var(--line-2);font-size:.66rem;line-height:1.5;color:#4A4F57}
+.disc-sm{margin:10px 0 0;font-size:.66rem;line-height:1.5;color:#4A4F57;text-align:center}
 @media print{.ws-disc,.disc-sm{display:none !important}}
 
 /* worksheet */
@@ -217,7 +217,7 @@ footer .f-name{color:#fff;font-weight:600;font-size:.95rem}
 footer .f-links{margin-top:8px}
 footer a{color:#fff;text-underline-offset:3px}
 footer .f-ver{margin-top:8px;font-size:.78rem;color:#9A9A9A}
-.q-disc{margin:24px 0 0;padding-top:12px;border-top:1px solid var(--line-2);font-size:.72rem;line-height:1.5;color:var(--muted);text-align:left}
+.q-disc{margin:24px 0 0;padding-top:24px;border-top:1px solid var(--line-2);font-size:.66rem;line-height:1.5;color:#4A4F57;text-align:left}
 @media print{.q-disc{display:none !important}}
 
 @media print{
