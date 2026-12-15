@@ -475,7 +475,7 @@
   var printOpen = [];
   window.addEventListener("beforeprint", function(){
     $("mathBox").open = true;
-    printOpen = [].map.call(document.querySelectorAll(".info details"), function(d){ var was = d.open; d.open = true; return [d, was]; });
+    printOpen = [].map.call(document.querySelectorAll(".info details, .ans-box"), function(d){ var was = d.open; d.open = true; return [d, was]; });
   });
   window.addEventListener("afterprint", function(){
     printOpen.forEach(function(p){ p[0].open = p[1]; });
