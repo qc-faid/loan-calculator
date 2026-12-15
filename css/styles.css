@@ -292,3 +292,7 @@ footer .f-ver{margin-top:0;color:#9A9A9A}
   .answers button{display:none !important}
   .sheet .ws-title{display:none !important}
 }
+
+/* extra space where a new group of related points starts in Important information */
+.info li.gap{margin-top:16px}
+@media print{.info .fold[open] > ul > li.gap{margin-top:9pt}}
