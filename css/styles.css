@@ -149,7 +149,9 @@ button{font:inherit;cursor:pointer}
 .gloss dt{font-weight:600;margin-top:10px}
 .gloss dt:first-child{margin-top:0}
 .gloss dd{margin:2px 0 0;color:var(--muted)}
-.step[data-step=result] .nav{margin-top:24px}
+.step[data-step=result] .nav{margin-top:32px;gap:12px}
+/* roomier rows for the expandable sections on the results screen */
+.step[data-step=result] .fold>summary{padding-top:18px;padding-bottom:18px}
 .reduce{margin:16px auto 0;max-width:42ch;font-size:.92rem;color:var(--muted)}
 .things{margin:0 0 18px;padding-left:1.2em;font-size:.92rem}
 .things li{margin:0 0 8px}
@@ -184,10 +186,10 @@ input::placeholder{font-size:1rem;font-weight:400}
 .info ul ul li{margin:0 0 4px}
 .disclaimer{margin:24px 0 0;font-size:.66rem;line-height:1.55;color:#4A4F57;text-align:center}
 .ws-disc{margin:4px 0 0;padding-top:12px;border-top:1px solid var(--line-2);font-size:.66rem;line-height:1.5;color:#4A4F57}
-.disc-sm{margin:14px 0;font-size:.66rem;line-height:1.5;color:#4A4F57;text-align:center}
+.disc-sm{margin:22px 0;font-size:.66rem;line-height:1.5;color:#4A4F57;text-align:center}
 /* an empty notes list takes no space, so the gaps above and below the note match */
 .notes:empty{margin:0}
-#rNotes:empty + .fold{margin-top:14px}
+#rNotes:empty + .fold{margin-top:22px}
 @media print{.ws-disc,.disc-sm{display:none !important}}
 
 /* worksheet */
