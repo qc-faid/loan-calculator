@@ -184,7 +184,9 @@ input::placeholder{font-size:1rem;font-weight:400}
 .info ul ul li{margin:0 0 4px}
 .disclaimer{margin:24px 0 0;font-size:.66rem;line-height:1.55;color:#4A4F57;text-align:center}
 .ws-disc{margin:4px 0 0;padding-top:12px;border-top:1px solid var(--line-2);font-size:.66rem;line-height:1.5;color:#4A4F57}
-.disc-sm{margin:10px 0 0;font-size:.66rem;line-height:1.5;color:#4A4F57;text-align:center}
+.disc-sm{margin:14px 0;font-size:.66rem;line-height:1.5;color:#4A4F57;text-align:center}
+/* an empty notes list takes no space, so the gaps above and below the note match */
+.notes:empty{margin:0}
 @media print{.ws-disc,.disc-sm{display:none !important}}
 
 /* worksheet */
